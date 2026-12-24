@@ -6,6 +6,8 @@
 
 ![声芽的学习地图](docs/map.jpg)
 
+[课程参考与致谢](#课程参考与致谢)
+
 ## 第一次使用
 
 在 [Releases](../../releases/latest) 下载 **ShengYa-1.23.0-Windows-x64.zip**，完整解压到非系统盘的可写目录，双击 `声芽.exe`。普通用户只需这个压缩包。学习进度和作品保存在程序旁的「公开版数据」目录，升级前请先备份。
@@ -37,4 +39,31 @@
 
 [第三方说明](第三方说明.txt)
 
+## 课程参考与致谢
+
+### 系列课程与视频教程
+
+- [三分钟音乐社 · 基础乐理第二季合集](https://www.bilibili.com/video/BV14p4y1e7TV/) — 音高、节拍、音程、调式与和弦。
+- [《你还不会编曲吗？》从零开始的编曲教程](https://www.bilibili.com/video/BV1Hx411S7zm/) — 皮皮老师讲解，莫逆压制。参考伴奏织体、配器与段落发展。
+- [五指音乐 · 键盘、时值与单音伴奏](https://www.bilibili.com/video/BV1f64y1t7Ff/)
+- [音律屋 · Cubase 入门与工程操作](https://www.bilibili.com/video/BV1K64y1Y7zM/)
+- [歌声调校入门示范](https://www.bilibili.com/video/BV1wf4y1e7BK/)
+- Yamaha 的 VOCALOID 教学视频 · [音符与歌词](https://www.youtube.com/watch?v=RP0DQCYOZWg) · [复制与和声](https://www.youtube.com/watch?v=L7TShisVzK4) · [弯音和颤音](https://www.youtube.com/watch?v=OTM0MFXtOmM) · [呼吸和导出](https://www.youtube.com/watch?v=3MT_44VKrnk) · [导入伴奏与工程](https://www.youtube.com/watch?v=oUV2OVM9n0o)
+- [爱乐乐团 Philharmonia · 乐器演奏示范系列](https://philharmonia.co.uk/resources/instruments/) · [JBG 音乐院 · 影视配乐流程](https://jbg-ongakuin.com/staff-blog/youtube_gekiban01/)
+
+### 教材和互动学习
+
+[Open Music Theory](https://openmusictheory.github.io/) · [Ableton Learning Music](https://learningmusic.ableton.com/) · [Ableton Learning Synths](https://learningsynths.ableton.com/) · [Cubase Pro 13 操作手册](https://www.steinberg.help/api/khub/documents/sbqU_cWxA2hUVVPuj5P8zw/content) · [VOCALOID 7 参考手册](https://rsc-net.vocaloid.com/assets/pdf_files/cc/VOCALOID7_Reference_Manual_ENG.pdf)
+
+### 练习交互参考
+
+- [PianoBooster](https://github.com/pianobooster/PianoBooster) 与 [Pianly](https://github.com/KeerCode/Pianly) — 琴键与乐谱对应、逐音练习。
+- [Chords Lab](https://github.com/Kitkitkittt/chords-lab) · [Ear Training](https://github.com/berruezo/ear-training) · [VexFlow](https://github.com/vexflow/vexflow) — 和弦实验、分项练耳与记谱展示。
+
+### 实际使用的技术项目
+
+- [Spotify Basic Pitch](https://github.com/spotify/basic-pitch) 用于音高与音符估算。[Demucs](https://github.com/facebookresearch/demucs) 用于声部分离，使用 [HT-Demucs ONNX 转换模型](https://huggingface.co/ipsilondev/htdemucs-onnx)。
+- [Tonejs/Midi](https://github.com/Tonejs/Midi) 用于钢琴 MIDI 读取，[abcjs](https://github.com/paulrosen/abcjs) 用于五线谱展示。
+
+感谢课程作者、演示者和项目维护者。各课可在资料入口查看更具体的分集和参考位置。音色、采样与运行组件另见[第三方说明](第三方说明.txt)。
 
