@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="utf-8"><style>html,body{scrollbar-width:none!important}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important}</style><meta name="viewport" content="width=device-width,initial-scale=1"><script defer src="导览.js"></script><title>声芽</title><script src="主题.js"></script><link rel="stylesheet" href="界面.css"><script defer src="界面.js"></script>
+<link rel="stylesheet" href="课堂.css"><link rel="stylesheet" href="夜间.css"><link rel="stylesheet" href="排版.css"><link rel="stylesheet" href="声芽.css"><script src="动画.js"></script><script src="阅读.js"></script>
+<header class="top"><a class="brand" href="从零开始.html#map"><i>♫</i>声芽</a><nav><button class="current" id="home">准备课</button><button id="map">学习地图</button><a href="学程.html#part1">一 · 基础</a><a href="学程.html#part2">二 · 进阶</a><a href="学程.html#part3">三 · 实践</a><a href="文化.html">文化笔记</a></nav><label>音量 <input id="vol" aria-label="音量" type="range" min="0" max=".7" step=".01" value=".26"></label></header>
+<main><div id="lesson" class="frame">
+<aside class="rail"><h3>我的第一句旋律</h3><div class="between"><small id="step"></small><small>准备课</small></div><div id="progress"></div><div id="stepList"></div><a class="sidelink" href="文化.html">音乐从哪里来？ ↗</a><small id="note"></small></aside>
+<div class="maincol"><div class="heading"><div class="eyebrow" id="unit"></div><h1 id="title"></h1><p id="use" class="lead"></p></div>
+<section class="sheet explain" data-sheet="explain"><article class="paper theory"><h2 id="why"></h2><p class="body" id="theory"></p><p class="body" id="depth"></p></article>
+<article class="paper showRow"><music-diagram></music-diagram></article>
+<article class="paper summary"><h3>用在自己的歌里</h3><p id="software"></p><details class="source"><summary>教材与出处</summary><div id="refs"></div></details></article><details id="motion" hidden></details></section>
+<section class="sheet" data-sheet="try"><article class="paper workbox"><div class="kicker" id="doing">现在试试</div><p class="instruction" id="intro"></p><div id="stage" class="scene"></div><div id="actions" class="flex"></div><div id="help" role="status"></div></article>
+<details id="teacher"><summary>没听懂？换个说法</summary><p id="plain"></p><div class="flex left"><button id="example">再听示范</button><button id="mute">没有声音</button></div><p id="fix" hidden>先看上面的音量有没有拉到最左边，再点一次试听。确认耳机连接和系统输出设备，在系统音量混合器里检查声芽有没有静音。也可以先看动画，不用猜答案。</p>
+<details><summary>向可选 AI 老师提问</summary><p><small>只有提交后才向你配置的模型发送这道题的标题、当前四格和问题。请不要填写隐私信息。</small></p><textarea id="ask" placeholder="例如，为什么这两个音听起来很像？"></textarea><button id="send">发送本题问题</button><p id="reply" role="status"></p></details></details>
+<div class="navFoot"><button id="back">← 上一步</button><div class="bridge"><strong id="upcoming"></strong><span id="transition"></span></div><button id="next" class="go">继续 →</button></div>
+<div class="between footnote"><span>自动保存 · 白键 A S D F G H J，黑键 W E T Y U。</span><button id="skip" class="textBtn">先预习下一步 ↗</button></div></section></div></div>
+<div id="navlinks" class="wide" hidden><div class="banner"><div class="eyebrow">我的学习路线</div><h1 id="recommend">先写出第一句旋律</h1><p id="whyNext">先学会找音，再给旋律安排时间。</p><a class="btn" id="continuePath" href="从零开始.html">继续学习 →</a></div>
+<h2 style="margin:24px 0 8px">课程与作品</h2><div class="tileGrid"><a id="again" href="#start"><b>准备课 · 写出四拍</b><small>从音高与音量开始，到独立重弹。</small></a>
+<a id="mainCourse" href="学程.html#NB1"><b>第一类 · 音乐基础</b><small id="availability">认识乐理，学习编曲和虚拟歌手。</small></a>
+<a href="研习.html"><b>拓展作品集</b><small>让短句长成主副歌，再做一首完整的歌。</small></a>
+<a href="文化.html"><b>音乐文化 · 八个故事与分类练习</b><small>从唱名的来历到自选歌手的创作社群。</small></a>
+<a href="创作室.html"><b>我的创作　写下自己的四拍</b><small>画旋律、选和弦、铺鼓点。自动保存草稿，导出 MIDI 和 WAV。</small></a>
+<a href="听觉实验室.html"><b>课后游戏　听觉实验室</b><small>听两版找差别。先玩第一组，学到节奏以后再玩第三组。</small></a>
+<a href="三首歌.html"><b>听歌拆解　比较自己的录音</b><small>会分辨强弱后，试着听出主唱、伴奏与低音。</small></a>
+<a href="复刻台.html"><b>复刻台　跟着喜欢的歌动手</b><small>从跟拍开始，再试旋律和低音。可以选择自己的录音。</small></a>
+<a href="软件跟练.html"><b>实操　Cubase 和 VOCALOID</b><small>已有相应软件时打开。12 节课，38 张操作卡，每次只做一步。</small></a></div></div></main>
+<script type="module">
+import {prepareTone, strikeRecording} from './engine/samples.js'
+
+import {pianoGroup,pianoKey} from './电脑琴键.js'
+
+const $=id=>document.getElementById(id)
+const names=['Do','Re','Mi','Fa','Sol','La','Si'],pitches=[60,62,64,65,67,69,71],target=[60,62,64,60]
+const lessons=[
+ [
+  "听辨两声的高低方向",
+  "按下播放听连续两声，先记住第一声的位置，再判断第二声比第一声更高还是更低，并选出结果。",
+  "分辨声音往上走还是往下走，是听懂旋律走向的第一步。后面比较音符和听写旋律，都要先靠耳朵判断相对高低。"
+ ],
+ [
+  "从两个黑键左侧找到 Do",
+  "先看键盘上方并排的两个黑键，把视线移到这两个黑键正左边的紧邻白键，点一下听听 Do 的声音。",
+  "键盘上的黑键按两个一组和三个一组交替排列。认准两黑键左侧的白键就是 Do，以后换任何键盘都能直接定位。"
+ ],
+ [
+  "顺次弹出 Do Re Mi",
+  "从刚才找到的 Do 开始，紧挨着向右依次按下三个相邻白键，边按边听音高一步步升高的顺序。",
+  "在键盘上越往右按，音高越高。把向右按琴键的方向和听到的音高上升联系起来，能更快记准相邻音的位置。"
+ ],
+ [
+  "跟着节奏均匀数满四拍",
+  "点击播放，跟着稳定的拍点按相等间隔轻声数“一、二、三、四”，尽量不抢拍也不拖慢。",
+  "等长的拍子是安排音符起止的时间基准。先让身体记住均匀的四拍间隔，后面才能准确把每个音放进对应的拍位。"
+ ],
+ [
+  "按格子填入四声短句",
+  "对照上方四个拍位格子，依次点击键盘上的 Do、Re、Mi、Do 填满四格，填完点播放检查顺序。",
+  "把四个音逐一放进四个拍格，能直观看到横向上每格占一拍、纵向上音高如何先后变化，这是看懂乐谱的基础。"
+ ],
+ [
+  "比较末音 Do 与 Re",
+  "交替播放两个版本，只留意第四拍末音分别停在 Do 和 Re 时的听感差别，并选出你更喜欢的一版。",
+  "同一句只改最后一个音，结尾的听感就会变化。这两种写法在音乐里都常见，个人偏好没有对错，重在听出区别。"
+ ],
+ [
+  "隐藏音名凭位置弹回四声",
+  "这一步会隐藏琴键上的音名标注，先找两个黑键左侧确定 Do，再凭键位顺序依次弹回 Do、Re、Mi、Do。",
+  "离开文字标注后直接靠黑键分组和耳朵记忆找到键位，才算真正记住位置，后续面对无标注键盘也能准确找到。"
+ ]
+]
+let i=0,vals=[null,null,null,null],sel=0,done=[],heard=[],seq=0,ctx,nodes=[],jobs=[],lock=Promise.resolve(),selected=0
+let auditionId=0
+function cancel(){auditionId++;jobs.forEach(clearTimeout);jobs=[];nodes.forEach(o=>{try{o.stop()}catch{}});nodes=[];document.querySelectorAll('.lit').forEach(n=>n.classList.remove('lit'))}
+document.addEventListener('musicstop',cancel)
+const drafts={}
+let exerciseOnly=location.hash==='#step5',parentProgress={}
+function remember(){if(i===4||i===6)drafts[i]={vals:vals.slice(),sel}}
+function save(){remember();const body=JSON.stringify(exerciseOnly?{...parentProgress,exerciseDraft:{vals:vals.slice(),sel}}:{...parentProgress,i,vals,sel,done,selected,drafts});lock=lock.then(async()=>{const r=await fetch('/api/intro',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body});if(!r.ok)throw Error();$('note').textContent='已保存到本机'}).catch(()=>$('note').textContent='暂时无法保存，请检查本机服务。')}
+function say(t,ok=false){$('help').textContent=t;$('help').className=ok?'good':''}
+function pass(msg){$('transition').textContent=introText[i][7];$('upcoming').textContent=i===6?'准备课小结':'这一步完成了';if(!exerciseOnly&&!done.includes(i))done.push(i);say(msg,true);$('next').disabled=false;save()}
+async function play(arr,delay=.68,beat=false,complete=null,gains=[],long=false){
+ document.dispatchEvent(new Event("musicstop"))
+ const id=auditionId
+ try{ctx??=new AudioContext();await Promise.all([ctx.resume(),prepareTone('piano')])}
+ catch{if(id===auditionId)say('钢琴录音载入失败，请重试。');return}
+ if(id!==auditionId)return
+ let start=ctx.currentTime+.04
+ arr.forEach((n,k)=>{
+ if(n)nodes.push(strikeRecording(ctx,ctx.destination,'piano',n,start+k*delay,long?1.64:beat?.14:.55,(gains[k]??1)*+$('vol').value*(beat&&k?.52:1)))
+ jobs.push(setTimeout(()=>{document.querySelectorAll('.lit').forEach(el=>el.classList.remove('lit'));document.querySelector('[data-n="'+n+'"]')?.classList.add('lit');if(arr.length>1)document.querySelector('[data-i="'+k+'"]')?.classList.add('lit')},40+k*delay*1000))
+ })
+ jobs.push(setTimeout(()=>{document.querySelectorAll('.lit').forEach(el=>el.classList.remove('lit'));if(complete)complete()},delay*arr.length*1000+40))
+}
+function btn(text,action,el='actions',cl=''){const b=document.createElement('button');b.textContent=text;b.onclick=action;b.className=cl;$(el).append(b);return b}
+function keys(){
+ const k=document.createElement('div');pianoGroup(k);k.id='keys';k.className='keys';$('stage').append(k)
+ pitches.forEach((n,j)=>{let b=btn(i===6||i===1?'':names[j]+'\n'+'CDEFGAB'[j],()=>hit(n),'keys');b.style.left=(100*j/7)+'%';pianoKey(b,n);b.dataset.n=n;b.setAttribute('aria-label','第'+(j+1)+'个白键')})
+ for(let j of [0,1,3,4,5]){let n=pitches[j]+1,b=btn('',()=>hit(n),'keys','black'+(j<2&&i===1?' pair':''));b.style.left=(100*(j+1)/7-4)+'%';pianoKey(b,n);b.dataset.n=n;b.setAttribute('aria-label','黑键')}
+}
+function fourHint(j){
+ const note=vals[j],goal=target[j],where='第 '+(j+1)+' 格'
+ if(!note)return where+(i===4?'，找 '+names[pitches.indexOf(goal)]+'。':'，试着回想下一个音。')
+ const dir=note>goal?'左':'右',dist=Math.abs(pitches.indexOf(note)-pitches.indexOf(goal))
+ return where+'现在是 '+names[pitches.indexOf(note)]+'，往'+dir+'走 '+dist+' 个白键。'+(i===4?'试试 '+names[pitches.indexOf(goal)]+'。':'可以单听这一格。')
+}
+function hit(n){
+ play([n])
+ if(!pitches.includes(n)){say('你点到了短黑键。试试它下面长长的白键。');return}
+ if(i===1){if(n===60){document.querySelector('[data-n="60"]').textContent='Do';pass('找到了！这个白键是今天的 Do。先记住它和两个黑键的位置关系。')}else say(n===62?'你找对这组了。现在是 Re，再往左退一个白键。':n===65?'这里在三个黑键旁边。找左侧带金边的两个黑键。':'只看左边那两个黑键。试试它们左侧紧挨着的白键。');return}
+ if(i===2){if(n===target[seq]){seq++;if(seq===3){pass('Do、Re、Mi，三声越来越高。你已经弹出了一个上行的小句子。');seq=0}else say('对了！接着点 '+names[seq]+'。')}else say('刚才是 '+names[pitches.indexOf(n)]+'。现在试试 '+names[seq]+'，从左数第 '+(seq+1)+' 个白键。');return}
+ vals[sel]=n;let bad=vals.findIndex((x,j)=>x!==target[j]);if(bad<0){pass(i===6?'你自己找回了这四个音！下次可以试着跟喜欢的歌数拍。':'四个音齐了。按「听我的四拍」，看看能不能跟着哼。')}else{$('next').disabled=true;sel=bad;say(fourHint(bad))}
+ slots();save()
+}
+function slots(){
+ $('slots').replaceChildren();vals.forEach((n,j)=>{let b=btn('',()=>{if(i===3)return;sel=j;slots();save();say('下一次按键会替换第 '+(j+1)+' 格。')},'slots',i!==3&&j===sel?'sel':'')
+ b.dataset.i=j;b.innerHTML='<small>第 '+(j+1)+' 拍</small>'+(i===3?['一','二','三','四'][j]:n?i===6?'♪':names[pitches.indexOf(n)]:'·')})
+}
+
+function demo(){
+ if(i===0){heard[0]=false;$('stage').firstElementChild.outerHTML=waveDiagram([4,6],[24,24]);play([60,67],.82,false,()=>{heard[0]=true;say('再想一想，第二声的音高是变高了，还是变低了？')})}
+ else if(i===1)play([60])
+ else if(i===2)play(target.slice(0,3))
+ else if(i===3)play([76,76,76,76],.83,true,()=>pass('四个间隔均匀的拍子。再跟着轻点桌面试一轮。'))
+ else play(target,.83)
+}
+function waveDiagram(frequencies,levels){
+ return '<div class="wave"><svg viewBox="0 0 436 116" role="img" aria-label="声音振动示意，同样时间里，波纹越密频率越高">'+frequencies.map((freq,k)=>{
+ const d=Array.from({length:191},(_,x)=>(x?'L':'M')+(x+10)+' '+(48+levels[k]*Math.sin(x*freq*Math.PI*2/190)).toFixed(1)).join(' ')
+ return '<g data-i="'+k+'" transform="translate('+(k*222)+',0)"><rect width="212" height="112" fill="#1e4346" rx="11"/><path d="M10 48H200" stroke="#496165"/><path d="'+d+'" stroke="#99e4cd" fill="none" stroke-width="2.7"/><text x="106" y="99" fill="#fff" text-anchor="middle" font-size="14">第 '+(k+1)+' 声</text></g>'
+ }).join('')+'</svg><small>振动示意图 · 横向时间相同</small></div>'
+}
+const leadHead=['声音为什么会有高低？','看黑键的分组','一个琴键，两种叫法','怎样数四拍？','高低与长短怎样拼在一起？','尾音为什么会影响听感？','不看音名，怎样找到第一声？']
+function render(next,keep=false){
+ cancel();i=next;seq=0;heard=[];$('navlinks').hidden=true;$('lesson').hidden=false;$('teacher').open=false;$('fix').hidden=true;$('reply').textContent=''
+ const lesson=introText[i];scrollTo(0,0)
+ $('motion').open=false;document.querySelector('music-diagram').set(['volume','findC','threeKeys','countFour','roll','roll','roll'][i])
+ const graphic=document.querySelector('music-diagram svg')
+ if(i===1||i===2){
+  pianoGroup(graphic)
+  graphic.onclick=e=>{
+   const pitch=Number(e.target.dataset.key)
+   if(!pitch)return
+   play([pitch])
+   const el=graphic.querySelector('[data-key="'+pitch+'"]')
+   if(el){el.classList.add('pcHit');setTimeout(()=>el.classList.remove('pcHit'),360)}
+  }
+ }else{delete graphic.dataset.pcPiano;graphic.onclick=null}
+ $('title').textContent=lesson[1];$('use').textContent=lesson[2];$('why').textContent=leadHead[i];$('theory').textContent=lesson[3];$('depth').textContent=lesson[4];$('software').textContent=lesson[5];$('intro').textContent=lesson[6];$('refs').innerHTML=readingLinks(lesson[8]);$('plain').textContent=lessons[i][2]
+ $('unit').textContent='准备课　/　'+String(i+1).padStart(2,'0')+'　'+lesson[0];$('step').textContent='第 '+(i+1)+' 步 / 7'
+ $('stepList').replaceChildren(...introText.map((x,j)=>{const b=document.createElement('button');b.innerHTML='<i>'+(done.includes(j)?'✓':j+1)+'</i>'+x[0];b.className=i===j?'active':'';b.onclick=()=>{if(exerciseOnly)location.href='从零开始.html?p='+j;else{history.replaceState(null,'',location.pathname);render(j)}};return b}))
+ $('upcoming').textContent=i===6?'下一站 · 音高和音量':'下一步 · '+introText[i+1][0]
+ $('transition').textContent=done.includes(i)?lesson[7]:['两组都听完，再判断第二组的第二声更高还是更低。','完成后会给这个键和旁边两个键起名字。','弹出三个上行音，再给它们安排长短。','点「跟着数四拍」，完成后给每一拍填音。','四格都填对后，会用同一旋律试两种结尾。','听完两个版本，按自己的感受选择。','完成这句就能进入基础课，学会自己分析旋律。'][i]
+ $('progress').innerHTML=lessons.map((_,k)=>'<i class="'+(k<=i?'active':'')+'"></i>').join('')
+ $('back').disabled=i===0;$('next').disabled=!done.includes(i);$('next').textContent=i===6?'第一课 · 音高和音量 →':introText[i+1][0]+' →'
+ $('stage').replaceChildren();$('actions').replaceChildren();say('点错没关系，可以反复试。')
+ if(i===0){
+ $('stage').innerHTML=waveDiagram([4,4],[27,10]);say('先点「① 同音变轻」，听完再点「② 听两声」。')
+ const softBtn=btn('① 同音变轻',()=>{heard[0]=false;softBtn.classList.remove('go');pitchBtn.classList.add('go');$('stage').firstElementChild.outerHTML=waveDiagram([4,4],[27,10]);play([60,60],.84,false,()=>say('两次都是同一个音，只是第二次更轻。现在点「听两声」比较高低。'),[1,.32])},'stage','go big')
+ const pitchBtn=btn('② 听两声',()=>{$('stage').firstElementChild.outerHTML=waveDiagram([4,6],[24,24]);demo()},'stage','big')
+ ;['第二声更高','第二声更低','听不出来'].forEach((v,j)=>btn(v,()=>{if(!heard[0]){say('请先点「② 听两声」。第一组比较轻重，第二组才比较高低。');return}
+ if(j===0)pass('对！第二声听起来更尖。我们把这种变化叫作音高升高。')
+ else{$('next').disabled=true;play(j===1?[67,60,null,60,67]:[60,60,null,60,67],.65);say(j===1?'先听下降的一对，停一下，再听原来的一对。最后两声往哪走？':'前两声一样高，停一下，再听原来的两声。可以跟着轻轻哼。')}}))
+ }else if(i===1||i===2){keys();btn('▶ 听示范',demo);say(i===1?'在两个金边黑键旁边找白键。':'先从 Do 开始。')}
+ else if(i===5){$('stage').innerHTML='<p>Do　→　Re　→　Mi　→　<b>？</b></p>';[target,[60,62,64,62]].forEach((arr,j)=>btn('▶ 听 '+(j?'B':'A'),()=>play(arr,.67,false,()=>heard[j]=true),'stage','go'))
+ ;['喜欢 A','喜欢 B','都可以'].forEach((txt,j)=>btn(txt,()=>{if(!heard[0]||!heard[1])return say('先把 A 和 B 都听完，再选自己的偏好。');selected=j;pass('已记下。A 回到 Do，B 停在 Re。喜欢哪一句都可以。')}));say('听完两版，再选你喜欢的结尾。')}
+ else{if(!keep){vals=drafts[i]?.vals?.slice()||[null,null,null,null];sel=drafts[i]?.sel??0}
+ if(i===4||i===6){
+ const bad=vals.findIndex((n,k)=>n!==target[k]);$('next').disabled=bad!==-1
+ if(bad!==-1)sel=bad
+ }
+ $('stage').innerHTML='<div id="slots" class="slots"></div>';slots()
+ if(i===3){btn('▶ 两个长音',()=>{play([60,null,60,null],.83,false,()=>say('只按两次，一共持续四拍。再点「跟着数四拍」，听四个落点。'),[],true)},'actions');btn('▶ 跟着数四拍',demo,'actions','go');say('每亮一格，跟着说一个数字。')}
+ else{keys();btn('▶ 听我的四拍',()=>vals.some(Boolean)?play(vals,.83):say('先在琴键上点一个音。空格会安静一拍。'),'actions','go');btn('听示范',demo);btn('单听这一格',()=>{const n=vals[sel];play(n?[n,target[sel]]:[target[sel]],.78);say(n?'先听你填的音，再听目标音。'+(n===target[sel]?'它们一样高。':fourHint(sel)):'这是第 '+(sel+1)+' 格的目标音。')})
+ btn('重新填',()=>{delete drafts[i];render(i)})
+ say($('next').disabled?fourHint(sel):'四格都对了。再听一遍，或者继续。',!$('next').disabled)}}
+ if(i===4&&exerciseOnly){
+ $('back').disabled=true;$('next').textContent='完成，回到听辨课'
+ $('skip').textContent='先回到听辨课'
+ btn('回到听辨课',()=>location.href='练习册.html#1','actions')
+ }
+ save()
+}
+function map(){location.replace('学程.html')}
+$('next').onclick=$('skip').onclick=()=>{if(exerciseOnly){location.href='练习册.html#1';return}if(location.hash==='#start')history.replaceState(null,'',location.pathname);i===6?location.href='学程.html#NB1':render(i+1)}
+$('back').onclick=()=>render(i-1);$('home').onclick=$('again').onclick=()=>{if(exerciseOnly){location.href='从零开始.html?intro#start';return}location.hash='start';render(0)};$('map').onclick=map
+$('example').onclick=demo;$('mute').onclick=()=>$('fix').hidden=false
+$('send').onclick=async()=>{if(!$('ask').value.trim())return;$('send').disabled=true;const number=i
+ try{const r=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:$('ask').value,context:{title:lessons[i][0],notes:vals}})});let d=await r.json();if(i===number)$('reply').textContent=d.answer||d.error+' '+lessons[i][2]}catch{$('reply').textContent=lessons[i][2]}finally{$('send').disabled=false}}
+fetch('/api/intro').then(r=>r.json()).then(d=>{done=d.done||[];vals=d.vals||vals;sel=d.sel||0;selected=d.selected||0;parentProgress=structuredClone(d)
+ Object.assign(drafts,d.drafts||{})
+ if(exerciseOnly){
+ const work=d.exerciseDraft
+ vals=work?.vals?.some((n,j)=>n!==target[j])?work.vals.slice():[null,null,null,null]
+ sel=work?.sel||0;render(4,true);return
+ }
+ const pageNo=new URLSearchParams(location.search).get('p')
+ const wanted=location.hash==='#start'?0:pageNo!==null&&Number.isInteger(+pageNo)&&pageNo>=0&&pageNo<7?Number(pageNo):d.i||0
+ render(wanted,wanted===d.i);if(location.search&&!exerciseOnly)history.replaceState(null,'',location.pathname+location.hash)
+ if(location.hash==='#map'||(!location.hash&&pageNo===null&&done.length===7&&!$('next').disabled))map()
+ }).catch(()=>$('title').textContent='请从项目里的「启动声芽」打开')
+</script><script type="module" src="精讲入口.js"></script><script type="module" src="排版.js"></script></html>
+

@@ -1,0 +1,167 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><style>html,body{scrollbar-width:none!important}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important}</style><meta name="viewport" content="width=device-width,initial-scale=1"><script defer src="导览.js"></script><title>声芽</title><script src="主题.js"></script><link rel="stylesheet" href="界面.css"><script defer src="界面.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#193934;font:16px/1.8 "Microsoft YaHei",sans-serif}main{max-width:1080px;margin:auto;padding:30px 4vw}header,nav,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:48px}header b{font-size:22px}small,aside{color:#516b65}section{padding:32px 4%;border-radius:24px;background:#fff;margin-top:20px}h1{font-size:clamp(26px,4vw,44px);line-height:1.3;margin:10px 0}button,a{font:inherit;border:none;background:#eaf0e9;color:#214841;border-radius:12px;padding:9px 17px;cursor:pointer;text-decoration:none}button:hover,a:hover{background:#c6e8d4}button[aria-pressed=true],.main{background:#165f51;color:white}.main:hover{background:#207966}nav button{padding:7px 13px}article{background:#123e37;color:white;padding:24px;border-radius:18px;margin:24px 0}#bars{height:110px;display:flex;gap:3px;align-items:center;margin:20px 0}#bars i{flex:1;background:#51847a;border-radius:6px}#bars .on{background:#caf49b}article input{width:100%;accent-color:#b9ef9a}article small{color:#cce5df}#feedback{padding:16px 0;font-weight:bold;color:#995027}aside{padding:18px 0}footer{margin-top:20px}details{margin-top:20px;border-top:1px solid #deded9;padding-top:18px}summary{cursor:pointer;font-weight:bold}p{max-width:48em}a{font-size:14px}button:focus-visible{outline:3px solid #e39844}
+</style><link rel="stylesheet" href="夜间.css"><link rel="stylesheet" href="排版.css"><link rel="stylesheet" href="声芽.css"><link rel="stylesheet" href="练习路径.css"><script defer src="练习路径.js"></script><main><header><b>♫ 声芽　<small>听觉实验室</small></b><a href="练习册.html">回到练习册</a></header>
+<nav id="tabs"></nav><section><small id="count"></small><h1 id="name"></h1><p id="intro"></p><div class="line" id="versions"></div>
+<article><div class="line"><button id="play">▶ 播放</button><button id="again">从头听</button><button id="slow">慢放 ×0.75</button><label><input style="width:auto" type="checkbox" id="loop"> 循环</label><small id="time"></small></div>
+<div id="bars"></div><input type="range" id="seek" value="0" min="0" max="1000" aria-label="播放位置"><small id="beat"></small></article>
+<h3 id="question"></h3><div id="choices" class="line"></div><div id="feedback" role="status"></div><details id="guide"><summary>拆开看 · 试着在软件里做一次</summary><p id="why"></p><p id="task"></p><div class="line" id="files"></div></details><footer><button class="main" id="next">下一组 →</button></footer></section>
+<aside>这里的 WAV 用乐器和人声元音录音演奏，不合成歌词。MIDI 记录按哪个键、什么时候按以及按多久，需要音源才能发声。展开解析后，点击文件名可保存本组练习素材。</aside></main>
+<script>
+const $=id=>document.getElementById(id)
+const names=['01 第一次四拍','02 问与答·主旋律','03 问与答·合奏','04 问与答·改第二小节尾音','05 霓虹路口·速度不变','06 霓虹路口·只听鼓','07 空色·连唱','08 空色·留半拍','09 小星星·听写']
+const lessons=[
+ [
+  "四拍",
+  "听辨首尾两音的高低",
+  "先听四声钢琴音。再播放一次，跟着第一声轻轻哼，保持这个音，听第四声能不能和它重合。",
+  72,
+  [
+   [
+    0,
+    "听四个音"
+   ]
+  ],
+  "第四声比第一声高、低，还是一样高？",
+  [
+   "更高",
+   "一样高",
+   "更低"
+  ],
+  1,
+  "重新播放时先忽略中间两声，在心里默哼第一声直到第四声响起，再对比两者的音高。",
+  "这四声依次是 Do、Re、Mi、Do，每声各占一拍。第一声和第四声都是同一个 Do，所以两者的音高一样高。",
+  "打开 Cubase，新建钢琴乐器轨并创建一小节的 MIDI 片段，双击打开钢琴卷帘。将网格设为 1/4（四分音符），用画笔工具在第 1 至第 4 拍依次画下 C3、D3、E3、C3 四个各占一拍的音符，按空格键播放核对首尾两音。"
+ ],
+ [
+  "问与答",
+  "比较第二小节的最后一个音",
+  "先听纯旋律。再把进度拖到第 4 秒，分别听合奏 A 和合奏 B。注意第 4.5 秒开始的长音。",
+  80,
+  [
+   [
+    1,
+    "纯旋律"
+   ],
+   [
+    2,
+    "合奏 A"
+   ],
+   [
+    3,
+    "合奏 B"
+   ]
+  ],
+  "合奏 B 的这个长音比合奏 A 更高还是更低？",
+  [
+   "变低",
+   "变高",
+   "完全没变"
+  ],
+  0,
+  "先听纯旋律记住走向，再按 80 BPM 均匀数满八拍，把注意力集中在第 7 到第 8 拍的上方旋律音，不要被下方不变的和弦分散注意。",
+  "三版速度均为 80 BPM，第 2 小节的 G 和弦在两版合奏里保持不变。变化出在第 7 拍起持续两拍的旋律尾音：合奏 A 停在 Re，合奏 B 将该尾音向下移到了 Do，因此两版结尾的音高与听感不同。",
+  "在 Cubase 将工程速度设为 80 BPM，新建旋律与和弦两条钢琴轨，写出两小节片段。第 2 小节和弦轨保持 G 和弦不变，旋律轨第 7 拍起画两拍 Re 播放一遍。再复制该片段，只把第 7 拍起的尾音下移为两拍 Do，两版交替播放对照。"
+ ],
+ [
+  "节奏",
+  "听辨后半段鼓组的变化",
+  "在「合奏」里跟着鼓声匀速点手指。到第 5 小节（约 8.9 秒）时，手指还能按原来的速度点吗？再切到「只听鼓」核对。",
+  108,
+  [
+   [
+    4,
+    "合奏"
+   ],
+   [
+    5,
+    "只听鼓"
+   ]
+  ],
+  "到了后半段（第 5 小节起），声音发生了哪一项变化：整首加速、踩镲更密，还是底鼓消失？",
+  [
+   "整首加速",
+   "踩镲更密",
+   "底鼓消失"
+  ],
+  1,
+  "切到“只听鼓”重新播放，跟着前四小节的固定拍速用手打拍子，同时分开留意低沉底鼓和细碎踩镲。",
+  "整段速度始终保持在 108 BPM，没有加速，底鼓也完整保留。变化出现在第 5 小节：踩镲从每拍敲一次改为每拍敲两次，拍内敲击变密，所以后半段听起来更紧凑，正确选项是踩镲更密。",
+  "在 Cubase 将工程速度设为 108 BPM，新建鼓轨并创建 8 小节 MIDI 事件。在钢琴卷帘或鼓组编辑器里，第 1 至 8 小节保持相同的底鼓拍位。第 1 至 4 小节每拍画一下闭镲，第 5 至 8 小节将网格调到 1/8（八分音符）并改为每拍画两下闭镲，播完对比前后四小节。"
+ ],
+ [
+  "换气",
+  "对比两版人声的尾音长短",
+  "A、B 两版都是两组共八声人声元音。请边听边数每组四拍，重点留意第四声何时停住。",
+  90,
+  [
+   [
+    6,
+    "版本 A"
+   ],
+   [
+    7,
+    "版本 B"
+   ]
+  ],
+  "对比 A 版和 B 版，哪一版在每组第四个音上更早结束？",
+  [
+   "版本 A",
+   "版本 B"
+  ],
+  1,
+  "从第 2 秒开始听第四声。下一句在约 2.67 秒开始，两版都一样。哪一版在这之前多出了一段安静？",
+  "两版速度都是 90 BPM，且都包含两组四音。A 版每组第四个音占满整拍，B 版把两组里的第四个音都缩短了半拍，因此在第四拍后半空出了半拍停顿，更早结束的是 B 版。",
+  "打开 VOCALOID，将速度设为 90 BPM，在日语声库轨道上连续画出两组各四个一拍音符，分别输入日语歌词“そ”“ら”“い”“ろ”。先播放一遍，再把两组里最后一个“ろ”的右边缘都向左拖短半拍，重新播放对比句间停顿。"
+ ],
+ [
+  "听写",
+  "听七声旋律判断第三声音高",
+  "播放小星星开头七个音，已知第一声是 Do，最后一声占两拍。请边听边数到第三声判断它的音高。",
+  84,
+  [
+   [
+    8,
+    "听开头"
+   ]
+  ],
+  "已知第一声是 Do，这段旋律的第三声是 Re、Mi，还是 Sol？",
+  [
+   "Re",
+   "Mi",
+   "Sol"
+  ],
+  2,
+  "先记住第一声 Do 的音高，播完前两声后紧盯第三声向上跳开的幅度，也可以在心里顺着 Do、Re、Mi、Fa、Sol 逐级往上数。",
+  "小星星开头七个音依次是 Do、Do、Sol、Sol、La、La、Sol，前六声各占一拍，第七声占两拍。第三声从 Do 直接向上跨到 Sol，所以正确选项是 Sol。",
+  "在 Cubase 新建钢琴乐器轨，画两小节的 MIDI 片段。双击打开钢琴卷帘，将网格设为 1/4（四分音符），依次画出 C3、C3、G3、G3、A3、A3 六个一拍音符，再在第七音画出两拍长的 G3。按空格键播放，对照左侧琴键行核对第三声 G3 与第一声 C3 的音高距离。"
+ ]
+]
+const player=new Audio();player.volume=.45
+document.addEventListener('musicstop',()=>player.pause())
+let idx=0,ver=0
+function buttons(el,labels,fn,selected=-1){$(el).replaceChildren(...labels.map((label,i)=>{const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',i===selected);b.onclick=()=>fn(i);return b}))}
+function select(v,keep=true){
+const was=!player.paused,t=keep?player.currentTime:0;player.pause();ver=v
+const ls=lessons[idx],n=names[ls[4][v][0]]
+buttons('versions',ls[4].map(x=>x[1]),select,v)
+player.onloadedmetadata=()=>{player.currentTime=Math.min(t,player.duration);if(was)start();draw()}
+player.src=n+'.wav'
+$('files').replaceChildren(...['mid','wav'].map(ext=>{const a=document.createElement('a');a.href=n+'.'+ext;a.download=n+'.'+ext;a.textContent='保存 '+ext.toUpperCase()+' · '+n;return a}))
+}
+function show(i){player.pause();idx=i;const l=lessons[i];buttons('tabs',lessons.map((a,j)=>'0'+(j+1)+'  '+a[0]),show,i)
+$('count').textContent='实验 0'+(i+1)+' / 05';$('name').textContent=l[1];$('intro').textContent=l[2];$('question').textContent=l[5];$('feedback').textContent='';$('why').textContent=l[9];$('task').textContent=l[10];$('guide').open=false
+buttons('choices',l[6],k=>{$('feedback').textContent=k===l[7]?'答对了。解析和软件练习已展开。':l[8];$('guide').open=k===l[7]})
+$('next').textContent=i===4?'回到第一组 ↺':'下一组 →'
+$('bars').showAt?.(idx,0)
+select(0,false)}
+function draw(){const t=player.currentTime,d=Number.isFinite(player.duration)&&player.duration>0?player.duration:1,b=Math.min(Math.max(0,Math.round((d-.4)*lessons[idx][3]/60)-1),Math.floor(t*lessons[idx][3]/60))
+$('seek').value=t/d*1000;$('time').textContent=t.toFixed(1)+' / '+d.toFixed(1)+' 秒';$('beat').textContent='第 '+(1+Math.floor(b/4))+' 小节　•　第 '+(1+b%4)+' 拍'
+$('bars').showAt?.(idx,t*lessons[idx][3]/60)}
+async function start(){try{await player.play()}catch{$('feedback').textContent='示范音频未能播放。请切换版本再试，或检查安装是否完整。'}}
+player.onplay=()=>$('play').textContent='Ⅱ 暂停';player.onpause=()=>$('play').textContent='▶ 播放'
+$('play').onclick=()=>player.paused?start():player.pause();$('again').onclick=()=>{player.currentTime=0;start()};$('slow').onclick=()=>{player.defaultPlaybackRate=player.playbackRate=player.playbackRate===1?.75:1;$('slow').textContent=player.playbackRate===1?'慢放 ×0.75':'恢复原速'}
+$('loop').onchange=e=>player.loop=e.target.checked;$('seek').oninput=e=>{if(Number.isFinite(player.duration))player.currentTime=e.target.value*player.duration/1000};$('next').onclick=()=>show((idx+1)%5);show(Math.min(4,Math.max(0,parseInt(location.hash.slice(1)) - 1 || 0)));setInterval(draw,80)
+window.addEventListener('hashchange',()=>show(Math.min(4,Math.max(0,parseInt(location.hash.slice(1))-1||0))))
+</script></html>
+

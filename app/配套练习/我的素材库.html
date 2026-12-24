@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>声芽</title><script src="主题.js"></script><link rel="stylesheet" href="界面.css"><link rel="stylesheet" href="排版.css"><link rel="stylesheet" href="声芽.css"><link rel="stylesheet" href="夜间.css"><script defer src="导览.js"></script>
+<style>
+body{margin:0}#shelf{--ink:#153e37;--weak:#4e6661;--card:#fff;--border:#cedfd9;--tint:#e1f3eb;--accent:#10634e;width:min(1100px,94%);margin:30px auto 80px;color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+[data-theme=dark] #shelf{--ink:#ecf4f7;--weak:#b4c7d4;--card:#172a40;--border:#395068;--tint:#224250;--accent:#26745f}
+#shelf *{box-sizing:border-box}#shelf h1{font-size:32px;margin:0}#shelf h2{font-size:19px;margin:0;overflow-wrap:anywhere}#shelf p{margin:6px 0;color:var(--weak)}
+#shelf .line{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#shelf .spread{justify-content:space-between}#shelf input,#shelf select,#shelf button{border-radius:12px;border:1px solid var(--border);font:inherit;font-size:15px;background:var(--card);color:var(--ink);line-height:1.45;padding:9px 14px;max-width:100%;height:auto}
+#shelf button:hover{background:var(--tint)}#shelf button.solid{background:var(--accent);color:white;border-color:transparent}#shelf button:disabled{opacity:.52}#shelf .filters{margin:18px 0 14px}#shelf #search{flex:1;min-width:150px}
+#shelf .tile{background:var(--card);border-radius:20px;padding:19px 22px;margin:12px 0;border:1px solid var(--border)}#shelf small{color:var(--weak);font-size:14px}#shelf .tag{background:var(--tint);padding:3px 11px;border-radius:40px;font-size:13px}#shelf .actions{margin-top:12px}
+#shelf .empty{padding:42px 20px;text-align:center;border:1px dashed var(--border);border-radius:18px}
+#shelf .alert{border-radius:12px;padding:10px 14px;background:var(--tint);overflow-wrap:anywhere}#shelf .alert:empty{display:none}#shelf .picked{border-color:#469e83}
+#shelf .tile select{max-width:min(100%,320px)}#shelf .tile audio{width:100%;height:38px;margin-top:10px}
+</style></head><body>
+<main id="shelf">
+<div class="line spread"><div><h1>我的素材库</h1><p>导入一次，随时拆解、分轨或跟弹。文件和分析结果保存在这台电脑上。</p></div>
+<div class="line"><button id="reload">刷新</button><button class="solid" id="add">＋ 导入音乐</button><input hidden id="upload" type="file" accept=".wav,.flac,.mp3,.ogg,.m4a,.mid,.midi"></div></div>
+<div class="filters line"><input id="search" type="search" aria-label="搜索素材" placeholder="搜索曲名或试作"><select id="filter" aria-label="筛选素材"><option value="">全部素材</option><option value="audio">音频</option><option value="midi">MIDI</option><option value="score">已有参考谱</option><option value="stems">已分轨</option></select><small id="count"></small></div>
+<div role="status" class="alert" id="message"></div>
+<div id="assets"></div>
+<p>支持 MP3、WAV、FLAC、M4A、OGG 和 MIDI。音频最长 15 分钟，最大 512 MB。归档后的素材可在「项目」里恢复。</p>
+</main>
+<script type="module" src="我的素材库.js"></script></body></html>

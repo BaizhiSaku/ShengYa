@@ -1,0 +1,1724 @@
+/* 声芽 006 · 共用字级及半透明界面 */
+:root[data-page]{
+ --bg:#f1f6f6;--paper:#fff;--mist:#e7f2ed;--glass:rgba(255,255,255,.77);--border:#d3e1dc;
+ --line:#cbdcd6;--text:#142d2a;--sub:#4d6462;--green:#116950;--on:#fff;--amber:#ffbf59;--violet:#6558aa;
+ --bad:#a33933;--shade:0 9px 32px #12392f0a,0 1px 3px #12392f06;--blur:blur(24px) saturate(140%);
+ --h1:28px;--h2:20px;--copy:17px;--label:15px;--aux:13px;
+ --font:"Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+}
+:root[data-theme=dark][data-page]{
+ --bg:#0b151a;--paper:#17252a;--mist:#213a38;--glass:rgba(21,36,41,.85);--border:#30474b;--line:#40595d;
+ --text:#edf6f3;--sub:#adc1c2;--green:#87e3c3;--on:#0a2921;--violet:#c5baff;--bad:#ffa398;
+ --shade:0 12px 38px #0002;--blur:blur(24px) saturate(125%);filter:none!important
+}
+html[data-page][data-theme]{
+ --pg-card:var(--paper);--pg-ink:var(--text);--pg-green:var(--green);--pg-line:var(--border);--pg-soft:var(--mist);--pg-dim:var(--sub);--pg-bg:var(--bg);
+ background:var(--bg);color-scheme:light
+}
+html[data-page][data-theme=dark]{color-scheme:dark}
+html[data-page][data-theme] body{font-family:var(--font);font-variant-numeric:tabular-nums;--ink:var(--text);--dim:var(--sub);--soft:var(--mist);--canvas:var(--bg)}
+html[data-page][data-theme]:not([data-inline]) body:has(.syHeader){background:
+ radial-gradient(ellipse at 5% 5%,#42d5b82c,transparent 48%),
+ radial-gradient(ellipse at 99% 14%,#9a83fc2e,transparent 48%),
+ radial-gradient(ellipse at 77% 95%,#68b6f41c,transparent 42%),var(--bg)!important;background-attachment:fixed;color:var(--text);min-height:100dvh}
+html[data-page][data-theme] body :focus-visible{outline:3px solid #bb7b27;outline-offset:2px}
+html[data-page][data-theme] [hidden]{display:none!important}
+html[data-page][data-theme] :is(.syHeader,.tutBar,.tutPages,.navPop,.unitRail){backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur)}
+html[data-page][data-theme] :is(.syHeader,.syActions,.syNav,.syLogo,.syNav>a,.syNav summary,.syActions button){display:flex;align-items:center}
+html[data-page][data-theme] .syHeader{position:relative;z-index:25;min-height:68px;padding:0 max(5%,calc(50vw - 690px));gap:clamp(24px,5vw,110px);background:var(--glass);border-bottom:1px solid var(--border);margin-top:-8px}
+html[data-page] .syHeader svg,html[data-page] .tutBar svg{width:19px;height:19px;flex:none}
+html[data-page] .syLogo{gap:9px;font-size:22px;font-weight:700;letter-spacing:.06em;color:var(--text);text-decoration:none;flex:none}
+html[data-page] .syLogo .mark{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#0c544d,#188069);color:#ceffdb;box-shadow:0 4px 12px #0b76632b}
+html[data-page] .mark svg{width:25px;height:25px}
+html[data-page] .syNav{gap:8px}
+html[data-page] .syNav details{border:0;position:relative;margin:0;padding:0}
+html[data-page] .syNav details summary::-webkit-details-marker{display:none}
+html[data-page] .syNav :is(summary,a),html[data-page] .syActions button{
+ list-style:none;gap:7px;color:var(--sub);border:0;background:none;border-radius:10px;font-size:var(--label);line-height:1.5;
+ padding:9px 14px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap;min-height:40px}
+html[data-page] .syNav summary svg:last-child{width:12px}
+html[data-page] .syNav :is(summary,a):hover,html[data-page] .syNav .active:is(a),html[data-page] .syNav .active summary,html[data-page] .syNav [open] summary,html[data-page] .syActions button:hover{background:var(--mist);color:var(--green)}
+html[data-page] .syActions{margin-left:auto;gap:8px}
+html[data-page] .syActions button{border:1px solid var(--border);padding:8px 12px;color:var(--text);background:var(--glass)}
+html[data-page] .syActions .syNight{width:40px;justify-content:center;padding:7px}
+html[data-page] .syNav .navPop{position:absolute;top:calc(100% + 7px);left:0;min-width:184px;padding:6px;background:var(--paper);box-shadow:0 14px 40px #10293420;border:1px solid var(--border);border-radius:15px}
+html[data-page] .navPop a{display:block;color:var(--text)}
+html[data-page][data-theme] .syHeader{padding-right:max(132px,calc(50vw - 690px))}
+html[data-page]:not(.syCourse) .syNotes{display:none!important}
+html[data-page].tutorial .syHeader{display:none!important}
+@media(max-width:900px){
+ html[data-page][data-theme] .syHeader{padding:9px 86px 9px 18px;gap:12px}
+ html[data-page] .syNav :is(summary,a){padding-inline:9px;font-size:14px}
+ html[data-page] .syLogo{font-size:19px}
+}
+@media(max-width:745px){
+ html[data-page][data-theme] .syHeader{flex-wrap:wrap;padding:9px 14px 5px;gap:6px}
+ html[data-page][data-theme] .syHeader .syActions{margin-right:62px}
+ html[data-page] .syNav{order:3;width:100%;gap:2px;justify-content:space-between}
+ html[data-page] .syNav>details:nth-last-child(-n+2) .navPop{right:0;left:auto}
+ html[data-page] .syNav :is(summary,a){font-size:14px;padding:7px 8px;gap:4px}
+ html[data-page] .syNav svg:first-child{display:none}
+}
+/* 学习地图 */
+html.syMap[data-page] #home.wide{zoom:1;display:flex;flex-direction:column;gap:22px;width:90%;max-width:1380px;min-height:0;margin:0 auto;padding:26px 0 38px}
+html.syMap #home.wide .library{display:none}
+html.syMap[data-page] #home.wide .banner{position:relative;isolation:isolate;display:flex;align-items:center;gap:22px;margin:0;padding:26px 36px;min-height:172px;border-radius:24px;text-align:left;color:white;background:radial-gradient(ellipse at 88% 140%,#7664bc 0%,transparent 58%),linear-gradient(115deg,#103536,#13635e 62%,#397a88);overflow:hidden;box-shadow:0 14px 32px #163f481c}
+html.syMap #home .banner .mapArt{position:absolute;top:0;bottom:0;right:-3%;width:51%;display:grid;place-items:center;z-index:-1;pointer-events:none}
+html.syMap #home .mapArt svg{width:100%;max-height:100%}
+html.syMap[data-page] #home .banner>div:first-child{flex:1;max-width:48%;text-align:left}
+html.syMap[data-page] #home #welcome{font-size:clamp(26px,2.1vw,34px);line-height:1.4;margin:5px 0;letter-spacing:0;font-weight:600;text-align:left;color:white}
+html.syMap[data-page] #home #goal{font-size:16px;line-height:1.65;margin:0;color:#dcf6ee;max-width:42em;text-align:left}
+html.syMap[data-page] #home #where{color:#a8ebd2;letter-spacing:.05em;font-size:14px;line-height:1.5}
+html.syMap[data-page] #home #resume{background:#ceffe3;border:0;color:#0a4937;min-height:47px;padding:11px 21px;font-size:16px;box-shadow:0 4px 18px #0b232b25;line-height:1.55;border-radius:13px;max-width:34%;text-align:center}
+html.syMap #home .banner #resume:hover{transform:translateY(-2px);text-decoration:none}
+html.syMap[data-page] #home[data-level="1"] .banner{flex-direction:column;align-items:flex-start;justify-content:center;gap:17px;padding:24px 34px}
+html.syMap[data-page] #home[data-level="1"] .banner>div:first-child{max-width:57%}
+html.syMap[data-page] #home[data-level="1"] #parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:20px;margin:0!important;flex:none}
+html.syMap[data-page] #home[data-level="1"] .stageSection{
+ display:flex;flex-direction:column;align-items:stretch;border:1px solid var(--border);border-radius:22px;overflow:hidden;
+ background:var(--glass);box-shadow:var(--shade);backdrop-filter:var(--blur);--accent:var(--green);--tint:#51cfb422}
+html.syMap[data-page] #home[data-level="1"] [data-level="2"]{--accent:var(--violet);--tint:#a389f52b}
+html.syMap[data-page] #home[data-level="1"] [data-level="3"]{--accent:#3063ac;--tint:#70aef62b}
+html.syMap[data-theme=dark] #home[data-level="1"] [data-level="3"]{--accent:#91c6ff}
+html.syMap[data-page] #home[data-level="1"] .stageHeading{
+ display:block!important;min-height:0;position:relative;flex:none;padding:23px 24px;background:linear-gradient(112deg,var(--tint),transparent);
+ border-bottom:1px solid var(--border);color:var(--text);text-align:left;text-decoration:none}
+html.syMap[data-page] #home .partEmblem{width:62px;position:absolute;right:18px;top:12px;color:var(--accent)}
+html.syMap[data-page] #home .stageHeading .stageNumber{background:none;color:var(--accent);font-size:13px;letter-spacing:.12em;display:block;padding:0;margin:0;height:auto;width:auto;font-weight:600}
+html.syMap[data-page] #home .stageHeading h2{font-size:clamp(19px,1.45vw,23px);line-height:1.5;margin:6px 0 8px;color:var(--text);font-weight:600}
+html.syMap[data-page] #home .stageHeading>p{font-size:15px;line-height:1.7;min-height:3.4em;max-width:none;color:var(--sub);margin:0;text-wrap:pretty}
+html.syMap #home[data-level="1"] .stageUnits{display:grid;grid-template-rows:repeat(3,1fr);padding:0 14px;margin:0;flex:1}
+html.syMap[data-page] #home .stageUnits li{display:block;padding:0;margin:0;min-width:0}
+html.syMap #home .stageUnits li+li{border-top:1px solid var(--border)}
+html.syMap[data-page] #home .stageUnit{display:flex;flex-direction:column;justify-content:center;height:100%;border-radius:12px;margin:0;padding:17px 10px;gap:6px;text-align:left;text-decoration:none;color:var(--text);border:1px solid transparent}
+/* 仅内收高亮底色和键盘焦点环，整行仍可点击。行间已有 4px 间隔。 */
+html.syMap[data-page] #home .stageUnit{isolation:isolate;position:relative}
+html.syMap[data-page] #home .stageUnit:is(:hover,:focus-visible,.nowRow){background:transparent;outline:none}
+html.syMap[data-page] #home .stageUnit::before{
+ content:"";position:absolute;inset:5px -1px 1px;border-radius:10px;z-index:-1;pointer-events:none
+}
+html.syMap[data-page] #home .stageUnits li:last-child .stageUnit::before{bottom:5px}
+html.syMap[data-page] #home .stageUnit:is(:hover,:focus-visible,.nowRow)::before{background:var(--tint)}
+html.syMap[data-page] #home .stageUnit:focus-visible::before{outline:2px solid var(--gold);outline-offset:-2px}
+@media(prefers-reduced-motion:no-preference){
+ html.syMap[data-page] #home .stageUnit::before{transition:background-color .15s}
+}
+html.syMap[data-page] #home .stageUnit .between{display:flex;gap:5px;align-items:center;flex-wrap:nowrap;justify-content:space-between}
+html.syMap[data-page] #home .stageUnit strong{font-size:16px;font-weight:600;line-height:1.5;color:var(--text)}
+html.syMap[data-page] #home .unitGoal{display:block;color:var(--sub);font-size:14px;line-height:1.5}
+html.syMap[data-page] #home .stageUnit small{color:var(--sub);font-size:13px;line-height:1.5;flex:none}
+.unitMeter{display:flex;gap:2px;margin-top:5px;width:100%}
+.unitMeter i{display:block;border-radius:2px;flex:1;height:5px;background:var(--border)}
+.unitMeter .complete{background:var(--accent)}.unitMeter .answered{background:color-mix(in srgb,var(--accent) 56%,var(--border))}
+html.syMap[data-page] #home .stageSection .enter{color:var(--accent);display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);padding:14px 24px;text-decoration:none;gap:5px;margin:0;background:var(--tint)}
+html.syMap[data-page] #home .stageSection .enter small{color:var(--sub);font-size:13px}
+html.syMap[data-page] #home .stageSection .enter b{font-size:15px;color:var(--accent)}
+@media(min-width:1000px) and (max-height:820px){
+ html.syMap[data-page] #home.wide{gap:14px;padding:15px 0}
+ html.syMap[data-page] #home[data-level="1"] .banner{min-height:115px;flex-direction:row;gap:20px;align-items:center;justify-content:flex-start;padding:19px 26px}
+ html.syMap #home .banner .mapArt{width:40%}
+ html.syMap[data-page] #home .stageUnit{padding-block:10px;gap:3px}
+ html.syMap[data-page] #home[data-level="1"] .stageHeading{padding:13px 20px}
+ html.syMap[data-page] #home .stageHeading h2{margin:3px 0 6px}
+ html.syMap[data-page] #home .stageSection .enter{padding-block:10px}
+ html.syMap[data-page] #home .partEmblem{width:42px;right:12px}
+}
+@media(max-width:1140px){
+ html.syMap[data-page] #home.wide{width:95%}
+ html.syMap[data-page] #home[data-level="1"] #parts{gap:12px}
+ html.syMap[data-page] #home .partEmblem{width:35px;top:10px}
+}
+@media(max-width:999px){
+ html.syMap[data-page] #home[data-level="1"] #parts{grid-template-columns:1fr}
+ html.syMap[data-page] #home .stageHeading>p{min-height:0}
+ html.syMap[data-page] #home.wide{width:93%;padding:16px 0}
+ html.syMap[data-page] #home .banner .mapArt{opacity:.35}
+ html.syMap[data-page] #home[data-level="1"] .banner>div:first-child{max-width:80%}
+ html.syMap[data-page] #home #resume{max-width:100%}
+ html.syMap[data-page] #home .partEmblem{width:50px}
+}
+
+
+html.syMap #home[data-level="2"] .banner,html.syMap #home[data-level="end"] .banner{min-height:110px;padding:20px 26px}
+html.syMap #home[data-level="2"] .banner>div:first-child{max-width:none}
+html.syMap #home #previousWork{color:var(--green);flex:none;border:1px solid var(--line);background:var(--mist);padding:9px 13px;font-size:14px;border-radius:10px}
+html.syMap #home[data-level="2"] #parts{margin:0!important;display:block;flex:none}
+html.syMap #home[data-level="2"] .stageSection{display:grid;grid-template-columns:clamp(212px,20vw,292px) minmax(0,1fr);align-items:start;background:transparent;border:none;gap:20px;overflow:visible}
+html.syMap #home[data-level="2"] .unitTabs{display:flex;flex-direction:column;gap:12px;border:none;padding:0;background:none}
+html.syMap #home[data-level="2"] .unitTabs .unitSummary{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:start;justify-content:start;text-align:left;border:1px solid var(--border);border-radius:16px;padding:18px!important;gap:10px;background:var(--glass);color:var(--text);width:100%;min-height:0}
+html.syMap #home[data-level="2"] .unitSummary .unitText{text-align:left!important}
+html.syMap #home[data-level="2"] .unitSummary[aria-selected=true]{background:var(--green);color:var(--on);box-shadow:var(--shade)}
+html.syMap #home .unitSummary[aria-selected=true] :is(strong,small,b){color:inherit}
+html.syMap #home .unitTabs .unitSummary:hover:not([aria-selected=true]){border-color:var(--green)}
+html.syMap #home .unitSummary .unitText small{display:none}
+html.syMap #home .unitSummary .unitProgress{grid-column:2;font-size:13px;color:inherit}
+html.syMap #home .unitIndex{font-size:15px;color:var(--green);background:var(--mist);width:auto;height:auto;padding:3px 5px;border-radius:7px}
+html.syMap #home .unitSummary[aria-selected=true] .unitIndex{background:#ffffff26}
+html.syMap #home[data-level="2"] .courseUnit{border:0;background:none;min-width:0;grid-column:2}
+html.syMap #home[data-level="2"] .unitBody{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(255px,1fr);grid-template-rows:auto 1fr;gap:16px;align-items:start;padding:0!important}
+html.syMap #home .unitBody :is(.outline,.unitProof,.unitPreview),html.syMap #home #works{background:var(--glass);border-radius:18px;border:1px solid var(--border);box-shadow:var(--shade);margin:0}
+html.syMap #home .courseUnit .outline{grid-column:1;grid-row:1/3;columns:auto;display:block;padding:10px 18px}
+html.syMap #home .courseUnit .topicGroup{padding:0;border:0}
+html.syMap #home .topicGroup+.topicGroup{border-top:1px solid var(--border)}
+html.syMap #home .courseUnit .topicGroup summary{font-size:16px;font-weight:600;line-height:1.45;min-height:44px;padding:12px 4px;margin:0;border:none;text-align:left}
+html.syMap #home .courseUnit .topicGroup[open] summary{color:var(--green)}
+html.syMap #home .courseUnit .topicGroup[open]{padding-bottom:10px}
+html.syMap #home .courseUnit .outline .lessonRow{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:8px;text-align:left;padding:9px 10px!important;min-height:41px!important;color:var(--text);font-size:15px!important;line-height:1.5;text-decoration:none;white-space:normal}
+html.syMap #home .courseUnit .lessonName{padding:0;text-indent:0;min-width:0;overflow-wrap:anywhere}
+/* 高亮只绘制在行内，所有课号共用同一列起点。 */
+html.syMap #home .courseUnit .outline .lessonRow{position:relative;isolation:isolate;padding-inline:14px 10px!important}
+html.syMap #home .courseUnit .outline .lessonRow:is(:hover,:focus-visible,.nowRow){color:var(--green);background:transparent;outline:none}
+html.syMap #home .courseUnit .outline .lessonRow::before{position:absolute;content:"";pointer-events:none;inset:2px 0;border-radius:7px;z-index:-1}
+html.syMap #home .courseUnit .outline .lessonRow:is(:hover,:focus-visible,.nowRow)::before{background:var(--mist)}
+html.syMap #home .courseUnit .outline .lessonRow.nowRow::before{box-shadow:inset 4px 0 var(--amber)}
+html.syMap #home .courseUnit .outline .lessonRow:focus-visible::before{outline:2px solid var(--gold);outline-offset:-2px}
+html.syMap #home .lessonRow .lessonNumber{color:var(--sub);font-size:13px;font-variant-numeric:tabular-nums}
+html.syMap #home .courseUnit .lessonRow small{font-size:13px;color:var(--sub);text-indent:0}
+html.syMap #home .courseUnit .unitProof,html.syMap #home .unitPreview{display:flex;flex-direction:column;align-items:flex-start;gap:12px;grid-column:2;padding:20px 22px}
+html.syMap #home .unitPreview{grid-row:1}
+html.syMap #home .unitPreview strong{font-size:19px;line-height:1.5}
+html.syMap #home .unitPreview p,html.syMap #home .courseUnit .unitProof p{font-size:16px;line-height:1.75;margin:0;color:var(--text)}
+html.syMap #home .courseUnit .unitProof{grid-row:2}
+html.syMap #home .unitProof .unitLead,html.syMap #home .lessonBrief{display:none}
+html.syMap #home .unitProof strong{display:block;color:var(--green);margin-bottom:6px}
+html.syMap #home .unitProof .btn.go{background:var(--mist);color:var(--green);border:0}
+html.syMap #home .unitPreview .btn{color:var(--green);background:transparent;padding:0;border:0}
+html.syMap #home .projectRow{border-top:1px solid var(--border)}
+html.syMap #home[data-level="2"] .allUnits{grid-template-columns:repeat(3,minmax(0,1fr))}
+html.syMap #home[data-level="2"] .allUnits .unitTabs,html.syMap #home .allUnits .unitPreview{display:none}
+html.syMap #home[data-level="2"] .allUnits .courseUnit{grid-column:auto;grid-row:auto}
+html.syMap #home[data-level="2"] .allUnits .unitBody{display:flex;padding:20px!important;gap:12px;flex-direction:column;background:var(--glass);border:1px solid var(--border);border-radius:18px;align-items:stretch}
+html.syMap #home .allUnits .unitBody :is(.outline,.unitProof){padding:0;background:none;border:0;box-shadow:none}
+html.syMap #home .allUnits .unitProof{order:3}
+html.syMap #home .allUnits .unitHead{display:flex;align-items:center;gap:10px}
+html.syMap #home .allUnits .unitHead p,html.syMap #home .planSteps,html.syMap #home .planNote,html.syMap #home .planTitle{display:none}
+html.syMap #home .allUnits .unitHead h2{font-size:19px;margin:0}
+html.syMap #home .allUnits .unitProof strong{display:none}
+html.syMap #home .allUnits .unitProof .proofText{font-size:14px}
+html.syMap #home #proof .between{padding:13px 6px;border-bottom:1px solid var(--border)}
+html.syMap #home #proof a{color:var(--green);font-weight:600}
+@media(max-width:1060px){
+ html.syMap #home[data-level="2"] .stageSection{grid-template-columns:1fr;gap:12px}
+ html.syMap #home[data-level="2"] .unitTabs{flex-direction:row;gap:6px}
+ html.syMap #home[data-level="2"] .unitTabs .unitSummary{display:flex;flex:1 1 0!important;padding:10px 6px!important}
+ html.syMap #home[data-level="2"] .unitTabs .unitSummary .unitProgress{display:none}
+ html.syMap #home[data-level="2"] .courseUnit{grid-column:auto}
+ html.syMap #home .banner{flex-wrap:wrap}
+}
+@media(max-width:760px){
+ html.syMap[data-page] #home[data-level="2"] .banner,html.syMap #home[data-level="end"] .banner{display:grid;grid-template-columns:1fr;padding:18px;gap:12px}
+ html.syMap #home #previousWork{justify-self:start}
+ html.syMap #home[data-level="2"] :is(.unitBody,.allUnits){display:flex;flex-direction:column;align-items:stretch;gap:12px}
+ html.syMap #home .courseUnit .outline{padding:7px 12px}
+ html.syMap #home .unitPreview{display:none}
+ html.syMap #home .courseUnit .lessonBrief{display:block}
+ html.syMap #home .allUnits .unitBody .lessonBrief{display:none}
+ html.syMap #home .unitTabs .unitText strong{font-size:14px}
+}
+
+
+/* 课程：标题、试听、解释和统一的底部操作条 */
+html.syCourse{--dock:0px;--barH:74px;--footH:74px;--edge:max(3vw,calc((100vw - var(--dock) - 1460px)/2));--in:24px;--gap:18px}
+html.syCourse[data-docked]{--dock:392px}
+html.syCourse.tutorial body{padding:0!important}
+html.syCourse.tutorial .tutBar{height:var(--barH);right:var(--dock);padding:0 var(--edge);gap:18px;border-bottom:1px solid var(--border);background:var(--glass);z-index:20;pointer-events:auto}
+html.syCourse.tutorial .tutBar .syLogo{padding-right:20px;border-right:1px solid var(--line);line-height:36px}
+html.syCourse.tutorial .tutBar .tutTitle{min-height:0;align-items:flex-start;flex-direction:column;gap:1px;font-size:20px;line-height:1.45;font-weight:600;border:0;padding:0;margin:0;min-width:0;text-align:left;border-radius:0;background:none;color:var(--text);text-decoration:none}
+html.syCourse.tutorial .sySection{color:var(--sub);font-size:13px;line-height:1.5;font-weight:400}
+html.syCourse.tutorial .railOpen{order:0;font-size:14px;padding:7px 12px;min-height:36px;flex:none;color:var(--green);background:var(--mist);border:1px solid transparent}
+html.syCourse.tutorial .tutStatus{margin-left:auto;display:block;white-space:nowrap}
+html.syCourse.tutorial .tutStatus small{color:var(--sub);font-size:13px}
+html.syCourse.tutorial .syActions{margin:0;padding-right:68px}
+html.syCourse.tutorial[data-docked] .syActions{padding:0}
+html.syCourse.tutorial .unitRail{top:calc(var(--barH) + 4px);left:var(--edge);max-height:calc(100dvh - var(--barH) - 20px);width:min(395px,94vw);z-index:30;background:var(--glass);border:1px solid var(--border);box-shadow:0 20px 60px #0e282926}
+html.syCourse.tutorial .unitRail .rail{max-height:none;overflow:visible;position:static}
+html.syCourse.tutorial .unitRail a{line-height:1.6;padding:9px 14px;font-size:15px}
+html.syCourse.tutorial .unitRail .sel{color:var(--green);background:var(--mist)}
+html.syCourse.tutorial .tutPages{display:flex;position:fixed;inset:auto var(--dock) 0 0;height:var(--footH);background:var(--glass);border-top:1px solid var(--border);gap:5px;pointer-events:auto;justify-content:center;padding:0 150px;z-index:12}
+html.syCourse.tutorial .tutPages button{display:flex;align-items:center;width:auto;max-width:none;padding:8px 18px;min-height:38px;justify-content:center;font-size:15px;border-radius:20px;color:var(--sub);background:transparent}
+html.syCourse.tutorial .tutPages .now{color:var(--green);box-shadow:none;background:var(--mist);font-weight:600}
+html.syCourse.tutorial .tutPages .now:before{content:"";height:7px;width:7px;border-radius:50%;background:var(--green);margin-right:6px}
+html.syCourse.tutorial .turn{position:fixed;top:auto;bottom:calc((var(--footH) - 46px)/2);z-index:14;flex-direction:row;transform:none;width:auto;min-width:110px;max-width:26vw;height:46px;min-height:46px;padding:0 18px;gap:10px;border-radius:13px;cursor:pointer;line-height:1.3;font-size:15px;font-weight:600}
+html.syCourse.tutorial .turn i{font-style:normal;font-size:24px;font-weight:400;line-height:1}
+html.syCourse.tutorial .turn span{font-size:15px;font-weight:600}
+html.syCourse.tutorial .turn.turnPrev{left:var(--edge);color:var(--sub);background:transparent;border:1px solid var(--line)}
+html.syCourse.tutorial .turn.turnNext{right:calc(var(--edge) + var(--dock));flex-direction:row-reverse;color:var(--on)!important;background:var(--green)!important;border-color:var(--green)!important;box-shadow:0 4px 12px #0a674721}
+html.syCourse.tutorial .turn:hover{filter:brightness(1.06)}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout]{
+ position:fixed;inset:var(--barH) var(--dock) var(--footH) 0;zoom:1;padding:var(--gap) var(--edge);overflow-y:auto;overflow-x:hidden;
+ scrollbar-width:thin;scrollbar-color:var(--line) transparent;display:grid!important;gap:var(--gap);
+ grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-auto-rows:max-content;align-content:start;align-items:start;
+}
+html.syCourse.tutorial #lessonPage.stage[data-layout] .offPage{display:none!important}
+html.syCourse.tutorial #lessonPage.stage[data-layout] .paper{border:1px solid var(--border);background:var(--glass);box-shadow:var(--shade);border-radius:20px;text-align:left;min-width:0;min-height:0;padding:var(--in);margin:0;color:var(--text);max-width:none;align-content:start}
+html.syCourse.tutorial #lessonPage.stage .paper :is(p,.body,.lead){text-align:left;text-wrap:pretty;margin-inline:0;line-height:1.75;max-width:none;font-weight:400;color:var(--text);font-size:var(--copy)}
+html.syCourse.tutorial #lessonPage.stage .paper :is(h2,h3,#task,#question){font-size:var(--h2);font-weight:600;line-height:1.55;letter-spacing:0;color:var(--text);text-wrap:pretty}
+html.syCourse #lessonPage .paper small{font-size:var(--aux);line-height:1.6;color:var(--sub)}
+html.syCourse .stage button.sy-word:not(:hover){background:none!important;box-shadow:none!important;color:inherit!important;text-decoration-color:var(--green)}
+html.syCourse #lessonPage .paper .sy-word small{font:inherit;color:inherit}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=read]{grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;align-content:start}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=read] .theory{
+ grid-column:2;grid-row:1;align-self:stretch;display:flex;flex-direction:column;gap:10px;justify-content:flex-start}
+html.syCourse.tutorial #lessonPage .theoryLabel,html.syCourse.tutorial #lessonPage .listenTag,html.syCourse.tutorial #lessonPage .tryMark{
+ display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--green);line-height:1.45;font-weight:600}
+html.syCourse #lessonPage :is(.theoryLabel,.listenTag,.tryMark):before{content:"";height:14px;width:4px;border-radius:4px;background:var(--green)}
+html.syCourse.tutorial #lessonPage.stage .theory #mainGoal{font-size:clamp(22px,1.65vw,28px);line-height:1.4;font-weight:600;letter-spacing:0;margin:0;text-wrap:pretty}
+html.syCourse.tutorial #lessonPage.stage .paper.theory #body{line-height:1.8;margin:0;max-width:38em}
+html.syCourse.tutorial #lessonPage .syExample{border:0;margin:0;padding:0;background:none;color:var(--text)}
+html.syCourse.tutorial #lessonPage .syExample summary,html.syCourse.tutorial #lessonPage .source summary{font-size:15px;line-height:1.6;color:var(--green);font-weight:600}
+html.syCourse.tutorial #lessonPage #workedExample{margin:8px 0 0;font-size:var(--copy);padding:12px 14px;border-radius:10px;background:var(--mist)}
+html.syCourse.tutorial #lessonPage .showRow.paper{display:contents}
+html.syCourse.tutorial #lessonPage .showRow .split{display:contents!important}
+html.syCourse.tutorial #lessonPage .figBox{grid-column:1;grid-row:1/3;min-height:0;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-start;gap:12px;
+ padding:var(--in);border-radius:22px;position:relative;isolation:isolate;box-shadow:0 9px 26px #102c3021;
+ background:radial-gradient(ellipse at 82% 0%,#285354 0%,transparent 60%),linear-gradient(125deg,#102f30,#10252b);color:#f4fffb}
+html.syCourse.tutorial #lessonPage .figBox .animTop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0}
+html.syCourse.tutorial #lessonPage .figBox .animTop strong{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;color:#e5fff3}
+html.syCourse #lessonPage .figBox .animTop strong:before{content:'示范';font-size:15px;font-weight:400;color:#bad8d1}
+html.syCourse #lessonPage .figBox .animTop small{color:#c4dfd9;font-size:14px}
+html.syCourse #lessonPage .syChart{flex:1;display:grid;place-items:center;width:100%;border-radius:14px;overflow:hidden;min-height:188px;
+ background:linear-gradient(90deg,#8ffff608 1px,transparent 1px),linear-gradient(#8ffff608 1px,transparent 1px),#071f2440;background-size:27px 27px}
+html.syCourse.tutorial #lessonPage .syChart svg{width:100%;height:auto;min-height:0;max-height:38vh;flex:none;background:none;border:0;margin:0;display:block;overflow:visible}
+html.syCourse #lessonPage .syChart text{fill:#cde8e1;font-size:14px}
+html.syCourse #lessonPage .syFigInfo .lineInfo{display:block;color:#c8e4dc;font-size:15px;min-height:24px;margin:0;text-align:center;line-height:1.6}
+html.syCourse #lessonPage .syFigInfo .lineInfo:not([data-event=idle]){color:#ffe1aa}
+html.syCourse.tutorial #lessonPage .ctlBox{grid-column:2;grid-row:2;padding:var(--in);display:flex;gap:10px;align-items:stretch;justify-content:flex-start;background:var(--glass)!important;border:1px solid var(--border);border-radius:20px;box-shadow:var(--shade);min-width:0}
+html.syCourse.tutorial #lessonPage.stage .ctlBox #cue{font-size:var(--h2);line-height:1.55;font-weight:600;color:var(--text);margin:0;text-align:left}
+html.syCourse.tutorial #lessonPage .ctlBox .listenOrder{font-size:16px;line-height:1.6;color:var(--sub);margin:0;text-align:left}
+html.syCourse.tutorial #lessonPage .ctlBox #audioNote{font-size:14px;line-height:1.65;color:var(--sub);margin:0;text-align:left}
+html.syCourse #lessonPage .ctlBox .playerBar{display:none}
+html.syCourse #lessonPage .ctlBox .animTop{display:flex;align-items:center;justify-content:flex-start;margin:0}
+html.syCourse #lessonPage .ctlBox .animTop label{color:var(--sub);font-size:14px;line-height:1.5}
+html.syCourse #lessonPage .syReadControls{display:flex;align-items:center;justify-content:space-between;gap:12px}
+html.syCourse #lessonPage .syTransport{display:flex;align-items:center;gap:8px;padding:10px;background:#d5fff212;border:1px solid #d5fff22b;border-radius:16px;backdrop-filter:blur(12px);flex-wrap:wrap}
+html.syCourse #lessonPage .syTransport :is(button,select),html.syCourse #lessonPage .syModes span{
+ display:inline-flex;align-items:center;justify-content:center;font-size:15px;line-height:1.4;border:0;border-radius:10px;min-height:40px;margin:0;
+ background:#edfdf511!important;color:#eafff6!important;font-weight:500;width:auto;padding:8px 15px}
+html.syCourse #lessonPage .syTransport button:hover{background:#dbfff629!important}
+html.syCourse #lessonPage .syTransport [data-play]{background:var(--amber)!important;color:#251d0c!important;font-weight:600;min-width:128px;height:46px}
+html.syCourse #lessonPage .syTransport [data-play]:hover{background:#ffd38a!important}
+html.syCourse #lessonPage .syTransport .syModes{display:flex;align-items:center;background:#081c21a8;padding:3px;gap:3px;border-radius:12px}
+html.syCourse #lessonPage .syTransport .syModes>*{border:none!important;min-width:42px;padding:6px 10px;min-height:34px;background:none!important}
+html.syCourse #lessonPage .syTransport .syModes.isB{flex-direction:row-reverse}
+html.syCourse #lessonPage .syTransport .syModes .selectedVersion{background:#a4ecd0!important;color:#0b3528!important;font-weight:600}
+html.syCourse #lessonPage .syTransport select{margin-left:auto;min-width:90px;cursor:pointer}
+html.syCourse #lessonPage .syTransport select option{color:#17211d;background:#fff}
+html.syCourse #lessonPage [data-cover]{border-radius:10px;color:var(--green)!important;background:var(--mist)!important;border:1px solid var(--border);padding:7px 14px;min-height:40px}
+html.syCourse #lessonPage .ctlBox #workLabel{display:none}
+html.syCourse #lessonPage.stage .explain .summary{grid-column:1/-1;grid-row:3;align-self:start;padding:17px var(--in);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 18px}
+html.syCourse #lessonPage .summary #storyLabel{display:flex;align-items:center;margin:0;color:var(--green);font-size:16px;font-weight:600;text-align:left}
+html.syCourse #lessonPage .summary #story{text-align:left;font-size:var(--copy);line-height:1.65;margin:0}
+html.syCourse #lessonPage .summary .source{grid-column:2;grid-row:1/3;margin:0;padding:0;border:0}
+html.syCourse #lessonPage .summary .source[open]:not(.syFloating),html.syCourse #lessonPage #musicHistory{grid-column:1/-1;grid-row:auto}
+html.syCourse #lessonPage .summary .source a{overflow-wrap:anywhere;color:var(--green)}
+
+
+/* 练习页和编辑区 */
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice]{grid-template-columns:minmax(0, .88fr) minmax(0,1.12fr)}
+html.syCourse #lessonPage.stage #quiz,html.syCourse #lessonPage.stage .homework{align-self:start;display:block;grid-column:auto;grid-row:auto;min-width:0}
+html.syCourse #lessonPage.stage #quiz{position:sticky;top:0}
+html.syCourse.tutorial #lessonPage.stage #question,html.syCourse.tutorial #lessonPage.stage #task{font-size:var(--h2);margin:8px 0 14px;color:var(--text);line-height:1.55;font-weight:600;max-width:100%;text-align:left}
+html.syCourse #lessonPage.stage #task{margin:0 0 10px}
+html.syCourse #lessonPage #choices{grid-template-columns:1fr;gap:10px;margin:14px 0}
+html.syCourse #lessonPage #choices button{background:var(--paper);color:var(--text);border:1px solid var(--line);border-radius:12px;text-align:left;justify-content:start;font-size:16px;font-weight:500;line-height:1.6;padding:13px 16px;min-height:48px;transition:background .16s,border-color .16s}
+html.syCourse #lessonPage #choices button:before{content:"";height:15px;width:15px;border:1px solid var(--sub);border-radius:50%;margin-right:6px;flex:none}
+html.syCourse #lessonPage #choices button:hover{border-color:var(--green);background:var(--mist)}
+html.syCourse #lessonPage #choices button.chosen{border-color:var(--green);background:var(--mist)}
+html.syCourse #lessonPage #choices button.mistake{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 6%,var(--paper))}
+html.syCourse #lessonPage #choices button.chosen:before,html.syCourse #lessonPage #choices button.mistake:before{content:'✓';border-color:transparent;font-weight:700;font-size:18px;line-height:15px;color:var(--green)}
+html.syCourse #lessonPage #choices button.mistake:before{content:'×';color:var(--bad)}
+html.syCourse #lessonPage #quiz #feedback,html.syCourse #lessonPage #check,html.syCourse #lessonPage .homework .hint{
+ background:var(--mist);color:var(--text);text-align:left;font-size:15px;line-height:1.7;border:0;border-radius:12px;margin:12px 0 0;padding:13px 16px}
+html.syCourse #lessonPage #feedback button{margin:10px 0 0;display:flex}
+html.syCourse #lessonPage #feedback.ok button{background:var(--green);color:var(--on)}
+html.syCourse #lessonPage .sySample .row,html.syCourse #lessonPage #tools .row{justify-content:flex-start;gap:8px;margin:12px 0}
+html.syCourse #lessonPage .sySample .row button,html.syCourse #lessonPage #tools :is(button,a.btn){font-size:15px;line-height:1.45;border:1px solid var(--line);background:var(--paper);color:var(--text);padding:8px 13px;border-radius:10px;min-height:40px;white-space:normal}
+html.syCourse #lessonPage .sySample button:not(:last-child),html.syCourse #lessonPage #tools button[data-play-audio]{background:var(--amber);border-color:transparent;color:#2a1c00}
+html.syCourse #lessonPage .sySample button:hover,html.syCourse #lessonPage #tools button:hover{filter:brightness(.96);border-color:var(--green)}
+html.syCourse #lessonPage #tools button:is(.go,.picked,[aria-pressed=true],.activeTab){background:var(--green);color:var(--on);border-color:var(--green)}
+html.syCourse #lessonPage #tools :is(button.sound,[data-now]){background:var(--amber)!important;color:#241900!important;outline-color:#70481a}
+html.syCourse #lessonPage #tools button.dark:not(.picked){background:#1b3638;color:#effffd}
+html.syCourse #lessonPage #tools .exerciseKeys button{padding:7px 3px;font-size:14px;line-height:1.5}
+html.syCourse #lessonPage #tools :is(p,.body){font-size:16px;line-height:1.72;margin:8px 0;color:var(--text)}
+html.syCourse #lessonPage #tools details{border:1px solid var(--border);background:var(--paper);margin:10px 0;padding:12px 16px;border-radius:13px}
+html.syCourse #lessonPage #tools summary{color:var(--green);font-size:16px;line-height:1.5;text-align:left}
+html.syCourse #lessonPage #tools label{font-size:15px;line-height:1.6;text-align:left}
+html.syCourse #lessonPage #tools label:has(input[type=checkbox]){display:flex;align-items:baseline;gap:7px}
+html.syCourse #lessonPage #tools input[type=checkbox]{flex:none}
+html.syCourse #lessonPage #tools :is(input[type=text],select,textarea){background:var(--paper);color:var(--text);border:1px solid var(--line);border-radius:9px;font:inherit;min-width:0;max-width:100%;margin-block:5px}
+html.syCourse #lessonPage #tools .lyricLine{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+html.syCourse #lessonPage #tools .lyricLine label{display:grid;gap:3px;color:var(--sub);font-size:13px}
+html.syCourse #lessonPage #tools .lyricLine input{width:100%!important;text-align:center;font-size:17px}
+html.syCourse #lessonPage .navFoot{grid-column:1/-1;box-shadow:none;position:static;background:none;border:none;border-top:1px solid var(--border);margin:4px 0 0;padding:16px 0}
+html.syCourse #lessonPage .navFoot #next{display:none}
+html.syCourse #lessonPage .navFoot .bridge{font-size:15px;text-align:right;color:var(--sub)}
+html.syCourse #lessonPage .navFoot .bridge strong{color:var(--green);font-weight:600}
+html.syCourse #lessonPage .navFoot a{background:var(--glass);border:1px solid var(--border);color:var(--text)}
+.syDrums{display:grid;grid-template-columns:48px minmax(0,1fr);gap:6px;align-items:center}
+.syDrums .drumTicks{grid-column:1/-1;display:grid;grid-template-columns:48px repeat(8,minmax(0,1fr));gap:6px;text-align:center;font-size:13px;color:var(--sub)}
+.syDrums>b{font-size:14px}
+html.syCourse #lessonPage #tools .syDrums .exerciseKeys{grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:0}
+html.syCourse #lessonPage #tools .syDrums .exerciseKeys button{min-width:0;min-height:40px;font-size:16px;padding:0}
+html.syCourse #lessonPage #tools .syDrums button[data-hit="1"]{background:var(--mist);color:var(--green)}
+html.syCourse #lessonPage #tools .syDrums button[data-hit="2"]{background:var(--green);color:var(--on)}
+html.syCourse #lessonPage .eventTrace:empty{display:none}
+html.syCourse #lessonPage #tools .eventTrace{display:block;background:var(--mist);padding:12px;border-radius:10px}
+html.syCourse #lessonPage #tools .eventTrace:empty{display:none}
+html.syCourse #lessonPage .paper .sy-word{font:inherit!important;line-height:inherit!important;display:inline!important;min-height:0!important;padding:0!important;margin:0!important;border:none!important;text-align:inherit!important}
+@media(min-height:840px) and (min-width:1550px){html.syCourse{--in:30px;--gap:22px;--edge:max(4vw,calc((100vw - var(--dock) - 1540px)/2))}}
+@media(max-height:800px){
+ html.syCourse{--barH:60px;--footH:60px;--in:16px;--gap:12px}
+ html.syCourse.tutorial #lessonPage.stage[data-layout] .paper{padding-block:14px}
+ html.syCourse.tutorial #lessonPage .ctlBox,html.syCourse.tutorial.dense #lessonPage.stage[data-layout=read] .theory{gap:7px}
+ html.syCourse.tutorial #lessonPage .theory #mainGoal{font-size:22px}
+ html.syCourse.tutorial #lessonPage .theory #body,html.syCourse.tutorial #lessonPage .summary #story{line-height:1.6}
+ html.syCourse.tutorial #lessonPage .figBox{gap:7px}
+ html.syCourse #lessonPage .syChart{min-height:150px}
+ html.syCourse #lessonPage .syTransport{padding:7px}
+ html.syCourse #lessonPage .syTransport [data-play]{height:42px}
+ html.syCourse #lessonPage.stage .explain .summary{padding:12px 18px}
+}
+@media(max-width:1040px){
+ html.syCourse{--edge:20px;--gap:14px;--in:18px}
+ html.syCourse.tutorial .tutBar .syLogo{font-size:0;gap:0;padding-right:12px}
+ html.syCourse.tutorial .syNotes span{display:none}
+ html.syCourse.tutorial .tutBar{gap:10px}
+ html.syCourse.tutorial .tutStatus small{font-size:12px}
+}
+@media(max-width:899px){
+ html.syCourse:not(:is([data-docked])) #lessonPage.stage[data-layout=read]{grid-template-columns:1fr}
+}
+@media(max-width:899px){
+ html.syCourse{--edge:14px;--in:16px;--barH:72px;--footH:66px;--gap:12px}
+ html.syCourse.tutorial .tutBar .syLogo{display:none}
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=read]{display:flex!important;flex-direction:column;align-items:stretch;justify-content:flex-start}
+ html.syCourse.tutorial #lessonPage .figBox{order:2;flex:none}
+ html.syCourse.tutorial #lessonPage .theory{order:1}
+ html.syCourse.tutorial #lessonPage .ctlBox{order:3}
+ html.syCourse.tutorial #lessonPage .summary{order:4;display:block}
+ html.syCourse #lessonPage .summary .source{margin-top:10px}
+ html.syCourse.tutorial #lessonPage .theory #mainGoal{font-size:21px}
+ html.syCourse.tutorial #lessonPage .syChart svg{max-height:280px}
+ html.syCourse #lessonPage .syChart{min-height:116px}
+ html.syCourse.tutorial .tutPages{padding-inline:112px;pointer-events:none}
+ html.syCourse.tutorial .tutPages button:not(.now){display:none}
+ html.syCourse.tutorial .tutPages button.now{font-size:13px;padding:5px;background:none;box-shadow:none;white-space:nowrap;pointer-events:auto}
+ html.syCourse.tutorial .turn{min-width:90px;padding:0 12px;max-width:31vw;height:43px;min-height:43px}
+ html.syCourse.tutorial .turn span{font-size:14px}
+ html.syCourse.tutorial .tutBar .tutTitle{font-size:16px;line-height:1.4;flex:1}
+ html.syCourse.tutorial .tutBar .syActions{padding-right:54px;gap:4px}
+ html.syCourse.tutorial .tutStatus{margin:0}
+ html.syCourse.tutorial .tutStatus small{font-size:12px}
+ html.syCourse.tutorial .tutBar .sySection{font-size:12px}
+ html.syCourse.tutorial .tutBar .railOpen{min-width:42px;padding:6px;font-size:14px}
+ html.syCourse.tutorial #lessonPage #quiz{position:static}
+ html.syCourse #lessonPage #tools .exerciseKeys:not([style*="position"]){grid-template-columns:repeat(4,minmax(0,1fr))}
+ html.syCourse #lessonPage .navFoot .bridge{text-align:left;min-width:0;flex-basis:100%}
+ html.syCourse #lessonPage .sySample .row{flex-wrap:wrap}
+}
+@media(max-width:620px){
+ html.syCourse{--barH:94px;--copy:16px;--h2:18px}
+ html.syCourse.tutorial .tutBar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:50px 30px;gap:2px 8px;padding:5px 14px}
+ html.syCourse.tutorial .tutBar .tutTitle{grid-column:1/3;grid-row:1/3;align-self:center;max-width:calc(100% - 50px)}
+ html.syCourse.tutorial .tutBar .railOpen{grid-column:2;grid-row:1}
+ html.syCourse.tutorial .tutBar .syActions{grid-column:3;grid-row:1;padding-right:48px}
+ html.syCourse.tutorial .tutStatus{grid-column:2/4;grid-row:2;justify-self:end}
+ html.syCourse .syActions button{min-height:38px;padding:6px 9px}
+ html.syCourse #lessonPage .syTransport{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:6px}
+ html.syCourse #lessonPage .syTransport .syModes{grid-row:1;grid-column:3}
+ html.syCourse #lessonPage .syTransport [data-play]{grid-column:1/3;min-width:0}
+ html.syCourse #lessonPage .syTransport select{min-width:0;width:100%;padding:5px}
+ html.syCourse #lessonPage .syTransport .syModes>*{min-width:34px;flex:1}
+ html.syCourse #lessonPage #tools .exerciseKeys button{font-size:13px}
+ html.syCourse #lessonPage #tools .syDrums .exerciseKeys{gap:3px}
+ html.syCourse #lessonPage #tools .syDrums .exerciseKeys button{font-size:13px}
+ .syDrums{grid-template-columns:34px minmax(0,1fr);gap:3px}
+ .syDrums .drumTicks{grid-template-columns:34px repeat(8,minmax(0,1fr));gap:3px}
+ html.syCourse #lessonPage #tools .lyricLine{gap:4px}
+ html.syCourse #lessonPage #tools .lyricLine label{font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ html.syMap .stageUnit,html.syMap .stageHeading,html.syMap #resume{transition:transform .18s,background-color .18s}
+ html.syMap .partEmblem{transition:transform .24s}
+ html.syMap .stageHeading:hover .partEmblem{transform:translateY(-4px)}
+ html.syCourse .figBox{animation:noteEnter .18s ease-out}
+ html.syCourse .syTransport [data-play]{transition:background .16s,box-shadow .2s}
+ html.syCourse .playing .syTransport [data-play]{box-shadow:0 0 0 4px #ffc05630}
+ html.syCourse .syChart:has([data-silence]) rect{transition:opacity .2s}
+ @keyframes noteEnter{from{opacity:.35;transform:translateY(5px)}}
+}
+
+
+html.syMap #home{scroll-margin-top:90px}
+html.syCourse.tutorial #lessonPage .theoryLabel,html.syCourse.tutorial #lessonPage .syExample{margin-inline:0;text-align:left}
+html.syCourse.tutorial #lessonPage .theoryLabel{align-self:flex-start}
+html.syCourse.tutorial #lessonPage.stage .paper.theory #mainGoal{font-weight:600;font-size:clamp(22px,1.62vw,28px);line-height:1.42}
+html.syCourse.tutorial #lessonPage.stage .paper #cue{font-size:20px;font-weight:600;line-height:1.55}
+html.syCourse.tutorial #lessonPage.stage .paper .listenOrder,html.syCourse.tutorial #lessonPage.stage .paper #audioNote{font-size:15px;line-height:1.6;color:var(--sub);margin:0}
+html.syCourse #lessonPage #quiz{position:static}
+html.syCourse.tutorial #lessonPage.stage[data-layout=practice]{grid-template-rows:auto 1fr;align-content:start;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}
+html.syCourse.tutorial #lessonPage.stage[data-layout=practice] .homework{grid-column:2;grid-row:1/3}
+html.syCourse.tutorial #lessonPage.stage .navFoot{position:static!important;grid-column:1;grid-row:2;align-self:start;min-width:0;display:flex;gap:10px 16px;flex-wrap:wrap;padding:14px 18px;background:var(--glass);border:1px solid var(--border);border-radius:14px}
+html.syCourse.tutorial #lessonPage .navFoot .bridge{font-size:14px;line-height:1.65;text-align:left;flex:1 1 180px}
+html.syCourse.tutorial #lessonPage .navFoot .bridge strong{display:block}
+html.syCourse #lessonPage #tools .syDrums button[data-hit="1"]{background:var(--mist);color:var(--green)}
+html.syCourse #lessonPage #tools .syDrums button[data-hit="2"]{background:var(--green);color:var(--on)}
+html.syCourse #lessonPage .paper #tools .exerciseKeys button:not([style*="absolute"]){min-width:0}
+html.syCourse #lessonPage #tools details>summary{line-height:1.55;color:var(--green)}
+html.syCourse #lessonPage .syTransport button:disabled{opacity:.64}
+html.syCourse[data-docked] #lessonPage.stage[data-layout=read]{grid-template-columns:minmax(0,1.2fr) minmax(340px,1fr)}
+html.syCourse[data-docked] #lessonPage .syTransport{gap:6px}
+html.syCourse[data-docked] #lessonPage .syTransport :is(button,select){padding-inline:10px}
+html.syCourse #lessonPage.stage:is([data-layout=do],[data-layout=ask])>:not(.maincol){grid-column:auto}
+html.syCourse #lessonPage.stage[data-layout=do] .navFoot{grid-row:auto}
+html.syCourse #lessonPage.stage :is(#quiz,.homework) .hint{overflow-wrap:anywhere}
+html[data-page] .syHeader .syActions{display:flex;margin-left:auto}
+html.syMap #home .stageSection .stageUnit .unitMeter{margin:4px 0 0}
+@media(max-width:899px){
+ html.syCourse #lessonPage.stage[data-layout=read] .summary{display:block!important}
+ html.syCourse #lessonPage .summary .source{padding-top:12px}
+ html.syCourse #lessonPage .summary #story{margin-top:6px}
+}
+
+
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice] #quiz{position:static!important;min-height:min-content;grid-column:1;grid-row:1;align-self:start}
+@media(min-width:900px) and (min-height:810px){
+ html.syMap[data-page] #home.wide[data-level="1"] .banner{padding:24px 34px!important}
+}
+
+
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice]{grid-template-rows:max-content minmax(0,1fr)!important}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice] :is(#quiz,.homework,.navFoot){height:auto!important;max-height:none!important;contain:none;content-visibility:visible;min-height:auto!important}
+@media(min-width:1000px){
+ html.syMap[data-page] #home.wide[data-level="2"] .banner{min-height:110px;padding:18px 26px!important}
+ html.syMap #home .courseUnit .outline{max-height:max(420px,calc(100dvh - 270px));overflow-y:auto;scrollbar-gutter:stable;scrollbar-color:var(--line) transparent}
+}
+
+
+/* 练习、资料、创作的共用层级。保留播放器、琴键及作业状态色。 */
+html[data-page][data-theme]:not(.tutorial,[data-inline]) .syHeader .syLogo{background:transparent;padding:0;color:var(--text)}
+html[data-page][data-theme]:not(.tutorial,[data-page=学程],[data-inline]) main h1{font:700 var(--h1)/1.42 var(--font);color:var(--text);text-wrap:pretty;letter-spacing:0}
+html[data-page][data-theme]:not(.tutorial,[data-page=学程],[data-inline]) main :is(.heading .lead,.paper .body,#card>p:not(.eyebrow)){font-size:var(--copy);line-height:1.75;color:var(--text);text-align:left}
+html[data-page][data-theme]:not(.tutorial,[data-page=学程],[data-inline]) main :is(.heading,.paper) h2{font-size:var(--h2);line-height:1.5;color:var(--text)}
+html[data-page][data-theme]:not(.tutorial,[data-page=学程],[data-inline]) main :is(.paper,#card),
+html[data-theme]:is([data-page=听觉实验室],[data-page=三首歌],[data-page=复刻台]) main>section,
+html[data-theme][data-page=创作室]:not([data-inline]) #studio>section{
+ background:var(--glass);border-color:var(--border);border-radius:20px;box-shadow:var(--shade);color:var(--text)}
+html[data-theme]:is([data-page=听觉实验室],[data-page=三首歌],[data-page=复刻台]) main #tabs{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:6px;gap:5px;box-shadow:var(--shade)}
+html[data-theme]:is([data-page=听觉实验室],[data-page=三首歌],[data-page=复刻台]) main #tabs :is(button,a){border-radius:11px;min-height:42px;font-size:var(--label);line-height:1.45}
+html[data-theme]:is([data-page=听觉实验室],[data-page=三首歌],[data-page=复刻台]) main #tabs :is(.active,.sel,.on,[aria-selected=true],[aria-current=true]){background:var(--green);color:var(--on)}
+html[data-page=书架][data-theme] main .paper a{display:block;width:fit-content;font-size:15px;line-height:1.65;padding-block:6px;color:var(--green)}
+html[data-page=书架][data-theme] main .paper:hover{border-color:var(--green)}
+html[data-page=创作室] #studio .between{gap:12px}
+html.syCourse #lessonPage .syHistory{font-size:var(--label);color:var(--green);text-align:left}
+@media(max-width:600px){
+ html[data-theme]:is([data-page=听觉实验室],[data-page=三首歌],[data-page=复刻台]) main #tabs :is(button,a){font-size:13px;padding-inline:3px;overflow-wrap:anywhere}
+ html[data-page][data-theme]:not(.tutorial,[data-page=学程],[data-inline]) main h1{font-size:24px}
+}
+
+
+@media(min-width:1000px){
+ html.syMap[data-page] #home[data-level="2"] .unitTabs{align-self:start;height:auto;justify-content:flex-start}
+ html.syMap[data-page] #home[data-level="2"] .unitTabs .unitSummary{flex:none;align-content:start;min-height:auto;height:auto}
+ html.syMap[data-page] #home[data-level="2"] .unitTabs .unitText small{display:block;margin-top:7px;font-size:14px;line-height:1.6;color:inherit}
+ html.syMap #home .courseUnit .outline::-webkit-scrollbar{width:9px}
+ html.syMap #home .courseUnit .outline::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
+}
+
+
+html.syMap #home .stageSection{animation:none}
+@media(prefers-reduced-motion:no-preference){
+ html.syMap #home[data-level="1"] .mapArt{animation:syStaffIn .38s ease-out}
+ @keyframes syStaffIn{from{transform:translateX(12px);opacity:.7}}
+}
+@media(min-width:1150px){
+ html.syMap #home[data-level="2"] .stageSection{grid-template-columns:clamp(270px,22vw,350px) minmax(0,1fr)}
+ html.syMap #home[data-level="2"] .unitTabs .unitText strong{font-size:17px;line-height:1.55;text-wrap:balance}
+ html.syMap #home[data-level="2"] .unitTabs .unitText small{text-wrap:pretty}
+}
+
+
+@media(max-width:899px){
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=read] :is(.theory,.summary,.figBox,.ctlBox,#musicHistory){
+   flex:0 0 var(--pair-space,auto)!important;height:auto!important;min-height:min-content!important;max-height:none!important;overflow:visible
+ }
+ html.syMap[data-page] #home.wide[data-level="end"] .banner{display:grid;grid-template-columns:1fr;justify-items:start}
+ html.syMap[data-page] #home.wide[data-level="end"] .banner>div{max-width:100%;width:100%}
+ html[data-page][data-theme] .syHeader{margin-top:0;padding-top:10px}
+}
+
+
+@media(min-width:900px){
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=read]{grid-template-rows:max-content max-content auto}
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=read] :is(.theory,.ctlBox){min-height:max-content;max-height:none;height:auto;overflow:visible}
+}
+
+
+/* 高窗讲解页将余量分给谱面和两段讲解。提示区保持内容高度。 */
+@media(min-width:900px) and (min-height:820px){
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=read]{
+   grid-template-rows:repeat(2,minmax(max-content,auto)) max-content;align-content:stretch;
+   --copy:clamp(17px,1.6dvh,20px);--h2:clamp(20px,1.85dvh,23px)
+ }
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=read] :is(.theory,.ctlBox){
+   align-self:stretch;justify-content:safe center;gap:clamp(10px,1.25dvh,20px)
+ }
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=read] #cue{font-size:var(--h2)}
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=read] :is(.listenOrder,#audioNote,.syExample summary,.syFigInfo .lineInfo){
+   font-size:clamp(15px,1.4dvh,18px)
+ }
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=read] #workedExample{line-height:1.7}
+}
+
+
+/* 以窗口的可用高度安排练习，长作业保持自然高度。 */
+@media(min-height:820px){
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice]{
+  grid-template-rows:minmax(max-content,auto) max-content!important;align-content:stretch;
+  --copy:clamp(17px,1.65dvh,20px);--h2:clamp(20px,2dvh,26px)
+ }
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice] :is(#quiz,.homework){
+  align-self:stretch;display:flex;flex-direction:column;justify-content:safe center;
+  padding:clamp(18px,2.6dvh,40px) clamp(18px,2vw,42px);gap:clamp(4px,1.2dvh,22px)
+ }
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice] #choices{gap:clamp(12px,1.7dvh,26px)}
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice] #choices button{min-height:clamp(56px,6.8dvh,100px);font-size:var(--copy)}
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice] :is(#feedback,#check,.sySample button,#tools>details>summary){font-size:clamp(16px,1.5dvh,19px);padding-block:clamp(10px,1.4dvh,22px)}
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice] .sySample button{min-width:clamp(86px,7vw,140px)}
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice] .navFoot{padding:clamp(15px,2dvh,30px)}
+ html.syCourse.tutorial #lessonPage.stage[data-layout=practice] .navFoot .bridge{font-size:clamp(15px,1.43dvh,19px)}
+}
+html.syCourse.tutorial.dense #lessonPage.stage:is([data-layout=words],[data-layout=score],[data-layout=ask]){grid-template-rows:minmax(max-content,1fr);align-items:stretch}
+html.syCourse.tutorial.dense #lessonPage.stage:is([data-layout=words],[data-layout=score],[data-layout=ask]) .paper:not([hidden]){
+ align-self:stretch;display:flex;justify-content:safe center;flex-direction:column;gap:clamp(10px,1.8dvh,32px)
+}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=do]{grid-template-rows:minmax(max-content,1fr) max-content}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=do] .homework{align-self:stretch;display:flex;flex-direction:column;justify-content:safe center;gap:12px}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=ask] #choices button{min-height:clamp(48px,7.5dvh,82px)}
+@media(min-width:900px){
+ html.syCourse.tutorial.dense #lessonPage.stage:is([data-layout=words],[data-layout=score]) .paper{padding:clamp(22px,4vw,68px);font-size:var(--copy)}
+ html.syCourse #scorecard svg{max-width:100%;height:auto}
+}
+
+
+/* 学习地图、分节目录和九节作品记录 */
+@media(min-width:1061px){
+ html.syMap[data-page] #home.wide{width:92%;max-width:1780px;min-height:calc(100dvh - 68px);padding-block:clamp(14px,2dvh,32px);gap:clamp(14px,2dvh,28px)}
+ html.syMap[data-page] #home.wide[data-level="1"] #parts,
+ html.syMap[data-page] #home.wide[data-level="2"] #parts{flex:1 0 auto}
+ html.syMap[data-page] #home.wide[data-level="2"] #parts{display:grid}
+ html.syMap[data-page] #home.wide[data-level="2"] .stageSection.allUnits{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+ html.syMap[data-page] #home.wide[data-level="2"] .stageSection:not(.allUnits){align-items:stretch}
+ html.syMap #home[data-level="2"] .courseUnit:not([hidden]){display:flex;flex-direction:column}
+ html.syMap #home[data-level="2"] .courseUnit .unitBody{flex:1;align-items:stretch}
+ html.syMap #home[data-level="2"] .allUnits .unitProof{margin-top:auto}
+ html.syMap #home[data-level="2"] .allUnits .outline{max-height:none}
+ html.syMap #home[data-level="2"] .courseUnit .unitProof{justify-content:safe center}
+ html.syMap #home[data-level="2"] .stageSection:not(.allUnits) .courseUnit .outline{max-height:max(420px,calc(100dvh - 260px))}
+ html.syMap #home[data-level="2"] .unitTabs .unitSummary{min-width:0}
+ html.syMap #home[data-level="2"] .courseUnit .outline .lessonRow{min-height:clamp(41px,4.8dvh,74px)!important;font-size:clamp(15px,1.53dvh,20px)!important}
+ html.syMap[data-page] #home.wide[data-level=end] #works{max-width:none;width:100%;flex:1;display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:clamp(18px,2vw,42px)}
+ html.syMap #home #proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,1fr);flex:1;gap:clamp(10px,1.5vw,22px)}
+ html.syMap #home #proof .between{background:var(--mist);border-radius:16px;padding:clamp(14px,1.6vw,30px);align-items:flex-start;justify-content:center;flex-direction:column;gap:12px;font-size:clamp(16px,1.65dvh,22px)}
+}
+@media(min-width:1061px) and (min-height:840px){
+ html.syMap[data-page] #home.wide[data-level="1"] .banner{min-height:clamp(220px,23dvh,365px)}
+ html.syMap[data-page] #home.wide[data-level="1"] .stageHeading{padding:clamp(20px,2.4dvh,38px)}
+ html.syMap[data-page] #home.wide .stageHeading h2{font-size:clamp(20px,2dvh,28px)}
+ html.syMap[data-page] #home.wide .stageUnit strong{font-size:clamp(17px,1.75dvh,23px)}
+ html.syMap[data-page] #home.wide :is(.stageUnit .unitGoal,.stageHeading>p,.unitPreview p,.unitProof p,.unitText small){font-size:clamp(15px,1.48dvh,19px);line-height:1.65}
+ html.syMap[data-page] #home.wide .stageUnit{gap:clamp(8px,1.1dvh,22px);padding-inline:clamp(10px,1vw,24px)}
+ html.syMap[data-page] #home.wide[data-level="2"] .unitTabs{align-self:stretch}
+ html.syMap[data-page] #home.wide[data-level="2"] .unitTabs .unitSummary{flex:1 0 auto;align-content:center}
+ html.syMap #home[data-level="2"] .courseUnit :is(.unitProof,.unitPreview){padding:clamp(20px,2vw,40px);gap:20px}
+ html.syMap #home[data-level="2"] .courseUnit .unitPreview strong{font-size:clamp(19px,2dvh,26px)}
+ html.syMap #home .unitBody .unitProof .unitLead{display:block;margin-bottom:16px}
+ html.syMap #home .allUnits .unitHead p{display:block;font-size:16px;line-height:1.6}
+ html.syMap #home .allUnits .unitHead{align-items:start;flex-direction:column}
+}
+@media(min-width:761px) and (max-width:1060px){
+ html.syMap[data-page] #home[data-level="2"] .stageSection.allUnits{grid-template-columns:1fr}
+ html.syMap #home[data-level="2"] .stageSection .courseUnit .outline{max-height:none}
+}
+
+
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=ask] #quiz{align-self:stretch;position:static;display:flex;flex-direction:column;justify-content:safe center;gap:clamp(10px,2dvh,26px)}
+@media(max-height:819px){
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice]{grid-template-rows:minmax(max-content,auto) max-content!important;align-content:stretch}
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice] :is(#quiz,.homework){display:flex;flex-direction:column;align-self:stretch;justify-content:safe center}
+}
+
+
+html.syCourse.tutorial.dense #lessonPage.stage #quiz #choices{width:100%;align-self:stretch;max-width:none;margin-inline:0}
+html.syCourse.tutorial.dense #lessonPage.stage #quiz #choices button{width:100%;max-width:none}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=score] .paper{align-items:center;text-align:center;padding:clamp(14px,2vw,34px)}
+html.syCourse.tutorial #lessonPage #scorecard:not([hidden]){width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(10px,2vw,34px);font-size:var(--h2)}
+html.syCourse.tutorial #lessonPage #scorecard .abcjs-container{padding:0!important;height:clamp(140px,min(31dvh,25vw),450px);background:var(--paper);border-radius:14px;color:var(--text)}
+html.syCourse.tutorial #lessonPage #scorecard .abcjs-container svg{max-height:none;height:100%;width:100%}
+html.syMap #home .syUnitSteps{display:none}
+html.syMap[data-page] #home .unitProof .proofText{flex:none}
+@media(min-width:1061px){
+ html.syMap[data-page] #home.wide[data-level="2"] .unitTabs .unitSummary{flex:1 0 auto!important;align-content:center;gap:clamp(10px,1.3dvh,22px)}
+ html.syMap[data-page] #home.wide[data-level="2"] .unitTabs .unitSummary .unitText strong{font-size:clamp(17px,1.75dvh,23px)}
+ html.syMap #home .unitProof .syUnitSteps{display:grid;gap:12px;line-height:1.75;margin:0;padding-left:1.5em;color:var(--sub);font-size:clamp(15px,1.42dvh,19px)}
+ html.syMap #home .syUnitSteps li::marker{color:var(--green);font-weight:bold}
+ html.syMap[data-page] #home #proof .between a{font-size:clamp(17px,1.65dvh,24px);text-wrap:balance}
+}
+@media(min-width:1061px) and (max-height:900px){
+ html.syMap #home .unitProof .syUnitSteps{display:none}
+}
+
+
+/* 工具页面按各自工作区分配宽度，嵌入课堂的版本沿用宿主约束。 */
+html[data-theme][data-page=复刻台] main #listen h1{color:#edfffa}
+@media(min-width:900px){
+ html[data-theme][data-page=创作室]:not([data-inline]) main#studio,
+ html[data-theme][data-page=文化] main.frame,
+ html[data-theme]:is([data-page=研习],[data-page=书架]) main.wide,
+ html[data-theme][data-page=复刻台] main{
+  width:92%;max-width:1760px;margin-inline:auto;padding-inline:0
+ }
+ html[data-theme][data-page=创作室]:not([data-inline]) #studio #roll button{height:clamp(26px,2.95dvh,50px);font-size:clamp(13px,1.3dvh,18px)}
+ html[data-theme][data-page=创作室]:not([data-inline]) #studio #board{padding:clamp(8px,1dvh,16px);margin-block:clamp(10px,1.2dvh,22px)}
+ html[data-theme][data-page=创作室]:not([data-inline]) #studio>section{padding-inline:clamp(16px,2vw,40px)}
+ html[data-theme]:is([data-page=听觉实验室],[data-page=三首歌]) main{
+   max-width:1520px;width:88%;margin-inline:auto;padding-inline:0;min-height:calc(100dvh - 68px);display:flex;flex-direction:column;gap:clamp(14px,1.6dvh,24px)
+ }
+ html[data-theme]:is([data-page=听觉实验室],[data-page=三首歌]) main>section{
+  flex:1 0 auto;display:flex;flex-direction:column;justify-content:safe center;margin-block:0;padding:clamp(20px,3dvh,50px) clamp(26px,3.5vw,72px)
+ }
+ html[data-theme][data-page=听觉实验室] main>section{gap:clamp(4px,.65dvh,14px)}
+ html[data-theme][data-page=听觉实验室] main>section .choices button{min-height:clamp(48px,5.4dvh,82px)}
+ html[data-theme][data-page=复刻台] main{min-height:calc(100dvh - 68px);grid-template-rows:max-content minmax(max-content,1fr) max-content;align-items:stretch}
+ html[data-theme][data-page=复刻台] main>section{display:flex;flex-direction:column;justify-content:safe center;align-self:stretch;padding:clamp(22px,2vw,40px);gap:clamp(4px,1dvh,18px)}
+ html[data-theme][data-page=复刻台] main>section .rail{position:relative;inset:auto;width:100%;height:clamp(70px,10dvh,180px)}
+ html[data-theme][data-page=复刻台] main #listen{background:#103638;color:#edfffa}
+ html[data-theme][data-page=软件跟练]:not([data-inline]) main.cardPage{
+   width:88%;max-width:1430px;margin:auto;min-height:calc(100dvh - 68px);padding:clamp(14px,2dvh,32px) 0;display:flex;flex-direction:column
+ }
+ html[data-theme][data-page=软件跟练] main #card{flex:1 0 auto;display:flex;flex-direction:column;justify-content:safe center;padding:clamp(18px,2.5dvh,44px) clamp(20px,3.2vw,70px) 0;gap:clamp(3px,.7dvh,14px)}
+ html[data-theme][data-page=软件跟练] main #card footer{margin-inline:0;margin-top:clamp(12px,2dvh,28px);width:100%}
+ html[data-theme][data-page=软件跟练] main #card :is(#step,#check){font-size:clamp(17px,1.7dvh,22px);line-height:1.8}
+ html[data-theme][data-page=软件跟练] main #material{padding:clamp(16px,2.4dvh,36px)}
+ html[data-theme][data-page=文化] main .maincol,html[data-theme][data-page=研习] main.wide{display:flex;flex-direction:column;min-height:calc(100dvh - 132px)}
+ html[data-theme][data-page=文化] main #stories,html[data-theme][data-page=研习] main #projects .spread{flex:1 0 auto;align-items:stretch}
+ html[data-theme][data-page=文化] main #stories>.paper,html[data-theme][data-page=研习] main #projects .spread>.paper{
+  display:flex;flex-direction:column;justify-content:safe center;align-self:stretch;padding:clamp(22px,2vw,42px);gap:clamp(5px,.75dvh,12px)
+ }
+ html[data-theme][data-page=研习] main #projects{flex:1;display:flex;flex-direction:column}
+ html[data-theme][data-page=书架] #refs{grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:clamp(14px,1.4vw,28px)}
+ html[data-theme][data-page=书架] #refs .paper{padding:clamp(20px,2vw,36px)}
+}
+@media(min-width:1100px) and (min-height:920px){
+ html[data-theme]:is([data-page=文化],[data-page=听觉实验室],[data-page=三首歌],[data-page=研习],[data-page=复刻台],[data-page=书架],[data-page=软件跟练]) main{
+  --copy:clamp(17px,1.55dvh,21px);--h1:clamp(28px,2.8dvh,40px);--h2:clamp(20px,1.9dvh,28px)
+ }
+ html[data-theme]:is([data-page=文化],[data-page=听觉实验室],[data-page=三首歌],[data-page=研习],[data-page=复刻台]) main :is(#intro,#guide,#goal,.lead,#historyText,#today){font-size:var(--copy);line-height:1.85}
+}
+html[data-page=从零开始].tutorial.dense .stage[data-layout=prep] .showRow{align-self:start;height:auto;min-height:0}
+html[data-page=从零开始].tutorial.dense .stage[data-layout=prep] .showRow music-diagram.split{height:auto;min-height:clamp(260px,40dvh,600px)}
+html[data-page=从零开始].tutorial.dense .stage[data-layout=prep] .showRow .figBox svg{max-height:43dvh}
+
+
+html[data-theme][data-page=软件跟练]:not([data-inline]) main.cardPage{align-items:stretch}
+html[data-theme][data-page=软件跟练]:not([data-inline]) main.cardPage :is(nav,.stepMeter,#card){width:100%;max-width:none;align-self:stretch}
+html[data-theme][data-page=复刻台] main #listen #rail{height:clamp(56px,10dvh,150px)}
+html[data-page=从零开始].tutorial.dense .stage[data-layout=prep]{grid-template-rows:minmax(max-content,1fr);align-items:start}
+html[data-page=从零开始].tutorial.dense .stage[data-layout=prep] .sheet:not(.offPage):not([hidden]){display:flex;flex-direction:column;gap:14px;min-width:0;min-height:calc(100dvh - 130px)}
+html[data-page=从零开始].tutorial.dense .stage[data-layout=prep] .sheet[data-sheet=explain]{position:sticky;top:0}
+html[data-page=从零开始].tutorial.dense .stage[data-layout=prep] .sheet .showRow{width:100%;flex:1 0 auto}
+html[data-page=从零开始].tutorial.dense .stage[data-layout=prep] .sheet .workbox{flex:1 0 auto}
+@media(max-height:980px){
+ html[data-page=从零开始].tutorial.dense .stage[data-layout=prep] .sheet[data-sheet=explain]{position:static}
+}
+
+
+@media(min-width:761px) and (max-width:900px){
+ html[data-page][data-theme] .syHeader{padding-right:118px}
+}
+@media(min-width:761px) and (max-width:1549px){
+ html.syCourse.tutorial .tutBar .syActions{padding-right:90px}
+}
+@media(min-width:1061px) and (min-height:901px){
+ html.syMap #home .courseUnit .outline:not(.roomy){padding-block:clamp(12px,1.4dvh,24px)}
+ html.syMap[data-page] #home.wide[data-level="2"] .stageSection:not(.allUnits) .courseUnit .outline:has(.topicGroup:nth-child(2):last-of-type) .lessonRow{min-height:clamp(55px,6dvh,90px)!important}
+}
+
+
+/* 矮窗与旧课入口 */
+@media(min-width:900px) and (max-height:819px){
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=read]{grid-template-rows:repeat(2,minmax(max-content,auto)) max-content;align-content:stretch}
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=read] :is(.theory,.ctlBox){align-self:stretch;justify-content:safe center}
+ html[data-theme][data-page=创作室]:not([data-inline]) #studio #roll button{height:clamp(21px,3.2dvh,26px)}
+}
+@media(min-width:900px) and (max-width:1100px){
+ html[data-theme][data-page=创作室]:not([data-inline]) #studio>section{padding-inline:24px}
+}
+@media(min-width:761px){
+ html[data-page=学程]:not(.syMap,.tutorial) #home:not([hidden]){min-height:calc(100dvh - 68px);display:flex;flex-direction:column;gap:16px}
+ html[data-page=学程]:not(.syMap,.tutorial) #home #parts{flex:1}
+ html[data-page=学程]:not(.syMap,.tutorial) #home .courseUnit .outline{columns:2;column-gap:28px}
+ html[data-page=学程]:not(.syMap,.tutorial) #home .courseUnit .outline .lessonRow{min-height:clamp(40px,5dvh,66px);font-size:16px;line-height:1.6}
+}
+html[data-page]:is([data-page=从零开始],[data-page=练习册],[data-page=学程]).tutorial:not(.dense,.syCourse) .stage .sheet:not(.offPage,[hidden]):has(>.paper:not(.offPage,[hidden])){
+ flex:1 0 auto;justify-content:safe center
+}
+html[data-page]:is([data-page=从零开始],[data-page=练习册],[data-page=学程]).tutorial:not(.dense,.syCourse) .stage .sheet>.paper:not(.offPage,[hidden]){
+ flex:1 0 auto;display:flex;flex-direction:column;justify-content:safe center;gap:clamp(8px,1.4dvh,20px)
+}
+@media(max-width:760px){
+ html[data-page].tutorial:not(.syCourse,.dense) .stage .paper.theory p{font-size:clamp(16px,2.2dvh,20px);line-height:1.9}
+}
+
+
+/* 主课自测和实作分开。窄屏在独立的动手页显示完整练习。 */
+#lessonPage .practiceGate{display:none}
+html.syCourse #lessonPage[data-layout=practice] .homework .practiceGate{display:block}
+html.syCourse #lessonPage[data-layout=practice] .homework:not(.workShown):has(.practiceGate)>:is(#tools,#retry,#check){display:none!important}
+html.syCourse #lessonPage[data-layout=practice] .homework .practiceGate button{margin-block:10px;padding:10px 16px;color:var(--green);border:1px solid currentColor;border-radius:12px;background:var(--paper)}
+html.syCourse #lessonPage .quizSoundState{font-size:.9em;flex-basis:100%;color:var(--sub)}
+html.syCourse #lessonPage .sySample .quizSoundState:empty{display:none}
+html.syCourse #lessonPage .sySample .row[hidden]{display:none!important}
+html.syCourse #lessonPage #feedback p{margin:10px 0 0;line-height:1.65}
+
+
+html.syCourse #lessonPage .sySample .quizSoundState:not(:empty){font-size:14px;color:var(--sub)}
+
+html.syCourse #lessonPage .sySample .quizSoundState{order:1;flex-basis:auto}
+
+/* 星湾 · 插画只作背景，交互和文字均保留在原元素上 */
+html[data-page][data-theme]:not([data-inline]){
+ --bg:#a3cbd2;--paper:#fffaf0;--glass:#fffaf0;--sheet:#f1eee1;--mist:#e3eee8;
+ --border:#ced5c8;--line:#a7bcb8;--text:#1c3440;--sub:#475f67;--green:#196467;--on:#fffaf0;
+ --amber:#f5bf6d;--gold:#92511d;--violet:#69598b;--blur:none;--art:url("星湾清晨.webp");--inkblue:#14263c;
+ --shoreline:0 8px 22px #1528422b,0 2px 3px #10243425;--shade:var(--shoreline);
+ --fibres:url("纸纹.svg");--wash:rgba(252,243,219,.07);
+}
+html[data-page][data-theme=dark]:not([data-inline]){
+ --bg:#0e1a2e;--paper:#22324a;--glass:#22324a;--sheet:#1a2840;--mist:#30435d;
+ --border:#42536c;--line:#677892;--text:#f7edda;--sub:#c5d0df;--green:#9ad8c4;--on:#15293b;
+ --amber:#f2b95f;--gold:#ffcf83;--violet:#cdbbec;--art:url("星湾灯塔.webp");
+ --shoreline:0 10px 28px #07142657,0 2px 4px #05101d55;--wash:rgba(7,18,42,.18)
+}
+html[data-page][data-theme]:not([data-inline]) body:has(.syHeader){background:transparent!important;isolation:isolate}
+.syCoast{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden;background:linear-gradient(var(--wash),var(--wash)),var(--art) center / 100% 100% no-repeat,var(--bg)}
+
+
+
+
+html[data-theme][data-page] :is(.syHeader,.tutBar,.tutPages){background:var(--sheet);backdrop-filter:none}
+html[data-page][data-theme] .syLogo .mark{background:#28586a;color:#ffdb94;border-radius:50%;box-shadow:inset 0 0 0 2px #e7c38773}
+html[data-page][data-theme] body :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+html[data-page][data-theme] :is(.syNav,.tutBar,.syHeader,.tutPages) :is(button,a,summary){border-radius:8px}
+html.syCourse.tutorial .turn.turnNext,html.syMap[data-page] #home.wide .banner #resume{background:var(--amber)!important;color:#202738!important;border-color:#ffe1a6!important;border-radius:8px;box-shadow:0 2px 0 #a66930}
+html.syCourse.tutorial .turn.turnPrev{border-radius:8px}
+html.syCourse.tutorial .turn:active,html.syCourse #lessonPage button:active{translate:0 1px}
+html.syCourse.tutorial .tutPages .now{color:var(--gold)}
+html.syCourse.tutorial .tutPages .now:before{background:var(--gold);transform:rotate(45deg);border-radius:1px}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout] :is(.paper,.ctlBox,.navFoot){border-radius:9px;border-color:var(--border);background:var(--paper) var(--fibres);box-shadow:var(--shade)}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout] .figBox{background:linear-gradient(142deg,#203960,#12243f 70%);border-radius:10px;box-shadow:var(--shade)}
+html.syCourse #lessonPage .syChart{background-color:#101f37}
+html.syCourse.tutorial #lessonPage .syTransport{border-radius:8px;backdrop-filter:none}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout] :is(.theoryLabel,.tryMark,.listenTag){font-size:15px;color:var(--gold);letter-spacing:.09em}
+html.syCourse.tutorial #lessonPage :is(.theoryLabel,.tryMark,.listenTag):before{height:11px;width:11px;clip-path:polygon(50% 0,63% 36%,100% 50%,63% 64%,50% 100%,37% 64%,0 50%,37% 36%);background:currentColor}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout] :is(.theory,#quiz){position:relative!important}
+
+
+
+/* 听辨题纸与未拆的信封 */
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice]{grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);column-gap:clamp(18px,2.6vw,58px)}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice]:has(.homework:not(.workShown) .practiceGate){
+ grid-template-columns:minmax(0,1.24fr) minmax(0,.91fr);grid-template-rows:minmax(max-content,auto) auto!important;
+ align-content:safe center;row-gap:16px;padding-inline:max(6vw,calc((100vw - var(--dock) - 1360px)/2))
+}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice] .homework:not(.workShown):has(.practiceGate){
+ position:relative;align-self:center;min-height:0!important;padding:clamp(20px,2.35vw,44px);
+ background:var(--sheet) var(--fibres);border-radius:8px;gap:6px;isolation:isolate;
+}
+
+
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice] #practiceGate button{border:1px solid var(--green);background:transparent;border-radius:7px;color:var(--green);padding:11px 18px}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice] #practiceGate button:hover{background:var(--mist)}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice] .homework:not(.workShown) #practiceGate p{color:var(--sub);font-size:var(--copy);line-height:1.75;margin:0 0 12px}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice]:has(.homework:not(.workShown) .practiceGate) #quiz{min-height:min(59dvh,750px)!important;align-self:start}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice] .navFoot{margin:0;align-self:end;background:var(--sheet) var(--fibres);border:0}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout] #quiz #choices button{border:1px solid var(--line);background:var(--sheet);border-radius:6px;padding-inline:20px;box-shadow:0 2px 1px #07152916}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout] #quiz #choices button:is(:hover,.chosen){border-color:var(--green);background:var(--mist)}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout] #quiz #choices button.mistake{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--sheet))}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout] #quiz #feedback{border-radius:4px;background:var(--mist);border-inline-start:4px solid var(--green);font-size:clamp(15px,1.5dvh,18px)}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout] #quiz .sySample .row button{border-radius:100px;min-height:44px;padding:10px 22px;min-width:88px;font-weight:600;font-size:16px}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout] #quiz .sySample .row button:not(:last-of-type){background:var(--amber);color:#172339;border:1px solid #fdd098;box-shadow:0 2px 0 #975e2d}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout] #quiz .sySample .row button:last-of-type{background:transparent;color:var(--text);border-color:var(--line)}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout] #quiz .sySample .row button[aria-current=true]{outline:2px solid var(--gold);outline-offset:3px}
+html.syCourse #lessonPage #tools details{border-radius:6px;background:var(--sheet)}
+@media(min-height:900px) and (min-width:1100px){
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout] #quiz .sySample .row button{min-height:58px;min-width:118px;font-size:18px}
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice]:has(.workShown) #quiz{align-self:center;min-height:min(60dvh,770px)!important}
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice]:has(.workShown) .navFoot{align-self:start}
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice] .homework.workShown{align-self:safe center}
+}
+@media(max-width:620px){
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout] #quiz .sySample .row button{min-width:68px;padding-inline:13px;font-size:15px}
+}
+
+
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice] .homework:has(#practiceGate){
+ height:fit-content!important;align-self:center;justify-content:flex-start
+}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice] .homework:not(.workShown):has(#practiceGate){
+ border-top:4px solid var(--green);box-shadow:0 5px 0 -1px var(--border),var(--shade)
+}
+
+html.syCourse #lessonPage #question .bayIndex{display:inline-block;padding:.25em .58em;line-height:1.3;vertical-align:.12em;font-size:.7em;font-variant-numeric:tabular-nums;color:var(--gold);background:var(--mist);border-radius:5px;white-space:nowrap}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=read] :is(.theory,.ctlBox){justify-content:flex-start;gap:clamp(10px,1.45dvh,22px)}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=read] .ctlBox{background:var(--sheet) var(--fibres)!important}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=read] .summary{background:var(--sheet) var(--fibres);border-left:5px solid var(--amber)}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=read] .theory:has(.syExample){justify-content:safe center}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=score] .paper{background:var(--paper)}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=score] #scorecard .abcjs-container{background:#f5e9ce;color:#192e40}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=score] #scorecard svg{color:#192e40;fill:currentColor}
+html.syCourse.tutorial .turn.turnNext{background:var(--mist)!important;color:var(--gold)!important;box-shadow:none;border:1px solid var(--line)!important}
+html[data-page][data-theme] :is(.syHeader,.tutBar,.tutPages){border-color:var(--border)}
+html.syMap[data-page][data-theme] #home.wide .banner{background:var(--sheet);border-radius:10px;box-shadow:var(--shade)}
+html.syMap[data-page][data-theme] #home.wide .banner :is(h1,#goal,#where){color:var(--text);text-shadow:none}
+html.syMap[data-page][data-theme] #home.wide .banner #where{color:var(--green)}
+html.syMap[data-page][data-theme] #home.wide[data-level="1"] .banner{
+ background:linear-gradient(90deg,var(--sheet) 0%,var(--sheet) 26%,transparent 64%),var(--art) 50% 47%/cover;
+ border:1px solid var(--border);gap:13px
+}
+html.syMap[data-page][data-theme] #home.wide[data-level="1"] .mapArt{display:none}
+html.syMap[data-page][data-theme] #home.wide[data-level="1"] .banner>div:first-child{max-width:48%;flex:0 1 auto}
+html.syMap[data-page][data-theme] #home.wide[data-level="1"] .stageSection,
+html.syMap[data-page][data-theme] #home.wide :is(.unitSummary,.outline,.unitPreview,.unitProof,#works,.allUnits .unitBody){
+ --accent:var(--green);--tint:var(--mist);background:var(--paper) var(--fibres);border:1px solid var(--border);border-radius:9px;box-shadow:var(--shade);color:var(--text)
+}
+html.syMap[data-page][data-theme] #home.wide[data-level="1"] .stageHeading{background:var(--sheet);border-radius:0;border-bottom:1px dashed var(--line)}
+html.syMap[data-page][data-theme] #home.wide[data-level="1"] .stageHeading .stageNumber{color:var(--gold)}
+html.syMap[data-page][data-theme] #home.wide[data-level="1"] .stageHeading h2{max-width:calc(100% - 54px)}
+html.syMap[data-page] #home .stageHeading .partEmblem{width:58px;right:15px;top:10px;transform:rotate(-7deg)}
+html.syMap[data-page] #home .stageHeading:hover .partEmblem{transform:rotate(4deg) translateY(-2px)}
+html.syMap #home .unitMeter:has(i:nth-child(40)){gap:0;border-radius:5px;overflow:hidden}
+html.syMap #home .unitMeter:has(i:nth-child(40)) i{border-radius:0}
+html.syMap[data-page][data-theme] #home.wide .unitTabs .unitSummary[aria-selected=true]{background:var(--mist);color:var(--text);border-radius:7px;box-shadow:inset 4px 0 var(--amber),var(--shade)}
+html.syMap[data-page][data-theme] #home.wide .lessonRow.nowRow{background:transparent;color:var(--text);border-left:0}
+html.syMap[data-page][data-theme] #home.wide .unitTabs .unitSummary[aria-selected=true] .unitIndex{background:var(--amber);color:#213149}
+html.syMap[data-page][data-theme] #home.wide .allUnits :is(.unitProof,.outline){background:none;box-shadow:none;border:none}
+html.syMap[data-page][data-theme] #home.wide .unitPreview{border-bottom:1px dashed var(--line);border-radius:9px 9px 0 0}
+html.syMap[data-page][data-theme] #home.wide .stageSection:not(.allUnits) .unitProof{border-radius:0 0 9px 9px}
+html.syMap[data-page][data-theme] #home.wide #proof .between{border-radius:4px;position:relative;padding-right:55px}
+
+@media(min-width:1061px){
+ html.syMap[data-page][data-theme] #home.wide[data-level="2"] .unitTabs .unitSummary{flex:0 0 auto!important;padding:clamp(17px,2dvh,30px)!important}
+ 
+ html.syMap[data-page] #home.wide .stageSection:not(.allUnits) .unitBody{row-gap:0}
+}
+@media(max-width:900px){
+ html.syMap[data-page] #home .stageHeading .partEmblem{width:44px;top:8px}
+ html.syMap[data-page][data-theme] #home.wide[data-level="1"] .banner{background:linear-gradient(90deg,var(--sheet),color-mix(in srgb,var(--sheet) 90%,transparent) 50%,transparent),var(--art) 80% 50%/cover}
+ html.syMap[data-page][data-theme] #home.wide[data-level="1"] .banner>div:first-child{max-width:85%}
+}
+
+
+/* 创作、参考与独立练习 */
+html[data-theme][data-page=创作室]:not([data-inline]) #studio>.between:first-child{
+ background:var(--paper);
+ padding:18px 24px;min-height:clamp(86px,10dvh,132px);border-radius:9px 9px 0 0;margin:0;box-shadow:var(--shade)
+}
+html[data-theme][data-page=创作室]:not([data-inline]) #studio>.between:first-child .row{background:var(--paper);padding:8px 10px;border-radius:6px}
+html[data-theme][data-page=创作室]:not([data-inline]) #studio>:is(#brief,.row,.studioNav){background:var(--sheet);padding:8px 22px;margin:0;border-radius:0;color:var(--text)}
+html[data-theme][data-page=创作室]:not([data-inline]) #studio>.studioNav{border-radius:0 0 8px 8px;padding-bottom:14px}
+html[data-theme][data-page=创作室]:not([data-inline]) #studio>section:first-of-type{background:var(--paper);padding:0 20px 22px;overflow:visible;border-radius:9px}
+html[data-theme][data-page=创作室]:not([data-inline]) #studio>section:first-of-type>:is(.between:first-child,.row:has(#play)){background:#172942;margin:0 -20px;padding:12px 20px;max-width:none;width:auto}
+html[data-theme][data-page=创作室]:not([data-inline]) #studio>section:first-of-type>.between:first-child{border-radius:9px 9px 0 0}
+html[data-theme][data-page=创作室]:not([data-inline]) #studio #play{background:var(--amber);color:var(--inkblue)}
+html[data-theme=dark][data-page=创作室] #studio #board{background:#162338}
+html[data-theme=dark][data-page=创作室] #studio #roll button:not(.key,.on,.playing,.active,.lit,.picked,[aria-pressed=true],[style*="background"]){border-color:#415472}
+html[data-theme][data-page=创作室] #studio .studioNav button{background:var(--mist);color:var(--text);border-radius:6px}
+@media(max-width:1000px){html[data-theme][data-page=创作室]:not([data-inline]) #studio>.between:first-child{background:var(--paper);padding:12px}}
+html[data-theme]:is([data-page=书架],[data-page=文化],[data-page=研习]) main :is(.heading,.rail,.phases,.navFoot,#units,#quiz),
+html[data-theme]:is([data-page=听觉实验室],[data-page=复刻台],[data-page=三首歌]) main>:is(aside,footer,.row),
+html[data-theme][data-page=软件跟练]:not([data-inline]) main>:is(nav,.stepMeter),
+html[data-theme][data-page=创作室]:not([data-inline]) #studio>.supplement{
+ background:var(--paper) var(--fibres);color:var(--text);padding:16px 20px;border:1px solid var(--border);box-shadow:var(--shade);border-radius:8px
+}
+html[data-theme][data-page=书架] main #shelfCount,html[data-theme][data-page=研习] main #projects>.between{background:var(--sheet);color:var(--text);padding:8px 15px;border-radius:6px}
+html[data-theme][data-page=书架] main #refs .paper{border-radius:6px;border-inline-start:6px solid var(--green);background:var(--paper) var(--fibres)}
+html[data-theme][data-page=书架] main #refs .paper:nth-child(even){border-inline-start-color:var(--amber)}
+html[data-theme][data-page=复刻台] main #listen{background:#162b46}
+html[data-theme][data-page=复刻台] main>section,html[data-theme][data-page=听觉实验室] main>section,html[data-theme][data-page=三首歌] main>section,html[data-theme][data-page=软件跟练] main #card,html[data-theme][data-page=研习] main #projects .spread>.paper,html[data-theme][data-page=文化] main #stories>.paper{border-radius:9px;justify-content:flex-start}
+html[data-theme][data-page=听觉实验室] main #versions{display:flex;gap:10px;flex-wrap:wrap}
+html[data-theme][data-page=听觉实验室] main #versions button{background:var(--mist);color:var(--text);border:1px solid var(--border);min-height:44px;flex:1;max-width:280px}
+html[data-theme][data-page=听觉实验室] main #versions button:is(.on,.sel,[aria-pressed=true]){border-color:var(--gold)}
+html[data-theme][data-page=软件跟练] main #card #material{background:var(--sheet);color:var(--text);border:1px solid var(--line)}
+html[data-theme][data-page=软件跟练] main #card #check{background:var(--mist);color:var(--text);border-inline-start:4px solid var(--green)}
+html[data-theme][data-page=软件跟练] main #card footer{margin-top:auto;background:var(--paper)}
+html[data-theme][data-page=文化] main #stories>.paper{gap:10px}
+html[data-theme][data-page=文化] main .rail{align-self:start}
+html[data-theme].tutorial:not(.syCourse) :is(.tutBar,.tutPages){color:var(--text);background:var(--sheet)}
+html[data-theme].tutorial:not(.syCourse) .stage .paper{background:var(--paper) var(--fibres);border-radius:8px;color:var(--text)}
+html[data-theme].tutorial:not(.syCourse) .stage :is(.navFoot,.footnote,#teacher){background:var(--sheet);color:var(--text);border-radius:6px}
+html[data-theme].tutorial:not(.syCourse) .stage .figBox{background:#142840}
+html[data-theme][data-page] main :is(.sy-word,.termBtn){text-underline-offset:.2em}
+@media(prefers-reduced-motion:reduce){html[data-page] .syCoast *{animation:none;transition:none}}
+
+
+/* 导向：阶段图标跨页复用，实作信封本身可展开。 */
+html[data-page] .syCoast{inset:-10px;filter:blur(5px);background-size:cover;background-position:70% center}
+html[data-theme=dark] .syCoast{--wash:rgba(5,15,32,.38)}
+html[data-page].syMap .syCoast{filter:blur(10px);inset:-21px;--wash:#11223a70}
+html[data-theme=light].syMap .syCoast{--wash:#fff2da62}
+html[data-page][data-theme].syMap #home.wide[data-level="1"] .banner{background:linear-gradient(90deg,var(--sheet) 3%,var(--sheet) 27%,transparent 61%),var(--art) 100% 11% /cover}
+html[data-theme=light][data-page].syMap #home.wide[data-level="1"] .banner{background-position:center,100% 40%}
+html.syMap #home .phaseMark{width:58px;flex:none;order:-1}
+html.syMap #home .proofSymbol{position:absolute;width:48px;top:14px;right:14px}
+html.syMap #home #proof .between[data-progress=self]{border-inline-start:5px solid var(--green)}
+html.syMap #home #proof .between[data-progress=begun]{border-inline-start:5px solid var(--gold)}
+html.syMap #home .unitMeter{position:relative}
+html.syMap #home .unitMeter:has(i:nth-child(40)){background:var(--sheet);border:1px solid var(--line);height:7px;gap:0}
+html.syMap #home .unitMeter:has(i:nth-child(40)) i:not(.complete,.answered){background:transparent}
+html.syMap #home .nowRow .unitMeter:after{content:'';position:absolute;width:5px;height:100%;top:0;left:var(--current,0%);background:var(--gold)}
+html.syCourse .sectionSign{display:inline-block;vertical-align:middle;margin-right:6px;width:23px;height:22px}
+html.syCourse .tutBar .sectionSign svg{width:100%;height:100%}
+html.syCourse.tutorial #lessonPage :is(.theoryLabel,.tryMark,.listenTag):before{display:none}
+html.syCourse #lessonPage .syTransport .syModes .selectedVersion{background:#9ad8c4!important;color:#102a39!important}
+html.syCourse #lessonPage .syTransport .syModes{background:#162438}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice]:has(.homework #practiceGate){
+ grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);padding-inline:max(5vw,calc((100vw - var(--dock) - 1420px)/2));
+ align-content:start;grid-template-rows:max-content minmax(0,1fr)!important;
+ padding-top:clamp(18px,calc((100dvh - 700px)*.28),130px);row-gap:16px
+}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice]:has(.homework #practiceGate) #quiz{
+ align-self:start;min-height:0!important;justify-content:flex-start;gap:clamp(4px,1dvh,16px);padding-block:clamp(18px,3.8dvh,50px)
+}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice]:has(.homework #practiceGate) .navFoot{align-self:start}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice] .homework:has(#practiceGate){
+ align-self:start;gap:12px;padding:0 18px 18px;background:var(--sheet) var(--fibres);border:0;border-radius:10px;
+}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice] .homework:not(.workShown):has(#practiceGate){padding:0 18px;border:0;box-shadow:var(--shade)}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice] .homework:has(#practiceGate) #task,
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice] #practiceGate p{display:none}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice] #practiceGate{margin:0 -18px;padding:0}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice] #practiceGate button{
+ display:flex;align-items:center;justify-content:flex-start;width:100%;gap:16px;padding:18px;margin:0;border-radius:10px;border:1px solid var(--border);text-align:left;
+ color:var(--text);background:var(--sheet) var(--fibres);transition:background-color .18s,border-color .18s
+}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice] #practiceGate button:hover{background-color:var(--mist);border-color:var(--green)}
+#practiceGate button:before{content:"";flex:none;width:clamp(48px,5vw,80px);aspect-ratio:1.14;background:url('实作信封.svg') center/contain no-repeat}
+#practiceGate button[aria-expanded=true]:before{display:none}
+#practiceGate .gateLabel{display:grid;gap:5px}
+#practiceGate .gateLabel strong{font-size:20px;line-height:1.4;color:var(--text)}
+html.syCourse.tutorial #lessonPage #practiceGate .gateLabel small{font-size:14px;color:var(--sub);font-weight:400}
+#practiceGate .gateAction{color:var(--green);margin-left:auto;font-weight:bold;white-space:nowrap;font-size:16px}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice] .homework.workShown #practiceGate button{border-bottom:1px dashed var(--line);border-radius:9px 9px 0 0}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice] .homework.workShown #tools>p:first-child{margin-top:0}
+@media(max-height:800px){
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice]:has(.homework #practiceGate) #quiz{padding-block:16px;gap:3px}
+}
+@media(max-width:899px){
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=ask] #quiz{align-self:center;justify-content:safe center;gap:clamp(6px,1dvh,14px);padding-block:clamp(18px,4dvh,36px)}
+ html.syCourse #lessonPage #question .bayIndex{display:block;width:fit-content;margin-bottom:10px}
+ html.syCourse #lessonPage #question{white-space:normal}
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=ask] #question{text-indent:0}
+ html.syMap #home .proofSymbol,html.syMap #home .phaseMark,.syCourse .sectionSign{display:none}
+ html.syMap[data-page][data-theme] #home.wide[data-level="1"] .banner{background:linear-gradient(90deg,var(--sheet) 5%,color-mix(in srgb,var(--sheet) 88%,transparent) 65%,transparent),var(--art) right 11% /cover}
+}
+
+
+html[data-page=创作室][data-theme]:not([data-inline]) main#studio>.between:first-child{background:var(--paper);padding:10px 18px;min-height:0;box-shadow:none}
+html[data-page=创作室][data-theme]:not([data-inline]) main#studio>.between:first-child .row{padding:0}
+html[data-page=创作室][data-theme]:not([data-inline]) main#studio #brief{padding-block:6px}
+html[data-page=创作室][data-theme]:not([data-inline]) main#studio>section:first-of-type{background:var(--sheet);color:var(--text)}
+html[data-page=创作室][data-theme]:not([data-inline]) main#studio :is(input:not([type=range],[type=checkbox]),select,button:not(.cell,.key,.primary,.on,.selected,.active)){
+ background:var(--mist);color:var(--text);border-color:var(--line);border-radius:6px
+}
+html[data-page=创作室][data-theme]:not([data-inline]) main#studio button:is(.primary,.on,.active,.selected):not(.cell,.key){background:var(--green);color:var(--on)}
+html[data-page=创作室][data-theme]:not([data-inline]) main#studio #play{background:var(--amber);color:#11263b}
+html[data-page=创作室][data-theme]:not([data-inline]) main#studio #timing{background:var(--mist)}
+html[data-page=创作室][data-theme]:not([data-inline]) main#studio #cursor{background:var(--gold)}
+html[data-page=创作室][data-theme]:not([data-inline]) main#studio #board{background:var(--bg);border:1px solid var(--border);border-radius:7px}
+html[data-page=创作室][data-theme]:not([data-inline]) main#studio #roll .cell:not(.here,.wrong,.linked,.hit,.now,.note){background:var(--paper);border-left:1px solid var(--line);color:var(--text)}
+html[data-page=创作室][data-theme]:not([data-inline]) main#studio #roll .cell.alt:not(.here,.wrong,.linked,.hit,.now,.note){background:var(--sheet);border-left:none}
+html[data-page=创作室][data-theme]:not([data-inline]) main#studio #roll .key:not(.dark,.now,.here){background:var(--mist);color:var(--text)}
+html[data-page=创作室][data-theme]:not([data-inline]) main#studio #roll .cell.note:not(.now,.here){background:var(--green);color:var(--on)}
+html[data-page=创作室][data-theme]:not([data-inline]) main#studio #roll .cell:hover{outline:2px solid var(--gold);outline-offset:-2px}
+html[data-page=创作室][data-theme]:not([data-inline]) main#studio #roll .cell.now{background:var(--amber);color:#152a43}
+@media(min-width:1100px){
+ html[data-page=创作室][data-theme]:not([data-inline]) #studio:has(>.studioNav){display:grid;grid-template-columns:auto 1fr;align-content:start}
+ html[data-page=创作室][data-theme]:not([data-inline]) #studio>*{grid-column:1/-1;min-width:0}
+ html[data-page=创作室][data-theme]:not([data-inline]) #studio>.row:has(+.studioNav){grid-column:1;padding:6px 14px;align-self:stretch;border-radius:0 0 0 9px}
+ html[data-page=创作室][data-theme]:not([data-inline]) #studio>.row+.studioNav{grid-column:2;align-self:stretch;justify-content:flex-end;align-items:center;padding:6px 12px;border-radius:0 0 9px 0}
+}
+
+
+html[data-theme=dark].syCourse:has(#lessonPage[data-layout=practice]) .syCoast{
+ --art:url("星湾夜色.webp");background-position:right 40%;filter:blur(3px);--wash:rgba(5,15,32,.34)
+}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice] #quiz .sySample .row .quizSoundState{flex-basis:auto}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice] #quiz .sySample .row{flex-wrap:wrap}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice] :is(.homework,#quiz){min-width:0}
+
+
+/* 保持编辑状态色与引导标注独立于页面主题 */
+html[data-theme][data-page]:not([data-inline]) body{--pine:var(--green);--forest:#192c48;--fill:#2a605a;--quiet:var(--sub);--sun:var(--amber)}
+html[data-page][data-theme] #home .unitMeter{height:7px;background:var(--sheet);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+html[data-page][data-theme] #home .unitMeter i:not(.answered,.complete){background:none}
+html.syMap #home.wide #proof .between a{margin:0;padding:0}
+html.syMap #home.wide #proof .between{align-items:flex-start;text-align:left}
+html.syMap[data-page][data-theme] #home.wide[data-level=end] .banner{justify-content:flex-start;gap:18px}
+html.syMap #home.wide[data-level=end] #resume{margin-inline-start:auto}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=ask] #quiz{align-self:center;justify-content:safe center;min-height:auto;height:auto;gap:10px}
+html.syCourse.tutorial #lessonPage #tools .singleSample{font-size:15px;font-weight:600;color:var(--sub)}
+html[data-page].tutorial:not(.syCourse) .stage .sy-word{font:inherit!important;display:inline!important;line-height:inherit!important;border:0!important;background:transparent!important;text-decoration:underline dotted var(--green);text-underline-offset:3px;padding:0!important;margin:0!important;color:inherit!important;min-height:0!important;box-shadow:none!important}
+html[data-page].tutorial:not(.syCourse) .stage .paper:not(.showRow){background:var(--paper) var(--fibres)!important;color:var(--text)}
+html[data-page].tutorial:not(.syCourse) .stage .showRow .ctlBox{background:var(--sheet)!important;color:var(--text)}
+html[data-page].tutorial:not(.syCourse) .stage .showRow .figBox,html[data-page] main music-diagram svg{background:#152943!important}
+html[data-page][data-theme] main music-diagram .syChart svg{background:transparent!important}
+html[data-page].tutorial:not(.syCourse) .stage .playerBar [data-play],html[data-page].tutorial:not(.syCourse) .turn.ready{background:var(--amber)!important;color:#1d2a3d!important}
+html[data-theme][data-page=创作室]:not([data-inline]) body #studio>.between:first-child,
+html[data-theme][data-page=创作室]:not([data-inline]) body #studio>.between:first-child .row{background:var(--paper)!important}
+html[data-theme][data-page=创作室]:not([data-inline]) #studio>section:first-of-type>.between:first-child :is(input,select){background:#2d405c!important;color:#f7edda!important;border-color:#71839d!important}
+html[data-theme][data-page=创作室]:not([data-inline]) #studio #roll button.cell:not(.here,.wrong,.now,.note,.linked,.hit){background-color:var(--paper)!important;border-left:1px solid var(--line)!important}
+html[data-theme][data-page=创作室]:not([data-inline]) #studio #roll button.cell.alt:not(.here,.wrong,.now,.note,.linked,.hit){background-color:var(--sheet)!important;border-left:none!important}
+html[data-theme][data-page=创作室]:not([data-inline]) #studio #roll button.key:not(.dark,.here,.now){background-color:var(--mist)!important;color:var(--text)!important}
+html[data-theme][data-page=创作室]:not([data-inline]) #studio>section .between:first-child{border-radius:8px 8px 0 0}
+html[data-page][data-theme]:not([data-page=学程],[data-inline]) main :is(#tabs,.panel,#ab,article .example,.workbox .example,#shelfSearch,.stepMeter,.hint,.phases,.guide){border-color:var(--border);background:var(--sheet);color:var(--text)}
+html[data-page][data-theme]:not([data-page=学程],[data-inline]) main :is(#tabs,#ab,#choices,.phases,#units,.stepMeter,.rail,.navFoot) :is(a.btn,button,span.current):not(.chosen,.wrong,.ok,.mistake,.correct,.go){
+ color:var(--text);background:var(--mist);border-color:var(--border)
+}
+html[data-page][data-theme]:not([data-page=学程],[data-inline]) main :is(#tabs,#ab,.phases,#units,.rail) :is(.selected,.active,.current,.on,.sel,.go,[aria-pressed=true],[aria-current=true]),
+html[data-theme][data-page=软件跟练] main.cardPage .stepMeter span.current{
+ color:var(--on)!important;background:var(--green)!important
+}
+html[data-page][data-theme] main #shelfSearch{color:var(--text)!important;background:var(--sheet)!important;border-color:var(--line)!important}
+html[data-page][data-theme] main #shelfSearch::placeholder{color:var(--sub)}
+html[data-theme][data-page=复刻台] main #listen{background:#162942!important;color:#f6eddc}
+html[data-theme][data-page=复刻台] main #listen #rail{background:#314b68!important}
+html[data-theme][data-page=复刻台] main #listen #rail i{border-left:2px solid #c6d8e6;background-color:#bdcfe2}
+html[data-theme][data-page=听觉实验室] main #versions:has(>button:only-child){display:none!important}
+html[data-theme][data-page=听觉实验室] main section{gap:6px;padding-block:clamp(14px,2dvh,26px)}
+html[data-theme][data-page=听觉实验室] main section>article{background:#142943!important;padding:16px 22px;margin-block:5px;border-radius:8px}
+html[data-theme][data-page=听觉实验室] main section>article #bars{height:clamp(62px,10dvh,128px)}
+html[data-theme][data-page=听觉实验室] main section>:is(#question,h1,#intro,.listenPrompt,#choices,p,footer,h3){margin-block:4px;line-height:1.5}
+html[data-theme][data-page=听觉实验室] main section #choices button{padding:10px 20px;border-radius:6px}
+html[data-theme][data-page=三首歌] main .hero #art{display:none}
+html[data-theme][data-page=三首歌] main .hero{display:block}
+html[data-theme][data-page=三首歌] main .panel{background:#142942!important}
+html[data-theme][data-page=三首歌] main .panel #ab button{background:#30455e;color:#fff6df}
+html[data-theme][data-page=软件跟练]:not([data-inline]) main #card #next,
+html[data-theme]:is([data-page=复刻台],[data-page=听觉实验室],[data-page=三首歌]) main section #play{background:#f2b95f!important;color:#172438!important}
+html[data-theme][data-page=软件跟练] main .stepMeter span{background:var(--mist)!important;color:var(--text)!important}
+html[data-theme][data-page=软件跟练] main .stepMeter span.done{box-shadow:inset 0 -3px var(--green)}
+html[data-theme][data-page=软件跟练] main #menu{background:var(--paper);color:var(--text)}
+html[data-page=研习][data-theme] main #projects .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;line-height:1.5}
+html[data-page=研习][data-theme] main #projects :is(.between,#units),html[data-page=研习][data-theme] main .phases{padding:8px 14px;margin-block:3px}
+html[data-page=研习][data-theme] main .heading{padding:12px 18px;margin:0 0 8px}
+html[data-page=研习][data-theme] main .heading :is(h1,p){margin-block:4px}
+@media(min-width:900px){
+ html[data-theme][data-page=软件跟练]:not([data-inline]) main.cardPage{display:grid;grid-template-columns:minmax(320px,1fr) minmax(0,1.1fr);grid-template-rows:max-content minmax(max-content,1fr);gap:12px;align-content:start}
+ html[data-theme][data-page=软件跟练]:not([data-inline]) main.cardPage :is(nav,.stepMeter){margin:0;align-items:center;padding:10px 16px}
+ html[data-theme][data-page=软件跟练]:not([data-inline]) main.cardPage #card{grid-column:1/-1;margin:0}
+ html[data-theme][data-page=软件跟练]:not([data-inline]) main.cardPage #bar{position:absolute}
+}
+@media(max-width:600px){html[data-page][data-theme] .syNav :is(summary,a){font-size:13px;padding-inline:5px}}
+
+
+html[data-page][data-theme]:not([data-inline]) body{--paper:inherit;--border:inherit;--gold:inherit;--green:inherit;--line:inherit}
+html[data-page=书架][data-theme] main input.shelfSearch{color:var(--text)!important;background:var(--sheet)!important;border-color:var(--line)!important}
+html[data-page=书架][data-theme] main input.shelfSearch::placeholder{color:var(--sub)}
+html[data-page=复刻台][data-theme] main #listen #rail i{height:calc(100% - 10px)}
+@media(min-width:900px){
+ html[data-theme][data-page=软件跟练]:not([data-inline]) main.cardPage>nav{grid-column:1}
+ html[data-theme][data-page=软件跟练]:not([data-inline]) main.cardPage>.stepMeter{grid-column:2}
+}
+html[data-theme][data-page=研习] main .spread a.btn.go,html[data-theme][data-page=文化] main .navFoot .go{background:var(--green);color:var(--on)}
+html[data-theme][data-page=研习] main .spread a.btn{padding:9px 15px;margin:0}
+
+
+html[data-page].syMap #home .stageSection.allUnits .unitHead{min-height:122px}
+html[data-page].syMap #home .stageSection.allUnits .unitHead h2{margin:0}
+html[data-page].syMap #home .stageSection.allUnits .unitHead p{margin:0;line-height:1.6}
+@media(min-width:1061px){html[data-page].syMap #home .stageSection.allUnits .outline{flex:1}}
+html[data-page][data-theme]:is([data-page=研习],[data-page=文化]) main .paper music-diagram{background:#142943!important;color:#f3ead8}
+html[data-page][data-theme] main music-diagram:not([data-course]) :is(button,select){background:#30445f!important;color:#f3ead8!important;border:1px solid #617289!important}
+html[data-page][data-theme] main music-diagram:not([data-course]) [data-play]{background:var(--amber)!important;color:#19283d!important}
+html[data-page][data-theme]:is([data-page=从零开始],[data-page=练习册]) .stage .figBox svg{background:#152943!important}
+html[data-page=从零开始].tutorial.dense .stage[data-layout=prep] .showRow music-diagram.split{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;height:auto;min-height:0}
+html[data-page=从零开始].tutorial.dense .stage[data-layout=prep] .showRow .figBox{min-height:0;padding:8px 14px}
+html[data-page=从零开始].tutorial.dense .stage[data-layout=prep] .showRow .figBox svg{min-height:0;max-height:32dvh;flex:1;width:100%;height:auto}
+html[data-page=从零开始].tutorial.dense .stage[data-layout=prep] .showRow .ctlBox{display:flex;flex-flow:row wrap;justify-content:center;align-items:center;gap:10px}
+html[data-page=从零开始].tutorial.dense .stage[data-layout=prep] .showRow .ctlBox .lineInfo{flex-basis:100%}
+html[data-page].tutorial:not(.syCourse) .tutPages button{background:var(--sheet)!important;color:var(--sub)!important;border-color:var(--line)}
+html[data-page].tutorial:not(.syCourse) .tutPages button.now{background:transparent!important;color:var(--nav-accent)!important;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+html[data-page][data-theme]:is([data-page=从零开始],[data-page=练习册]) main :is(#actions,#stage,.scene,.workbox) button:not(.key,.go,.ok,.wrong,.hit,.selected,.picked,.correct,.mistake,[aria-pressed=true]){background:var(--mist);color:var(--text);border-color:var(--line)}
+html[data-page][data-theme]:is([data-page=从零开始],[data-page=练习册]) main :is(#actions,#stage,.scene) button.go{background:var(--green);color:var(--on)}
+html[data-page][data-theme]:not([data-inline]) #studio #timing{background:#5b7089}
+html[data-page][data-theme]:not([data-inline]) main#studio>section:first-of-type .row:has(#play) :is(#one,#stop),
+html[data-page][data-theme] main #listen button:not(#play),html[data-page][data-theme] main section>:is(article,.panel) button:is(#slow,#again,#restart){background:#314761!important;color:#f3ead8!important;border:1px solid #687d97!important}
+html[data-page=复刻台][data-theme] main section #grid button:not(.chosen,.ok,.bad,.wrong,.lit){background:var(--mist);color:var(--text);border:1px solid var(--line)}
+html[data-page=复刻台][data-theme] main section #grid button.chosen{background:var(--sheet);color:var(--text);border:1px solid var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+html[data-page=复刻台][data-theme] main section #grid button :is(small,span){color:inherit}
+html[data-page=复刻台][data-theme] main section #hint{background:var(--mist);color:var(--text)}
+html[data-page=复刻台][data-theme] main section:not(#listen) .row button:not(.go,.on,.chosen),
+html[data-page=三首歌][data-theme] main #answer{background:var(--mist);color:var(--text);border:1px solid var(--line)}
+html[data-page=复刻台][data-theme] main section:not(#listen) .row #mine,html[data-page=复刻台][data-theme] main section:not(#listen) .row #check,html[data-page=听觉实验室][data-theme] main section #next{background:var(--green);color:var(--on)}
+html[data-page=软件跟练][data-theme]:not([data-inline]) main #card footer{margin:14px 0 0!important;padding-inline:0;width:100%;border-radius:0;bottom:0}
+html[data-page=软件跟练][data-theme]:not([data-inline]) main #card{padding-bottom:10px;border-radius:10px}
+html[data-page=研习][data-theme] main #projects .workbox a.btn{display:inline-flex;align-items:center;justify-content:center;height:auto;min-height:46px;padding:10px 16px;line-height:1.5;vertical-align:middle}
+html[data-page=研习][data-theme] main #projects .workbox #related{background:var(--mist);color:var(--text);border-color:var(--line)}
+
+
+html[data-page=从零开始][data-theme] #lesson #stage .wave{background:#152943!important;color:#f3ead8}
+html[data-page=从零开始][data-theme] #lesson #stage .wave rect{fill:#243955}
+html[data-page=从零开始][data-theme] #lesson #stage .wave small{color:#d5ddea}
+html[data-page].tutorial:not(.syCourse) .tutBar .railOpen,html[data-page].tutorial:not(.syCourse) .tutBar .tutTitle{color:var(--nav-ink)!important;background:transparent!important}
+html[data-page][data-theme=dark] main #grid,html[data-page=复刻台][data-theme=dark] main #listen select{background:var(--sheet);color:var(--text);border-color:var(--line)}
+html[data-page][data-theme] .syCoast{pointer-events:none}
+html[data-page=创作室][data-theme=light] #studio #timing{background-color:#8b9bad!important}
+@media(max-width:760px){
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=ask] #quiz{align-self:center;padding-block:clamp(18px,4.2dvh,40px)}
+}
+
+
+
+/* 顶层补充说明及编辑工具不参与网格尺寸计算。 */
+html[data-page] #syReading{position:fixed;inset:auto;margin:0;padding:0;box-sizing:border-box;overflow:hidden;background:var(--paper);color:var(--text);border:1px solid var(--border);border-radius:12px;box-shadow:0 10px 34px #07152640;text-align:left;line-height:1.65;font:var(--copy,17px)/1.65 var(--font)}
+html[data-page] #syReading:popover-open{display:flex;flex-direction:column}
+html[data-page] #syReading .syReadingHead{display:flex;align-items:center;justify-content:space-between;flex:none;padding:8px 10px 4px 18px;gap:8px;color:var(--green);font-size:15px}
+html[data-page] #syReading .syReadingHead button{display:grid;place-items:center;min-width:32px;min-height:32px;padding:0;border:0;border-radius:7px;background:transparent;color:var(--text);font:22px/1 system-ui;cursor:pointer}
+#syReading .syReadingHead button:hover{background:var(--mist)}
+#syReading .syReadingText{min-height:0;overflow:auto;overscroll-behavior:contain;padding:2px 18px 16px;overflow-wrap:anywhere}
+html[data-page] #syReading:not(.syEditor) .syReadingText :is(.body,p){margin:0;font:inherit;color:inherit;line-height:1.7;background:transparent;padding:0}
+#syReading .syReadingText>div+div{margin-top:12px}
+#syReading a{color:var(--green);text-decoration:underline}
+
+/* 课堂翻页：整组按钮按同一个中心线排版，箭头不再取决于字体基线。 */
+html.syCourse.tutorial{--nav-key:46px}
+html.syCourse.tutorial .tutPages{border-block:0;box-shadow:inset 0 1px var(--border);align-items:center;padding-block:0}
+html.syCourse.tutorial .tutPages button,html.syCourse.tutorial .turn{
+ box-sizing:border-box;height:var(--nav-key);min-height:var(--nav-key);line-height:1.4;
+ margin-block:0;padding-block:0;align-items:center;justify-content:center;border-radius:8px
+}
+html.syCourse.tutorial .turn{bottom:calc((var(--footH) - var(--nav-key))/2);gap:9px}
+html.syCourse.tutorial .turn span{line-height:1.4}
+html.syCourse.tutorial .turn i{display:block;box-sizing:border-box;flex:0 0 8px;width:8px;height:8px;font-size:0;line-height:0;margin:0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(135deg)}
+html.syCourse.tutorial .turnNext i{transform:rotate(-45deg)}
+html.syCourse.tutorial .tutPages button{position:relative;padding-inline:21px;font-weight:600}
+html.syCourse.tutorial .tutPages button.now:before{position:absolute;left:8px;top:50%;margin:0;transform:translateY(-50%) rotate(45deg);width:6px;height:6px}
+@media(max-width:899px){
+ html.syCourse.tutorial{--nav-key:44px}
+ html.syCourse.tutorial .tutPages button.now{padding:0 6px}
+ html.syCourse.tutorial .tutPages button.now:before{display:none}
+ html.syCourse.tutorial .turn{padding-inline:9px;gap:5px}
+}
+@media(max-width:380px){
+ html.syCourse.tutorial .turn i{display:none}
+ html.syCourse.tutorial .turn span{font-size:13px;white-space:nowrap}
+ html.syCourse.tutorial .turn{min-width:80px;padding-inline:5px}
+}
+/* 同一示范组件跨主题使用同一组语义色。动态 SVG 每帧重画，颜色由 CSS 即时解析。 */
+html[data-page][data-theme=light]{
+ --plot-bg:#f6faf5;--plot-card:#fffaf0;--plot-bar:#e5efe9;--plot-grid:#44736612;
+ --plot-ink:#193e46;--plot-sub:#406265;--plot-line:#99b6ae;--plot-edge:#bfd3c9;
+ --plot-note:#187a69;--plot-bass:#326a9e;--plot-live:#b35a0d;--plot-highlight:#f4b854
+}
+html[data-theme=light][data-page] body main music-diagram,
+html[data-theme=light][data-page] body main .figBox,
+html.syCourse.tutorial.dense[data-theme=light] #lessonPage.stage[data-layout] .figBox,
+html[data-theme=light][data-page]:is([data-page=研习],[data-page=文化]) main .paper music-diagram{
+ background:var(--plot-card)!important;color:var(--plot-ink)!important;border-color:var(--plot-edge)
+}
+html.syCourse.tutorial.dense[data-theme=light] #lessonPage.stage[data-layout] .figBox{border:1px solid var(--border)}
+html[data-theme=light][data-page] main music-diagram :is(.animTop strong,.animTop strong:before,.animTop small,.lineInfo,label),
+html.syCourse.tutorial[data-theme=light] #lessonPage .figBox .animTop strong:before{color:var(--plot-sub)!important}
+html.syCourse[data-theme=light] #lessonPage .syFigInfo .lineInfo:not([data-event=idle]){color:#80400b!important}
+html[data-page][data-theme=light] main music-diagram :is(.animTop strong,.animTop small,.lineInfo){background:transparent!important}
+html[data-theme=light][data-page] body main music-diagram svg,
+html[data-theme=light][data-page]:is([data-page=从零开始],[data-page=练习册]) .stage .figBox svg{background:var(--plot-bg)!important}
+html.syCourse[data-theme=light] #lessonPage .syChart{
+ background:linear-gradient(90deg,var(--plot-grid) 1px,transparent 1px),linear-gradient(var(--plot-grid) 1px,transparent 1px),var(--plot-bg);
+ background-size:27px 27px;box-shadow:inset 0 0 0 1px var(--plot-edge)
+}
+html.syCourse[data-theme=light] body main#lessonPage music-diagram .syChart svg{background:transparent!important}
+html[data-theme=light][data-page] music-diagram svg text:not([style*="fill"]),html[data-theme=light][data-page] music-diagram svg text:is([style*="#ecf9f4"],[style*="#b3dad2"],[style*="#a1c4be"],[style*="#e4f5ef"]){fill:var(--plot-ink)!important}
+html[data-theme=light] music-diagram svg [stroke="#456567"]{stroke:var(--plot-line)}
+html[data-theme=light] music-diagram svg [stroke="#9cc4b6"]{stroke:var(--plot-note)}
+html[data-theme=light] music-diagram svg :is([fill="#82dfbc"],[fill="#93e6c5"],[fill="#92e8c8"]){fill:var(--plot-note)}
+html[data-theme=light] music-diagram svg :is([fill="#9ec9ff"],[fill="#a6cbff"],[fill="#a8ccff"]){fill:var(--plot-bass)}
+html[data-theme=light] music-diagram svg :is([fill="#354e69"],[fill="#233953"]){fill:var(--plot-bar)}
+html[data-theme=light] music-diagram svg :is([stroke="#82dfbc"],[stroke="#93e6c5"],[stroke="#92e8c8"]){stroke:var(--plot-note)}
+html[data-theme=light] music-diagram svg :is([stroke="#9ec9ff"],[stroke="#a6cbff"]){stroke:var(--plot-bass)}
+html[data-theme=light] music-diagram svg :is([stroke="#ffc668"],[stroke="#ffce7b"],[stroke="#ffc565"],[stroke="#ffda93"],[stroke="#f5b95a"]){stroke:var(--plot-live)}
+html[data-theme=light] music-diagram svg :is([fill="#ffc668"],[fill="#f5b95a"]){fill:var(--plot-live)}
+html[data-theme=light] music-diagram svg [fill="#ffda93"]{fill:var(--plot-highlight)}
+html[data-theme=light] music-diagram svg circle:is([fill="#93e6c5"],[fill="#a6cbff"]){fill:#a1e0ce}
+html.syCourse[data-theme=light] #lessonPage .syTransport{background:var(--plot-bar);border:1px solid var(--plot-edge)}
+html.syCourse[data-theme=light] #lessonPage .syTransport .syModes{background:#ccded7}
+html.syCourse[data-theme=light] #lessonPage .syTransport .syModes .selectedVersion{background:#21685f!important;color:#fff!important}
+html[data-theme=light][data-page] body main music-diagram :is(button:not([data-play]),select):not(:where(.keyStudy *)),
+html.syCourse[data-theme=light] #lessonPage .syTransport :is(button:not([data-play]),select){
+ background:var(--plot-card)!important;color:var(--plot-ink)!important;border:1px solid var(--plot-edge)!important;color-scheme:light
+}
+html.syCourse[data-theme=light] #lessonPage .syTransport .syModes button[data-switch]{background:transparent!important;border-color:transparent!important}
+html[data-theme=light] body main music-diagram button:not([data-play]):not(:where(.keyStudy *)):hover,html.syCourse[data-theme=light] #lessonPage .syTransport button:not([data-play]):hover{background:#d2e6da!important}
+html[data-page][data-theme=dark] main music-diagram select option{background:#22324a;color:#f7edda}
+
+
+/* 练习册、创作室和独立播放器同用浅色控制台。保留琴键黑白及判题状态。 */
+html[data-theme=light][data-page].tutorial:not(.syCourse) .stage .showRow .figBox,
+html[data-theme=light][data-page].tutorial:not(.syCourse) .stage .showRow .ctlBox,
+html[data-theme=light][data-page=从零开始] body #lesson #stage .wave,
+html[data-theme=light][data-page=复刻台] body main #listen,
+html[data-theme=light][data-page=三首歌] body main .panel,
+html[data-theme=light][data-page=听觉实验室] body main section>article,
+html[data-theme=light][data-page=创作室]:not([data-inline]) body main#studio>section:first-of-type>:is(.between:first-child,.row:has(#play)){
+ background:var(--plot-bar)!important;color:var(--plot-ink)!important;border-color:var(--plot-edge)!important
+}
+html[data-page][data-theme=light] main music-diagram svg text:is([style*="#93e6c5"],[style*="#92e8c8"],[style*="#a6cbff"],[style*="#ffd081"],[style*="#ffd084"],[style*="#a8ccff"]){fill:var(--plot-ink)!important}
+html[data-theme=light][data-page=从零开始] body #lesson #stage .wave rect{fill:var(--plot-bg)}
+html[data-theme=light][data-page=从零开始] body #lesson #stage .wave path[stroke="#99e4cd"]{stroke:var(--plot-note)}
+html[data-theme=light][data-page=从零开始] body #lesson #stage .wave text{fill:var(--plot-ink)}
+html[data-theme=light][data-page=从零开始] body #lesson #stage .wave small,
+html[data-theme=light][data-page] body main :is(#listen,.panel,article:has(#bars)) :is(h1,label,small,p,.partName,#status,#time,#beat,#clock),
+html[data-theme=light][data-page=创作室] body main#studio>section:first-of-type>:is(.between:first-child,.row:has(#play)) label{color:var(--plot-ink)!important}
+html[data-theme=light][data-page=创作室]:not([data-inline]) body main#studio>section:first-of-type>.between:first-child :is(input,select),
+html[data-theme=light][data-page=创作室]:not([data-inline]) body main#studio>section:first-of-type .row:has(#play) :is(#one,#stop),
+html[data-theme=light][data-page] body main #listen :is(button:not(#play),select),
+html[data-theme=light][data-page] body main section>:is(article,.panel) button:is(#slow,#again,#restart),
+html[data-theme=light][data-page=三首歌] body main .panel #ab button:not(.selected){
+ background:var(--plot-card)!important;color:var(--plot-ink)!important;border:1px solid var(--plot-edge)!important
+}
+html[data-theme=light][data-page=复刻台] body main #listen #rail{background:#cde1db!important}
+html[data-theme=light][data-page=复刻台] body main #listen #rail i{background:var(--plot-sub);border-color:var(--plot-sub)}
+html[data-theme=light][data-page=复刻台] body main #listen #rail em{background:#21746924;border-color:#965111}
+html[data-theme=light][data-page=听觉实验室] main #bars i{background:var(--plot-note)}
+html[data-theme=light][data-page=听觉实验室] main #bars i.on{background:var(--plot-live)}
+html[data-theme=light][data-page=创作室]:not([data-inline]) main#studio #board{background:var(--plot-edge)}
+html[data-theme=light][data-page=创作室]:not([data-inline]) main#studio #timing{background:var(--plot-edge)!important}
+html[data-theme=light] .syCourse .syChart svg{color:var(--plot-ink)}
+
+
+/* 展开实作或显示反馈时，保持题目列的宽度和起点。 */
+html.syCourse #lessonPage.stage{scrollbar-width:none!important;scrollbar-gutter:auto!important}
+html.syCourse #lessonPage.stage::-webkit-scrollbar{display:none}
+html.syCourse #lessonPage #practiceGate button[aria-expanded=true]:before{display:block;visibility:hidden}
+@media(min-width:900px) and (min-height:720px){
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice] #quiz #feedback{min-height:110px;box-sizing:border-box}
+}
+
+/* 节名和课名分别占一个完整的词组。空间不足时才将课名移到第二行。 */
+html.syCourse.tutorial .tutBar .tutTitle{
+ flex:0 1 auto;flex-flow:row wrap;align-content:center;align-items:center;
+ justify-content:flex-start;gap:1px 29px;overflow:hidden
+}
+html.syCourse.tutorial .tutBar .sySection{
+ display:inline-flex;align-items:center;flex:none;white-space:nowrap;
+ font-size:15px;line-height:22px
+}
+html.syCourse.tutorial .tutBar .syLessonName{
+ position:relative;flex:0 1 auto;min-width:0;white-space:nowrap;line-height:1.4
+}
+html.syCourse.tutorial .tutBar .syLessonName:before{
+ content:"";position:absolute;top:50%;left:-15px;width:1px;height:18px;
+ background:var(--line);transform:translateY(-50%) rotate(21deg)
+}
+html.syCourse.tutorial .tutBar .railOpen{flex:none}
+@media(max-width:899px){
+ html.syCourse.tutorial .tutBar .sySection{font-size:13px;line-height:19px}
+}
+@media(max-width:620px){
+ html.syCourse.tutorial .tutBar .syLessonName{white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+}
+html.syCourse.tutorial.tinyWin .tutBar .syLessonName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 导航与阅读纸面分开。桌面窗口按钮区的末端色要与窗口.mjs一致。 */
+html[data-page][data-theme=light]{
+ --nav-solid:#c2dfec;--nav-veil:#b6dbedc9;--nav-ink:#1e4051;--nav-accent:#0a5559;
+ --nav-hover:#15557314;--nav-rule:#23516440
+}
+html[data-page][data-theme=dark]{
+ --nav-solid:#16273e;--nav-veil:#11243de0;--nav-ink:#e4edf9;--nav-accent:#9ad8c4;
+ --nav-hover:#b3d8ff1a;--nav-rule:#b6d8fa33
+}
+html[data-page][data-theme] body :is(.syHeader,.tutBar){
+ background:linear-gradient(90deg,var(--nav-veil) 0%,var(--nav-veil) 64%,var(--nav-solid) 88%)!important;
+ color:var(--nav-ink);border-color:var(--nav-rule);backdrop-filter:blur(18px) saturate(115%)
+}
+html[data-page][data-theme] body :is(.syHeader,.tutBar) :is(.syActions button,.railOpen,.tutTitle,.syNav>a,.syNav summary),
+html[data-page][data-theme].tutorial body .tutPages button{
+ background:transparent!important;box-shadow:none!important;color:var(--nav-ink)!important;border-color:transparent!important
+}
+html[data-page][data-theme] .syHeader .syNav :is(a.active,details.active>summary){
+ color:var(--nav-accent)!important;position:relative
+}
+html[data-page][data-theme] .syHeader .syNav :is(a.active,details.active>summary)::after{
+ content:'';position:absolute;bottom:0;inset-inline:12px;height:2px;border-radius:2px;background:currentColor
+}
+html[data-page][data-theme].tutorial body .tutPages button.now{color:var(--nav-accent)!important;font-weight:700}
+html.syCourse.tutorial[data-theme] body .tutPages button.now:before{background:var(--nav-accent)}
+html.syCourse.tutorial[data-theme] body .turn.turnPrev,html.syCourse.tutorial[data-theme] body .turn.turnNext{
+ background:transparent!important;border:1px solid var(--nav-rule)!important;color:var(--nav-ink)!important
+}
+html.syCourse.tutorial[data-theme] body .turn.turnNext{color:var(--nav-accent)!important;border-color:var(--nav-accent)!important}
+html.syCourse.tutorial[data-theme] body .syQuick button{color:var(--nav-ink)}
+html[data-page][data-theme] body :is(.syHeader,.tutBar) :is(.syActions button,.railOpen,.syNav>a,.syNav summary):is(:hover,[aria-expanded=true]),
+html[data-page][data-theme] body .syHeader .syNav details[open]>summary,
+html[data-page][data-theme].tutorial body :is(.tutPages,.syQuick) button:is(:hover,[aria-pressed=true]),
+html.syCourse.tutorial[data-theme] body .turn:is(.turnPrev,.turnNext):hover{background:var(--nav-hover)!important;color:var(--nav-accent)!important}
+html[data-page][data-theme] body :is(.tutBar,.syHeader,.tutPages,.syQuick,.syTransport,.figBox,.ctlBox) :is(button,a,select,summary),
+html[data-page][data-theme].tutorial body .turn{transition-property:transform,box-shadow!important}
+
+
+/* 学习地图、课堂侧栏、横向滚动区的交互状态与边框保持距离。 */
+html.syMap[data-page][data-theme] #home.wide[data-level="2"] .allUnits .unitBody .outline{
+ padding:6px clamp(8px,.85vw,14px) 8px;scrollbar-gutter:auto;scroll-padding:8px
+}
+html.syMap #home .courseUnit .topicGroup>summary:focus-visible,
+html.syMap #home .stageSection :is(.stageHeading,.enter,.unitSummary):focus-visible,
+html[data-page][data-theme] body :is(.syQuick,.tutPages,.syNav,.syActions,.unitRail,#grid,#tabs,#ab,#bars,#roll,.syTransport,.syModes,.stepMeter,.navFoot,#choices,.walk) :is(a,button,summary):focus-visible,
+html[data-page][data-theme] body details:not(.syExample,.syHistory,.source)>summary:focus-visible{
+ outline:2px solid var(--gold);outline-offset:-3px;border-radius:7px
+}
+html.syCourse.tutorial .unitRail .rail .unitLink{position:relative;border-left:0;margin:2px 5px;padding-inline:12px}
+html.syCourse.tutorial .unitRail .rail .unitLink.sel{box-shadow:inset 3px 0 var(--green)}
+html.syCourse.tutorial .unitRail .rail .unitLink:hover{background:var(--mist);color:var(--green)}
+html[data-page=创作室] #studio #bars{padding-inline:6px;scroll-padding-inline:6px}
+html[data-page=软件跟练] .cardPage :is(#prev,#next):focus-visible{outline-offset:-4px}
+/* 研习的选节区与内容卡片分开，保留旧版目录的键盘焦点。 */
+html[data-page=研习][data-theme] main #projects #units{margin-bottom:14px}
+html[data-page=研习][data-theme] main #finish:not([hidden]){margin-top:14px}
+html[data-page=学程]:not(.syMap) #home .lessonRow:focus-visible,
+html[data-page][data-theme] main :is(#units,.phases,.rail) :is(a,button):focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
+
+/* 课堂目录负责侧栏，翻页区只保留一个返回当前章节的动作。 */
+html.syCourse .tutBar .tutTitle:not([href]){cursor:default}
+html.syCourse #lessonPage .navFoot #prev[data-no-previous],
+html.syCourse #lessonPage[data-layout=practice]:has(.homework.workShown .workStop) .sySample .quizStop,
+html[data-page=研习] main #projects .navFoot #prev[hidden],
+html[data-page=文化] main .navFoot #prior[hidden],
+html[data-page=学程] body #home.wide:is([data-level="2"],[data-level=end]) #resume,
+html[data-page=学程] body:has(.syHeader .syNav) #home.wide #previousWork{display:none!important}
+html[data-page=学程] #home .stageHeading:not(a){cursor:default}
+html[data-page=学程] #home .projectRow .lessonName{font-weight:600;color:var(--green)}
+html.syCourse.tutorial.dense #lessonPage.stage .navFoot #prev[data-no-previous]{display:none!important}
+html.syCourse .turn.turnPrev span{white-space:nowrap}
+
+/* 课程目录与页签是相邻的两组控件。翻页只重绘页签，目录按钮和面板始终复用。 */
+.lessonPaging{display:none}
+html[data-page].tutorial .lessonPaging{
+ position:fixed;inset:auto var(--dock,0px) 0 0;z-index:12;height:var(--footH,54px);
+ display:flex;align-items:center;justify-content:center;gap:0;
+ background:var(--sheet);color:var(--text);box-shadow:inset 0 1px var(--border)
+}
+html[data-page][data-theme].tutorial body .lessonPaging .tutPages{
+ position:static;flex:none;inset:auto;width:auto;height:100%;padding:0;
+ background:none!important;backdrop-filter:none;box-shadow:none;border:none;pointer-events:auto
+}
+html[data-page].tutorial .lessonPaging .railOpen{
+ box-sizing:border-box;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ width:96px;height:44px;min-height:44px;margin:0 29px 0 0;padding:0;cursor:pointer;
+ color:var(--nav-accent);background:color-mix(in srgb,var(--nav-accent) 7%,transparent);
+ border:1px solid color-mix(in srgb,var(--nav-accent) 52%,transparent);border-radius:9px;
+ font:600 15px/1.4 var(--font);white-space:nowrap;pointer-events:auto
+}
+html[data-page].tutorial .lessonPaging .railOpen[hidden]{display:none!important}
+.lessonPaging .railOpen::before{
+ content:"";width:19px;height:19px;flex:none;background:currentColor;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' d='M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11'/%3E%3C/svg%3E") center/contain no-repeat
+}
+.lessonPaging .railOpen::after{content:"";position:absolute;right:-16px;width:1px;height:22px;background:var(--nav-rule)}
+html[data-page].tutorial .lessonPaging .railOpen:hover{background:var(--nav-hover);border-color:var(--nav-accent)}
+html[data-page].tutorial .lessonPaging .railOpen[aria-expanded=true]{color:var(--on);background:var(--green);border-color:var(--green)}
+@media(max-height:800px) and (min-width:761px){
+ html[data-page].tutorial:not(.syCourse) .lessonPaging{height:44px}
+ html[data-page].tutorial:not(.syCourse) .lessonPaging .railOpen{height:36px;min-height:36px}
+}
+@media(max-width:899px){
+ html[data-page].tutorial .lessonPaging .railOpen{width:84px;margin-right:22px}
+ .lessonPaging .railOpen::after{right:-12px}
+}
+@media(max-width:760px){
+ html[data-page].tutorial:not(.syCourse) .lessonPaging{height:74px}
+ html[data-page].tutorial .lessonPaging{pointer-events:none}
+ html[data-page].tutorial .lessonPaging .railOpen{width:76px;margin-right:16px;gap:4px;font-size:14px}
+ .lessonPaging .railOpen::after{right:-9px}
+}
+@media(max-width:410px){
+ html[data-page].tutorial .lessonPaging .railOpen{width:42px;min-width:42px;font-size:0;gap:0;margin-right:12px}
+ .lessonPaging .railOpen::after{right:-7px;height:18px}
+ html[data-page].tutorial .lessonPaging .tutPages button.now{padding-inline:2px;min-width:0}
+}
+@media(max-width:330px){
+ html[data-page].tutorial .lessonPaging .railOpen{margin-right:3px}
+ .lessonPaging .railOpen::after{display:none}
+ html[data-page].tutorial .lessonPaging .tutPages button.now{font-size:12px}
+}
+
+
+
+/* 面板负责底色，示范说明、复选框文字、滑杆不再绘制一层矩形。 */
+html[data-theme][data-page] body main music-diagram :is(.animTop,.playerBar,.syReadControls,label,.lineInfo),
+html[data-theme][data-page] body main input[type=range]{background:transparent!important;box-shadow:none}
+html[data-page=文化][data-theme] main #stepList button i{background:transparent!important;color:inherit;border:1px solid currentColor}
+html[data-page=研习][data-theme] main #projects .readingExtras :is(#review,#story){background:transparent!important;color:var(--green)!important;border:1px solid var(--line)}
+html[data-page=研习][data-theme] main #projects .readingExtras :is(#review,#story):hover{background:var(--mist)!important}
+html[data-page=研习][data-theme] main #projects :is(#journal,#draft){background:var(--sheet);color:var(--text);border:1px solid var(--line)}
+/* 教学用键盘。白键按自然音等宽，黑键相对相邻白键的分界略向两侧错开。 */
+html.syCourse #lessonPage .syChart:has(.keyStudy){
+ background:none!important;box-shadow:none;display:flex;align-items:center;overflow:visible
+}
+.keyStudy{width:100%;display:grid;min-width:0;gap:clamp(12px,2.2vh,26px);container-type:inline-size}
+.keyLegend,.keyHint{display:flex;align-items:center;justify-content:space-between;color:var(--text);font-size:clamp(14px,2.5cqw,18px);line-height:1.55}
+.keyHeading{font-weight:600;text-wrap:balance;text-align:left}
+html.syCourse #lessonPage .keyStudy button.keyReveal{background:transparent;color:var(--green);font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:7px;flex:none;min-height:36px;margin-left:8px}
+.keyHint{justify-content:center;font-size:clamp(14px,2.4cqw,18px);white-space:pre-wrap;letter-spacing:.02em;text-align:center}
+.keyStudy .pianoCase,.keyPractice{
+ position:relative;isolation:isolate;min-width:0;box-sizing:border-box;
+ background:linear-gradient(180deg,#5a4239,#332823 5%,#211d1e 7%,#3b302d 90%,#211e21);
+ border:1px solid #211d21;border-radius:10px;box-shadow:0 7px 12px #0e17252e,inset 0 1px 0 #957864;
+ padding:14px 10px 10px;
+}
+.keyStudy[data-topic=B2] .pianoCase{padding-top:clamp(49px,7.6cqw,64px)}
+.keyStudy .keyBrackets{position:absolute;inset:9px 10px auto;height:calc(100% - 20px);pointer-events:none}
+.keyBracket{position:absolute;top:3px;line-height:1;height:clamp(24px,4.2cqw,36px);color:#ece2d8;text-align:center;font-size:clamp(13px,2.4cqw,18px);border-bottom:1.5px solid currentColor}
+.keyBracket:before,.keyBracket:after{content:"";position:absolute;width:1.5px;background:currentColor;height:7px;bottom:-7px}
+.keyBracket:before{left:0}.keyBracket:after{right:0}
+.keyBracket.pair{color:#ffd183;font-weight:600}
+.keyStudy.unmarked :is(.keyBrackets,.keyName,.keySyllable,.keyHint){visibility:hidden}
+.keyStudy .ivories,html.syCourse #lessonPage #tools .keyPractice .ivories{
+ position:relative;isolation:isolate;display:block;box-sizing:border-box;width:100%;
+ border-top:4px solid #9c3f3b;background:#201d20;border-radius:3px;margin:0;overflow:visible;
+ height:clamp(112px,min(34cqw,26vh),300px)
+}
+html.syCourse #lessonPage :is(.keyStudy,#tools .keyPractice) .ivories>:is(button,.spacer){
+ position:absolute;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
+ inset:auto auto auto calc(100% * var(--slot) / var(--count));top:0;
+ min-height:0;min-width:0;max-width:none;gap:2px;margin:0;
+ font-family:var(--font);font-size:clamp(12px,2.8cqw,22px);line-height:1.25;font-weight:600;
+ padding:0 0 clamp(11px,2.7cqw,22px);width:calc(100% / var(--count));height:100%;
+ border:1px solid #514b47;border-top:0;border-radius:0 0 5px 5px;
+ background:linear-gradient(180deg,#aba69f,#efece5 7%,#fffdf5 72%,#fcfaf2 94%,#d9d3c9 98%,#f9f5e9);
+ box-shadow:inset 2px 0 2px #fff8,inset -2px 0 3px #4a382324,inset 0 -5px 1px #b4aea5;
+ color:#24374b;cursor:pointer;transition:none;overflow:hidden;white-space:nowrap
+}
+html.syCourse #lessonPage :is(.keyStudy,#tools .keyPractice) .ivories>.ebony{
+ z-index:2;width:calc(60% / var(--count));height:61%;padding-bottom:clamp(10px,1.8cqw,15px);
+ background:linear-gradient(90deg,#37393b,#16171a 9%,#303135 45%,#1c1e20 84%,#08090a);
+ border:1px solid #090b10;border-top:0;border-radius:0 0 4px 4px;color:#fff9e8;
+ box-shadow:2px 5px 4px #08081257,inset 0 -9px 1px #0b0c0e,inset 0 -11px 1px #55575a,inset 1px 0 1px #7b7974;
+ font-size:clamp(10px,2.1cqw,16px)
+}
+html.syCourse #lessonPage :is(.keyStudy,#tools .keyPractice) .ivories>button:focus-visible{outline:3px solid #dd782b;outline-offset:-4px}
+.keyStudy .keySyllable{font-size:.72em;font-weight:500}
+.keyStudy:not(.unmarked) .tonic .keyName{color:#006456}
+.keyStudy:not(.unmarked)[data-topic=B2] .tonic .keyName{
+ display:grid;place-items:center;border-radius:50%;background:#206c61;color:#fff9ed;width:clamp(21px,5cqw,42px);aspect-ratio:1;
+}
+html.syCourse #lessonPage :is(.keyStudy,#tools .keyPractice) .ivories>button:is(.keyHit,:active){
+ background:linear-gradient(#bd8339,#f6b95b 32%,#ffda87 92%,#cf9240);color:#302211;
+ box-shadow:inset 0 4px 7px #62331355,inset 0 -3px 1px #ab7127;transform:translateY(2px)
+}
+html.syCourse #lessonPage :is(.keyStudy,#tools .keyPractice) .ivories>.ebony:is(.keyHit,:active){
+ background:linear-gradient(#795024,#ca7c20);color:white;box-shadow:inset 0 -5px 2px #805016,1px 2px 2px #25170855
+}
+html.syCourse #lessonPage .keyStudy .keyHit .keyName{color:#302211}
+html.syCourse #lessonPage .keyStudy .ebony.keyHit .keyName{color:#fff}
+html.syCourse #lessonPage .keyStudy:not(.unmarked)[data-topic=B2] .keyHit .keyName{background:#48361f;color:#fff6d7}
+html.syCourse #lessonPage .ivories>button:hover:not(.keyHit){filter:brightness(.94)}
+html.syCourse #lessonPage #tools .keyPractice{margin:14px 0;padding:10px 6px 7px;container-type:inline-size;max-width:100%;overflow-x:auto}
+html.syCourse #lessonPage #tools .keyPractice .ivories{height:clamp(116px,24cqw,165px);min-width:calc(36px * var(--count))}
+html.syCourse #lessonPage #tools .keyPractice .ivories>button{font-size:13px;padding-bottom:12px}
+html.syCourse #lessonPage #tools .keyPractice .ivories>.ebony{font-size:11px;white-space:normal;overflow-wrap:anywhere;line-height:1.1}
+.keyPractice .spacer{pointer-events:auto;cursor:default!important}
+html.syCourse #lessonPage #tools .keyPractice .ivories>.ebony{overflow-wrap:anywhere;font-size:10px}
+@media(max-height:820px){
+ .keyStudy{gap:10px}
+ .keyStudy .ivories{height:clamp(105px,22vh,185px)}
+}
+@container(max-width:420px){
+ .keyStudy .pianoCase{padding-inline:5px}
+ .keyStudy .keyBrackets{inset-inline:5px}
+ .keyLegend .keyHeading{font-size:13px}
+ .keyStudy .keyHint{font-size:13px;letter-spacing:0}
+ html.syCourse #lessonPage .keyStudy button.keyReveal{font-size:12px;padding:4px 6px}
+}
+@media(prefers-reduced-motion:reduce){
+ html.syCourse #lessonPage :is(.keyStudy,#tools .keyPractice) .ivories>button:is(.keyHit,:active){transform:none}
+}
+
+.keyStudy .keyBracket{white-space:nowrap;font-size:clamp(10px,3.8cqw,18px)}
+
+/* 按教学目标展示节拍、简谱、级数和力度。只在讲解区同步，不监听自测播放。 */
+html.syCourse #lessonPage .syChart.withLens,html.syCourse #lessonPage .syChart.lensOnly{
+ display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:8px;
+ container-type:inline-size;min-width:0
+}
+html.syCourse #lessonPage .syChart.withLens svg{flex:1 1 0;min-height:108px;max-height:30vh}
+html.syCourse #lessonPage .syChart.lensOnly{background:var(--sheet)!important;box-shadow:inset 0 0 0 1px var(--border)}
+.courseLens{display:grid;order:-1;color:var(--text);text-align:center;gap:8px;padding:12px;font-size:clamp(14px,2.55cqw,20px)}
+.withLens .courseLens{padding:10px 12px;background:var(--sheet);border-bottom:1px solid var(--border)}
+.lensOnly .courseLens{gap:clamp(16px,4cqw,32px)}
+.lensTitle{font-weight:600;line-height:1.5}
+.lensLegend{color:var(--sub);font-size:clamp(13px,2.35cqw,17px)}
+.lensStrip,.pulseGroup{display:flex;align-items:stretch;justify-content:center;gap:clamp(4px,1cqw,10px);min-width:0}
+.pulseGroup{flex:1;gap:3px;padding:5px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.lensCell{display:flex;align-items:center;justify-content:center;flex-direction:column;flex:1;min-width:0;
+ border-radius:6px;min-height:38px;line-height:1.3;padding:5px 2px;background:var(--mist);color:var(--text);text-wrap:balance;font-variant-numeric:tabular-nums}
+.lensOnly .lensCell{min-height:clamp(72px,14cqw,124px);font-size:clamp(19px,4.7cqw,36px);font-weight:600;position:relative}
+.lensCell.accent{color:var(--gold);box-shadow:inset 0 -4px var(--amber)}
+.lensCell.sounding{background:var(--green);color:var(--on)}
+.lensCell.sounding.accent{color:#231b12;background:var(--amber)}
+html.syCourse #lessonPage .paper .lensCell small{color:inherit;font-size:14px;font-weight:400}
+.lensCell.highDot:before{content:"";width:.19em;aspect-ratio:1;background:currentColor;border-radius:50%;position:absolute;bottom:calc(50% + .7em)}
+.lensCell.under{text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:.06em}
+.lensCell.newMeasure{margin-left:12px;position:relative}
+.lensCell.newMeasure:before{content:"";position:absolute;left:-10px;height:100%;border-left:2px solid var(--sub)}
+.courseLens[data-topic=T9] .lensStrip{position:relative}
+.courseLens[data-topic=T9] .lensStrip:has(.tieStart):after{content:"";position:absolute;left:57%;bottom:68%;width:19%;height:18px;border-top:3px solid var(--gold);border-radius:50%;pointer-events:none}
+.microLab .pulseGroup{flex:1 0 auto}
+.microLab .lensCell{padding-inline:6px}
+.microLab .paramControls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:12px}
+.microLab .paramControls label{display:block;line-height:1.75;font-size:15px;color:var(--text)}
+.microLab input[type=range]{width:100%;display:block;accent-color:var(--green)}
+.microLab output{color:var(--green);font-variant-numeric:tabular-nums}
+.microLab .paramGraph{color:var(--green);background:var(--sheet);border-radius:10px;padding:10px;margin:10px 0}
+.microLab .paramGraph svg{display:block;width:100%;max-height:185px}
+.microLab dt{font-weight:600;color:var(--green);margin-top:12px}
+.microLab dd{margin:4px 0 0;line-height:1.7}
+.phoneBar{display:flex;gap:2px;margin-block:14px;color:var(--text)}
+.phoneBar span{background:var(--mist);text-align:center;padding-block:8px;border-radius:6px}
+.phoneBar span+span{flex:1;background:var(--green);color:var(--on)}
+@container(max-width:445px){
+ .courseLens{padding:6px}.pulseGroup{padding:3px}
+ .withLens .lensCell{font-size:12px}.lensOnly .lensCell{min-height:66px}
+ .lensOnly .pulseGroup .lensCell small{font-size:12px}
+}
+@media(max-height:760px){html.syCourse #lessonPage .syChart.withLens svg{min-height:90px}}
+
+
+.courseLens[data-topic=T3] .lensCell.sounding:before{content:"";width:12px;height:12px;border-radius:50%;position:absolute;top:-16px;transform:translateY(var(--lift,0));background:var(--amber)}
+
+html.syCourse #lessonPage .courseLens.gridLens{display:block;padding-inline:0}
+.gridLens .lensTitle{margin:0 5px 8px}
+.gridLens .lensStrip{margin-left:var(--start,11.46%);width:var(--span,85.21%);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0}
+.gridLens .lensCell{padding:4px 0;border-radius:5px;box-shadow:inset -2px 0 var(--sheet);margin:0;font-size:clamp(13px,2.5cqw,18px)}
+.gridLens .lensCell.accent{box-shadow:inset -2px 0 var(--sheet),inset 0 -3px var(--amber)}
+.gridLens .newMeasure:before{left:-2px}
+html.syCourse #lessonPage .gridLens .lensCell small{font-size:12px}
+html.syCourse #lessonPage .syChart svg text[data-count]{text-anchor:middle}
+
+/* 钢琴伴奏课。示范与实作共用键距和颜色。 */
+html.syCourse #lessonPage .pianoLab{--lh:#9dccf9;--rh:#8ddbbe;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0;color:var(--text);container-type:inline-size}
+html.syCourse #lessonPage .pianoLab :is(.hands,.pianoBottom){display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+html.syCourse #lessonPage .pianoLab .hands strong{font-size:clamp(14px,2.7cqw,19px);line-height:1.5;color:var(--text)}
+html.syCourse #lessonPage .pianoLab :is(.changeHands,.startOver,.hearHand){border:1px solid var(--line);color:var(--green);background:var(--paper);border-radius:8px;padding:6px 12px;font-size:14px;min-height:36px;font-weight:600}
+html.syCourse #lessonPage .pianoLab .changeHands{background:var(--green);color:var(--on);border-color:transparent}
+html.syCourse #lessonPage .pianoLab :is(.changeHands,.startOver,.hearHand):hover{filter:brightness(.93)}
+html.syCourse #lessonPage .pianoLab .pianoResult{font-size:15px;line-height:1.5;flex:1 1 175px;min-width:0}
+html.syCourse #lessonPage .pianoLab :is(.pianoCase,.practiceBed){overflow-x:auto;scrollbar-width:thin;max-width:100%;padding:9px 5px 6px;background:#322922;border-radius:9px}
+html.syCourse #lessonPage .pianoLab .ivories{min-width:calc(30px * var(--count));height:clamp(136px,min(33cqw,23dvh),265px)}
+html.syCourse #lessonPage .pianoLab .ivories .keyName{font-size:clamp(11px,calc(34cqw / var(--count)),17px);color:#2a3e48}
+html.syCourse #lessonPage .pianoLab .ivories button[data-hand=left]:not(.keyHit,.pcHit){background:linear-gradient(#6397c1,var(--lh) 10%,#d6ecff 92%,#7eaed2)}
+html.syCourse #lessonPage .pianoLab .ivories button[data-hand=right]:not(.keyHit,.pcHit){background:linear-gradient(#438e7c,var(--rh) 12%,#c1f1df 92%,#60ae96)}
+html.syCourse #lessonPage .pianoLab .ivories button.chosenKey{box-shadow:inset 0 -6px 0 #e4952b,inset 0 0 0 3px #e4952b}
+html.syCourse #lessonPage .pianoSteps{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:6px}
+html.syCourse #lessonPage .pianoSteps .pianoBeat{border-radius:8px;background:var(--mist);min-width:0;padding:6px;text-align:center;border:1px solid var(--line)}
+html.syCourse #lessonPage .pianoSteps .pianoBeat :is(b,small){display:block;line-height:1.45;color:var(--text);font-size:clamp(12px,2.2cqw,16px)}
+html.syCourse #lessonPage .pianoSteps .currentBeat{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+html.syCourse #lessonPage .pianoSteps .hearHand:first-child{color:#143758;background:var(--lh)}
+html.syCourse #lessonPage .pianoSteps .hearHand:nth-child(2){color:#123c33;background:var(--rh)}
+html.syCourse #lessonPage #tools .keyPractice.pianoLab{background:none;border:0;box-shadow:none;overflow:visible;padding:0;margin:14px 0}
+@media(max-height:800px){
+ html.syCourse #lessonPage .pianoLab{gap:7px}
+ html.syCourse #lessonPage .pianoLab .ivories{height:clamp(110px,20dvh,156px)}
+}
+@container(max-width:480px){
+ html.syCourse #lessonPage .pianoSteps .hearHand{padding-inline:3px}
+ html.syCourse #lessonPage .pianoLab .pianoResult{font-size:14px}
+}
+/* 041 准备课：窄窗底栏原本遮住两侧翻页键。 */
+@media(max-width:760px){
+ html[data-page=从零开始].tutorial body .turn{z-index:13;min-height:44px;bottom:15px;max-width:calc(50vw - 85px);padding:5px 10px;gap:5px;border-radius:10px}
+ html[data-page=从零开始].tutorial body .turn:disabled{visibility:hidden}
+ html[data-page=从零开始].tutorial body .turn i{line-height:1}
+}
+html[data-page=从零开始].tutorial #lesson .theory :is(#theory,#depth){text-align:left;text-wrap:pretty;line-break:strict;max-width:38em;margin-inline:auto}
+html[data-page=从零开始].tutorial #lesson .theory :is(#theory,#depth) .sy-word{display:inline}
+@media(max-width:899px),(max-height:680px){
+ html[data-page=从零开始].tutorial #lesson .workbox:has(#stage>.wave){gap:8px}
+ html[data-page=从零开始].tutorial #lesson .workbox:has(#stage>.wave) :is(#intro,#doing,#actions,#stage,#help){margin-block:0;min-height:0}
+ html[data-page=从零开始].tutorial #lesson .workbox:has(#stage>.wave) #intro{text-align:left;line-height:1.5}
+ html[data-page=从零开始].tutorial #lesson .workbox #stage:has(>.wave){padding-block:2px;gap:8px}
+ html[data-page=从零开始].tutorial #lesson .workbox #stage>.wave{padding:5px 10px;margin-block:0}
+ html[data-page=从零开始].tutorial #lesson .workbox #stage>.wave svg{display:block;max-height:clamp(94px,20dvh,165px);margin:auto}
+ html[data-page=从零开始].tutorial #lesson .workbox:has(#stage>.wave) #actions button{min-height:42px}
+}
+
+@media(max-width:899px),(max-height:680px){
+ html[data-page=从零开始].tutorial #lesson .workbox #stage>.wave{margin-bottom:7px}
+}
+
+@media(min-width:640px) and (max-height:640px){
+ html[data-theme][data-page=听觉实验室] body main{padding-block:5px}
+ html[data-theme][data-page=听觉实验室] body main #tabs{margin-block:4px}
+ html[data-theme][data-page=听觉实验室] body main section{padding:8px 16px;margin-block:6px}
+ html[data-theme][data-page=听觉实验室] body main section .listenPrompt{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+ html[data-theme][data-page=听觉实验室] body main section h1{font-size:21px}
+ html[data-theme][data-page=听觉实验室] body main section article{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px}
+ html[data-theme][data-page=听觉实验室] body main section article :is(.line,#bars){grid-column:1/-1}
+ html[data-theme][data-page=听觉实验室] body main section>article #bars{height:28px;margin-block:2px}
+ html[data-theme][data-page=听觉实验室] body main section .answerTitle{position:absolute;clip-path:inset(50%)}
+}
+html.syCourse #lessonPage .syExample #syReading .syReadingHead{position:absolute;top:3px;right:4px;padding:0}
+html.syCourse #lessonPage .syExample #syReading .syReadingHead strong{display:none}
+html.syCourse #lessonPage .syExample #syReading .syReadingText{padding:9px 42px 10px 14px}
+html.syCourse #lessonPage .syExample #syReading #workedExample{padding:0;margin:0;background:none;font-size:16px;line-height:1.65}
+html[data-theme][data-page=创作室]:not([data-inline]) body main#studio>section:first-of-type>:is(.between:first-child,.row:has(#play)){
+ margin-inline:0!important;padding-inline:0;flex-wrap:wrap;width:auto;max-width:100%;box-sizing:border-box
+}
+html[data-theme][data-page=创作室] #studio #tone{min-width:105px}
+@media(max-width:745px){
+ html[data-page][data-theme] body .syHeader .syNav{grid-template-columns:repeat(4,minmax(0,1fr))}
+ html[data-page][data-theme] body .syHeader .syNav>details>summary,html[data-page][data-theme] body .syHeader .syNav>a{display:flex!important;justify-content:center!important;gap:5px;align-items:center;padding-inline:2px;white-space:nowrap}
+ html[data-page][data-theme] body .syHeader .syNav>details>summary svg:last-child{margin:0;flex:none}
+}
+@media(max-width:510px){html[data-page][data-theme] body .syHeader .syNav{grid-template-columns:1fr 1.4fr 1fr 1fr}}
+/* 044 准备课保留可辨认的返回入口；窄窗给工具留出热区。 */
+html[data-page=从零开始].tutorial .tutBar{right:0;padding-inline:clamp(12px,3vw,52px) 112px;gap:12px}
+html[data-page=从零开始].tutorial .tutBar .prepHome{pointer-events:auto;flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 11px;border:1px solid var(--line);border-radius:8px;color:var(--green);font-size:14px;text-decoration:none}
+html[data-page=从零开始].tutorial .tutBar .prepHome:hover{background:var(--mist)}
+html[data-page=从零开始].tutorial .tutBar .tutTitle{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-page] .navPop a[aria-current=page]{background:var(--mist);color:var(--green);font-weight:700}
+@media(max-width:745px){
+ html[data-page=从零开始].tutorial .tutBar{padding-right:68px;gap:5px}
+ html[data-page][data-theme] .syHeader .syNav{display:grid;align-items:stretch}
+ html[data-page] .syNav>:is(a,details)>summary,html[data-page] .syNav>a{justify-content:center;min-height:38px}
+}
+@media(min-width:900px){
+ html.syCourse #lessonPage[data-step-kind=demo] .summary #story{min-height:var(--story-space,0)}
+}
+html[data-theme]:is([data-page=听觉实验室],[data-page=复刻台],[data-page=创作室]) main label:has(input[type=checkbox]){cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:32px}
+html[data-theme]:is([data-page=听觉实验室],[data-page=复刻台],[data-page=创作室]) main label input[type=checkbox]{width:17px!important;height:17px;accent-color:var(--green);margin:0}
+html[data-theme][data-page=听觉实验室] body main section{gap:3px}
+html[data-theme][data-page=听觉实验室] body main section>article{padding:10px 16px;margin-block:3px}
+html[data-theme][data-page=听觉实验室] body main section>article #bars{height:clamp(38px,7vh,90px);margin-block:6px}
+html[data-theme][data-page=听觉实验室] body main section>article #seek{margin-block:4px}
+html[data-theme][data-page=听觉实验室] body main section #play{min-width:88px}
+html[data-theme][data-page=听觉实验室] body main section #slow{min-width:118px}
+html[data-theme][data-page=听觉实验室] body main section :is(.listenPrompt,#intro,h1,#choices,h3){margin-block:2px}
+html[data-theme][data-page=创作室]:not([data-inline]) body #studio>section:first-of-type{padding:10px 16px}
+html[data-theme][data-page=创作室]:not([data-inline]) body #studio>section:first-of-type>:is(.between,.row,#timing,#bars){margin:3px 0;padding-block:2px}
+@media(min-width:1170px){
+ html[data-theme][data-page=创作室]:not([data-inline]) body #studio>section:first-of-type{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:14px}
+ html[data-theme][data-page=创作室]:not([data-inline]) body #studio>section:first-of-type>*{grid-column:1/-1;min-width:0}
+ html[data-theme][data-page=创作室]:not([data-inline]) body #studio>section:first-of-type>.between:first-child{grid-column:1;gap:14px;padding-inline:0}
+ html[data-theme][data-page=创作室]:not([data-inline]) body #studio>section:first-of-type>.row:has(#play){grid-column:2;justify-content:flex-end;gap:8px;padding-inline:0}
+ html[data-theme][data-page=创作室] #studio #name{width:clamp(130px,13vw,225px)}
+}
+
+/* 练习菜单标出各入口用途，所有入口保留原链接。 */
+html[data-page][data-theme] body .syNav .practiceNav .navPop{width:min(292px,calc(100vw - 24px));padding:7px;max-height:calc(100dvh - 116px);overflow:auto;z-index:60}
+html[data-page][data-theme] body .syNav .practiceNav .navPop a{
+ display:block;padding:10px 14px;white-space:normal;font-weight:650;line-height:1.4;text-align:left;min-height:0
+}
+html[data-page][data-theme] body .syNav .practiceNav .navPop a::after{content:attr(data-purpose);display:block;font-size:13px;color:var(--sub);font-weight:400;line-height:1.5;margin-top:2px}
+@media(max-width:600px){html[data-page][data-theme] body .syNav .practiceNav .navPop{left:clamp(-100px,-17vw,-20px);right:auto}}

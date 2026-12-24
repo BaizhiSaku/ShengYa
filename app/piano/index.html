@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only dark">
+<meta name="theme-color" content="#101e30">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="声芽钢琴">
+<link rel="icon" href="/192.png">
+<link rel="apple-touch-icon" href="/180.png">
+<link rel="stylesheet" href="/install.css">
+<title>声芽 · 钢琴演奏台</title>
+<link rel="modulepreload" href="/grand.js">
+<link rel="stylesheet" href="/piano.css">
+<script defer src="/link.js"></script>
+
+
+<script defer src="/rhythm.js"></script>
+<script defer src="/solo.js"></script>
+<script defer src="/waterfall.js"></script>
+<script defer src="/piano.js"></script>
+<script defer src="/app.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="seed" viewBox="0 0 28 28"><path d="M14 24V13Q14 4 25 4Q25 14 14 14M14 19Q3 19 3 8Q14 8 14 19"/></symbol>
+ <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM16 8q3 4 0 8M19 5q6 7 0 14"/></symbol>
+ <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></symbol>
+ <symbol id="ped" viewBox="0 0 24 24"><path d="M2 20h20M3 16l2-5 14-6q3-1 2 3L9 16z"/></symbol>
+</svg>
+<main>
+<header>
+ <div class="brand"><svg><use href="#seed"/></svg>声芽</div>
+ <span id="status" role="status">正在连接</span>
+ <div class="controls">
+  <button id="freeMode" aria-pressed="false" aria-label="自由演奏，关闭时跟随课堂"><span>课堂</span><span>自由</span></button>
+  <button id="fallMode" aria-pressed="false" aria-controls="fallPanel fallCanvas">跟弹</button>
+  <button id="doubleMode" aria-pressed="false" aria-label="双排琴键，上排从中央 C 开始，下排为低音区"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="8" rx="1.5"/><rect x="2" y="13" width="20" height="8" rx="1.5"/><path d="M7 3v4m4-4v4m6-4v4M7 13v4m4-4v4m6-4v4"/></svg>双排</button>
+  <button id="hints" aria-pressed="true">提示</button>
+  <button id="names" aria-pressed="false">音名</button>
+  <button aria-label="开启声音" id="audio" aria-pressed="false"><svg><use href="#speaker"/></svg><span>开启声音</span></button>
+ </div>
+</header>
+<section class="lesson">
+ <div class="text"><h1 id="title">钢琴演奏台</h1><p id="page">在电脑上打开课程，琴键会同步显示</p></div>
+ <div class="legend" aria-label="琴键标记">
+  <span id="lessonMark" class="study" hidden>本课</span><span id="leftMark" class="left" hidden>左手</span><span id="rightMark" class="right" hidden>右手</span>
+  <span id="demoMark" class="demo">示范</span><span class="mine">弹奏</span>
+ </div>
+</section>
+<div class="navigator">
+ <button id="minus" aria-label="缩小琴键，显示更多音">−</button>
+ <div id="overview" role="slider" tabindex="0" aria-label="拖动查看全部 88 键" aria-valuemin="0" aria-valuemax="52" aria-valuenow="0">
+  <div id="mini"></div><div id="window"></div><canvas id="miniFace" aria-hidden="true"></canvas>
+ </div>
+ <button id="plus" aria-label="放大琴键，显示更少音">＋</button>
+ <button id="center" aria-label="恢复课程音区"><svg><use href="#target"/></svg><span>归位</span></button>
+</div>
+<section id="fallPanel" aria-label="跟弹控制">
+ <div class="fallSource">
+  <select id="fallSong" aria-label="选择曲目"></select>
+  <button id="fallOriginal" hidden aria-pressed="false">原曲</button>
+  <button id="fallGuide" hidden>练法</button>
+  <label class="fallFile"><input id="fallImport" type="file" accept=".mid,.midi" aria-label="导入 MIDI 文件"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg>MIDI</label><label hidden class="fallFile" style="display:none"><input id="fallUserAudio" type="file" accept="audio/*">配套音频</label>
+ </div>
+ <div class="fallOptions">
+  <select id="fallStyle" aria-label="播放方式"><option value="flow">畅弹</option><option value="wait" selected>跟弹</option><option value="auto">示范</option><option value="duet" hidden disabled>伴奏</option><option value="test">测验</option></select>
+  <select id="fallHand" aria-label="选择声部"><option value="both" selected>双手</option><option value="right">右手</option><option value="left">左手</option></select>
+  <select id="fallDensity" hidden aria-label="音符密度"><option value="easy">轻松</option><option value="full">旋律</option></select>
+  <select id="fallStage" hidden aria-label="分句练习步骤"><option value="0">① 前句</option><option value="1">② 后句</option><option value="2">③ 连弹</option><option value="3">④ 原调</option></select>
+  <select id="fallSpeed" aria-label="播放速度"><option value=".5">0.5×</option><option value=".75">0.75×</option><option value="1" selected>原速</option></select>
+ </div>
+ <div class="fallTransport">
+  <button id="fallPlay">开始</button>
+  <button id="fallReset">重来</button>
+  <button id="fallLoop" aria-pressed="false">循环</button>
+ </div>
+ <div class="fallProgress">
+  <span class="fallHands"><span>左手</span><span>右手</span></span>
+  <input id="fallSeek" aria-label="跟弹进度" type="range" min="0" max="1000" value="0">
+  <button id="fallTune" title="查看动画帧率及原曲同步" aria-expanded="false" aria-controls="fallAdjust">同步</button>
+  <span id="fallInfo">0 / 0</span>
+ </div>
+</section>
+<section id="fallAdjust" aria-label="原曲和画面同步" hidden>
+ <div id="fallStats">播放时测量帧率</div>
+ <div class="adjustRow"><button data-ms="-10">提前</button><output id="fallDelay">0 ms</output><button data-ms="10">推迟</button><button data-ms="0">重置</button></div>
+ <small>先听到原曲就选「提前」，先看到亮键就选「推迟」。每次调整 10 ms。</small>
+</section>
+<div id="fallCanvas" role="img" aria-label="跟弹提示，蓝色左手、橙色右手，音符落到对应琴键时弹奏"></div>
+<section id="bed" aria-label="钢琴，A0 到 C8">
+ <div id="board"></div><canvas id="pianoFace" aria-hidden="true"></canvas>
+</section>
+<footer>
+ <button id="fit" hidden>看全本课</button>
+ <div id="range" aria-label="当前音域"></div>
+ <div class="messages">
+  <div id="feedback" aria-live="polite">拖动上方小键盘切换音区</div>
+  <div id="playing" hidden></div>
+ </div>
+ <button id="pedal" aria-pressed="false" aria-label="延音踏板，轻点切换或按住使用"><svg><use href="#ped"/></svg><span id="pedalText">延音关</span><span class="lamp"></span></button>
+</footer>
+</main>
+<dialog id="fallPianoGuide" aria-labelledby="fallPianoTitle">
+ <div id="fallPianoArtist"></div><h2 id="fallPianoTitle"></h2>
+ <p id="fallPianoListen"></p>
+ <button id="fallReference" hidden>听原录音 · 12 秒</button>
+ <div id="fallPianoActions"></div>
+ <p id="fallPianoTip"></p>
+ <p class="accompanyTip">「我弹右手」只落下橙色音符，声芽自动弹左手。换手时，跟着蓝色音符弹。选「畅弹」可关掉伴奏。</p>
+ <button id="fallPianoClose">回到琴键</button>
+</dialog>
+<dialog id="phraseGuide" aria-labelledby="phraseTitle">
+ <div class="sourceLine" id="phraseSource"></div>
+ <h2 id="phraseTitle"></h2>
+ <div id="phraseNav"></div>
+ <p id="phraseTip"></p>
+ <div id="phraseKeys"></div>
+ <p id="phraseHelp"></p>
+ <div class="guideActions"><button id="phraseClose">返回</button><button id="phraseListen">听示范</button><button id="phraseTry">我来跟弹</button></div>
+</dialog>
+</body>
+</html>

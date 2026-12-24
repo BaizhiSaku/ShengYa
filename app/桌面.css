@@ -1,0 +1,113 @@
+html {--desktopH:calc(64px * var(--inverse,1));--barH:var(--desktopH)!important;--endPad:154px;scroll-padding-top:var(--desktopH)}
+html.fullWin{--endPad:16px}
+html,body{scrollbar-width:none!important;scrollbar-gutter:auto!important}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+body *{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.syHeader,.tutBar{
+ app-region:drag!important;zoom:var(--inverse,1)!important;box-sizing:border-box!important;
+ top:0!important;left:0!important;right:0!important;margin:0!important;min-height:64px!important;height:64px!important;
+ padding:0 var(--endPad) 0 clamp(14px,2.5vw,46px)!important;gap:12px!important;
+ flex-flow:row nowrap!important;align-items:center!important;background:linear-gradient(90deg,var(--nav-veil) 0%,var(--nav-veil) 64%,var(--nav-solid) 88%)!important;
+ user-select:none;cursor:default
+}
+.syHeader{position:sticky!important}
+html.tutorial .tutBar{display:flex!important;position:fixed!important}
+.syHeader :is(button,a,summary,details,input,select,.navPop),.tutBar :is(button,a,summary,details,input,select){app-region:no-drag!important}
+.syHeader .syActions,.tutBar .syActions{padding:0!important;margin:0 0 0 auto!important;gap:6px!important;flex:none}
+.syHeader .syNav{order:0!important;width:auto!important;flex:none;gap:4px!important}
+.syHeader .syNav summary,.syHeader .syNav>a{padding-inline:10px!important;white-space:nowrap}
+.syHeader .syNav .navPop{min-width:180px}
+.tutBar .tutTitle{min-width:0!important;overflow:hidden;white-space:nowrap;max-width:none!important;text-overflow:ellipsis}
+.tutBar .tutStatus{flex:none}
+.tutBar .syLogo{padding-right:0!important;border:0!important}
+#windowTools{display:flex;align-items:center;gap:0;flex:none;order:99}
+#windowTools button,[data-win=menu],[data-win=exports]{appearance:none!important;color:var(--text,#183449)!important;background:transparent!important;box-shadow:none!important;display:inline-flex!important;align-items:center;justify-content:center;border:none!important;margin:0!important;min-width:0!important;min-height:0!important;height:36px!important;padding:0!important;width:32px;cursor:pointer;font:18px/1 system-ui!important;border-radius:7px!important}
+#windowTools [data-win=reset]{font:600 13px/1 system-ui!important;width:48px;font-variant-numeric:tabular-nums!important}
+#windowTools [data-win=full]{margin-left:5px!important}
+#windowTools svg{width:17px!important;height:17px!important}
+[data-win=exports]{display:flex!important;width:100%!important;justify-content:flex-start!important;padding-inline:12px!important;font:14px "Microsoft YaHei UI"!important}
+[data-win]:hover{background:var(--mist)!important;color:var(--green)!important}
+[data-win]:disabled{opacity:.4}
+.smallWin :is(.syHeader,.tutBar){gap:5px!important;padding-left:10px!important}
+.smallWin .syHeader .syNav :is(summary,a){padding-inline:7px!important;font-size:14px!important}
+.smallWin .syHeader .syNav :is(summary,a) svg:first-child,.smallWin .tutBar .tutStatus,.tinyWin .syNotes span{display:none!important}
+.tinyWin .syHeader .syNav summary svg{display:none!important}
+.tinyWin .syHeader .syNav{gap:0!important}
+.tinyWin .syHeader .syNav :is(summary,a){padding-inline:5px!important}
+.tinyWin .syHeader .syLogo{font-size:17px!important}
+.tinyWin #windowTools button:not([data-win=reset]){width:26px}
+.tinyWin .syActions button{padding:5px!important}
+.tinyWin .syHeader .syNav details .navPop{left:0!important;right:auto!important}
+html body:has(.syHeader){padding-top:0!important;margin-top:0!important}
+#windowTools [data-win=tools]{width:52px!important;font:600 14px "Microsoft YaHei UI"!important;margin-right:6px!important;color:var(--green)!important}
+.tinyWin #windowTools [data-win=tools]{width:36px!important;margin-right:2px!important}
+.syHeader .syNav .navPop{app-region:no-drag!important}
+.syHeader .syNav .navPop a{white-space:nowrap}
+
+#windowTools button[data-win],.syHeader button[data-win],.tutBar button[data-win]{-webkit-appearance:none!important;outline-offset:-2px!important;box-shadow:none!important;background-color:transparent!important;border-style:none!important}
+#windowTools button[data-win]:hover,.syHeader button[data-win]:hover,.tutBar button[data-win]:hover{background-color:var(--nav-hover)!important}
+#windowTools button:is([data-win=in],[data-win=out],[data-win=reset]){background-color:transparent!important;border-radius:0!important}
+#windowTools button[data-win=in]{border-radius:0 8px 8px 0!important}
+#windowTools button[data-win=out]{border-radius:8px 0 0 8px!important}
+#windowTools button:is([data-win=in],[data-win=out],[data-win=reset]):hover{background-color:var(--nav-hover)!important}
+
+/* 桌面专属，网页版仍使用原工具入口。 */
+html body #windowTools [data-win=tools],html.syCourse.tutorial body .tutBar .syActions .syNotes{display:none!important}
+html body :is(.tutBar,.syHeader) button[data-win=menu]{
+ display:inline-flex!important;flex:none;align-items:center;justify-content:center;
+ width:auto!important;height:46px!important;min-width:42px!important;gap:9px!important;
+ padding:0 6px!important;margin:0 3px 0 0!important;border-radius:8px!important;
+ background:transparent!important;color:var(--nav-ink)!important;font:700 22px/1 "Microsoft YaHei UI",sans-serif!important
+}
+html body :is(.tutBar,.syHeader) button[data-win=menu] svg{width:20px!important;height:20px!important}
+html body :is(.tutBar,.syHeader) button[data-win=menu]:is(:hover,[aria-expanded=true]){background:var(--nav-hover)!important;box-shadow:inset 0 0 0 1px var(--nav-rule)!important}
+html.syCourse.tutorial .tutBar .tutTitle{flex:0 1 auto!important}
+html.syCourse.tutorial .tutBar .syLessonName{white-space:nowrap}
+html .tutBar .railOpen{white-space:nowrap}
+
+html body :is(.tutBar,.syHeader) a.syLogo{display:none!important}
+html body :is(.tutBar,.syHeader) button.syLogo[data-win=menu]{app-region:no-drag!important;cursor:pointer!important;white-space:nowrap;letter-spacing:.06em}
+html body button.syLogo[data-win=menu] .mark{display:grid!important;width:36px;height:36px;flex:none}
+html.tinyWin body :is(.tutBar,.syHeader) button.syLogo[data-win=menu] .appName{display:none}
+html.tinyWin body :is(.tutBar,.syHeader) button.syLogo[data-win=menu]{padding-inline:3px!important;margin:0!important}
+html.syCourse.tutorial .tutBar .tutTitle:not([href]){app-region:drag!important;cursor:default!important}
+
+/* Alt-drag selects prose. Text editors retain native selection. */
+html:not([data-copy-prose]) :is(body,dialog,[popover]){user-select:none}
+[contenteditable=""],[contenteditable="plaintext-only"]{user-select:text}
+html,body{overscroll-behavior:none}
+button,summary,nav,label:not(.body),[role=button],.syActions,.turn,.lessonPaging,progress{user-select:none}
+input,textarea,[contenteditable=true]{user-select:text}
+a,img{-webkit-user-drag:none}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--green,#167769);outline-offset:-3px}
+html[data-file-hover]::after{
+ content:'松开即可导入音频、MIDI 或声芽备份';position:fixed;inset:calc(var(--desktopH,64px) + 12px) 14px 16px;
+ display:grid;place-items:center;pointer-events:none;z-index:2147483647;
+ background:color-mix(in srgb,var(--sheet,#f7faf8) 91%, transparent);
+ border:2px dashed var(--green,#167769);border-radius:18px;color:var(--text,#174035);
+ font-size:clamp(18px,2vw,26px);font-weight:650
+}
+
+/* Keep the fretboard between its heading and the strum controls when the player wraps. */
+@media(min-width:880px) and (max-height:790px){
+ html.syCourse.tutorial #lessonPage .syChart:has(.syEnsemble:is([data-family=guitar],[data-family=bass])){
+  grid-template-rows:auto minmax(0,1fr);align-content:center;row-gap:3px
+ }
+ html.syCourse.tutorial #lessonPage .syChart .syEnsemble:is([data-family=guitar],[data-family=bass]){
+  grid-row:2;grid-template-rows:auto minmax(0,1fr) auto;height:100%;min-height:0;gap:4px
+ }
+ html.syCourse.tutorial #lessonPage .syChart .syEnsemble:is([data-family=guitar],[data-family=bass]) .syInstrument{
+  min-height:0;grid-template-rows:minmax(0,1fr);padding-block:3px;gap:1px
+ }
+ html.syCourse.tutorial #lessonPage .syChart .syEnsemble:is([data-family=guitar],[data-family=bass]) .syInstrument svg.syScene{height:100%;max-height:100%;min-height:0}
+}
+
+@media(min-width:880px) and (max-height:790px){
+ html.syCourse.tutorial #lessonPage .figBox:has(.syEnsemble) .syTransport{gap:4px!important;padding:4px!important}
+ html.syCourse.tutorial #lessonPage .figBox:has(.syEnsemble) .syTransport :is(button,select){min-width:0!important;padding-inline:7px!important;font-size:14px!important}
+ html.syCourse.tutorial #lessonPage .figBox:has(.syEnsemble) .syTransport button[data-play]{width:auto!important;flex:1 1 90px!important}
+ html.syCourse.tutorial #lessonPage .figBox:has(.syEnsemble) .syTransport select{width:84px!important}
+ html.syCourse.tutorial #lessonPage .syEnsemble:is([data-family=guitar],[data-family=bass]) .syPartHead{display:flex!important;flex-flow:row nowrap!important;justify-content:space-between!important;gap:5px}
+ html.syCourse.tutorial #lessonPage .syEnsemble:is([data-family=guitar],[data-family=bass]) .syPartHead :is(strong,span){width:auto!important;flex:none;font-size:13px}
+ html.syCourse.tutorial #lessonPage .syEnsemble:is([data-family=guitar],[data-family=bass]) .syPartHead span{flex:1;text-align:right;overflow-wrap:anywhere}
+}

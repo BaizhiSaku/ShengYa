@@ -1,0 +1,113 @@
+@import "./制作场景.css";
+/* 讲解区的制作副本，A/B 播放器始终保留原示范。 */
+html.syCourse #lessonPage .syChart.pdOpen{display:flex;flex-flow:column nowrap;align-items:stretch;justify-content:center;overflow:visible;background:none!important;box-shadow:none}
+html.syCourse #lessonPage .syChart.pdOpen>:is(svg,.courseLens),#lessonPage .pdStudio[hidden]{display:none!important}
+#lessonPage .pdStudio{container-type:inline-size;width:100%;min-width:0;display:grid;gap:10px;grid-template-columns:minmax(0,1fr);color:var(--text);font-size:15px;line-height:1.5;text-align:left}
+#lessonPage .pdStudio :is(.pdHead,.pdLine,.pdTrackName,.row){display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0}
+#lessonPage .pdHead strong{font-size:clamp(15px,2.7cqw,18px)}
+#lessonPage .pdHead span{flex:1;color:var(--green);font-size:14px;text-align:right}
+#lessonPage .pdBody,#lessonPage .pdTracks,#lessonPage .pdCompare{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}
+html.syCourse #lessonPage :is(.pdStudio button,.pdStudio select,button.pdToggle){font-size:14px;font-weight:600;line-height:1.25;padding:7px 11px;border-radius:8px;min-height:34px;min-width:0;border:1px solid var(--line);background:var(--paper);color:var(--green);white-space:normal}
+html.syCourse #lessonPage .pdStudio button:is(.pdMain,[aria-pressed=true]){background:var(--green);color:var(--on)}
+html.syCourse #lessonPage .pdStudio button:hover{border-color:var(--green)}
+#lessonPage .pdStudio small{font-size:14px;color:var(--text);line-height:1.5}
+#lessonPage .pdLane{display:grid;grid-template-columns:minmax(132px,auto) minmax(90px,1fr) minmax(95px,23%);gap:10px;align-items:center;min-width:0;border-radius:10px;background:var(--mist);padding:10px}
+#lessonPage .pdStudio .pdTrackName{gap:5px;flex-wrap:nowrap}
+html.syCourse #lessonPage .pdStudio .pdTrackName button{padding:6px;min-width:32px}
+#lessonPage .pdTrackName b{width:56px;font-size:14px}
+#lessonPage .pdStrip{height:48px;position:relative;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 12.5%);min-width:0}
+#lessonPage .pdStrip i{position:absolute;background:var(--green);border-radius:5px;border:2px solid var(--mist);opacity:.82}
+#lessonPage .pdLane.isMute .pdStrip{opacity:.3}
+#lessonPage .pdLane:nth-child(2) i{background:var(--pd-accent,#ac753b)}
+#lessonPage .pdKnob{display:grid;grid-template-columns:auto auto;gap:0 6px;align-items:center;font-size:13px;line-height:1.5;text-align:left;min-width:0;color:var(--text)}
+#lessonPage .pdKnob input[type=range]{grid-column:1/-1;width:100%;padding:0;height:22px;min-height:0;margin:0;accent-color:var(--green);min-width:0}
+#lessonPage .pdKnob output{grid-row:1;grid-column:2;color:var(--green);text-align:right;font-size:13px;font-variant-numeric:tabular-nums}
+#lessonPage .pdLine .pdKnob{flex:1 1 130px}
+#lessonPage .pdFields,#lessonPage .pdWords{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(118px,100%),1fr));gap:6px 14px}
+#lessonPage .pdFields:empty{display:none}
+#lessonPage .pdRoll{--row:clamp(28px,4.4vh,42px);position:relative;min-width:0;background-color:var(--mist);background-image:linear-gradient(to right,var(--line) 1px,transparent 1px);background-size:calc(100% / var(--length)) 100%;height:calc(28px + var(--levels) * var(--row));border:1px solid var(--line);border-radius:9px}
+#lessonPage .pdRoll .pdTick{position:absolute;padding:0 6px;font-size:13px}
+html.syCourse #lessonPage .pdStudio .pdRoll button.pdBlock{position:absolute;min-height:0;height:calc(var(--row) - 2px);background:var(--green);color:var(--on);box-shadow:inset -5px 0 0 #ffffff48;border:1px solid var(--mist);padding:0;overflow:hidden;cursor:grab;touch-action:none;font-size:14px;line-height:1.1;white-space:nowrap}
+html.syCourse #lessonPage .pdStudio .pdRoll button.isSelected{outline:2px solid var(--text);outline-offset:-3px}
+html.syCourse #lessonPage .pdStudio :is(.pdStrip i.pdNow,.pdRoll button.pdNow){color:#372408;background:#ffbf60;opacity:1}
+#lessonPage .pdWords{grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:8px}
+#lessonPage .pdWords label{font-size:14px;text-align:center;color:var(--text)}
+html.syCourse #lessonPage .pdStudio :is(.pdTrackName,.pdWords) input{display:block;width:100%;min-width:0;max-width:100%;min-height:36px;background:var(--paper);color:var(--text);border-radius:7px;border:1px solid var(--line);padding:4px;text-align:center;font-size:16px}
+#lessonPage .pdTrackName input{max-width:64px!important}
+#lessonPage .pdCurve,#lessonPage .pdCompare>div{padding:10px;background:var(--mist);color:var(--green);border-radius:10px;min-width:0}
+#lessonPage .pdCompare>div{display:grid;grid-template-columns:84px 1fr;color:var(--text)}
+#lessonPage .pdStudio .microLab{padding:0;margin:0;border:0;background:none;min-width:0;max-width:100%}
+#lessonPage .pdStudio .microLab summary[hidden]{display:none}
+#lessonPage .pdStudio .microLab p{font-size:14px;line-height:1.45;margin:6px 0}
+#lessonPage .pdStudio .microLab .paramControls{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px}
+#lessonPage .pdStudio .microLab .paramControls label{font-size:14px;line-height:1.4}
+#lessonPage .pdStudio .microLab input{min-height:0;height:22px;padding:0}
+#lessonPage .pdStudio .microLab .paramGraph{margin:6px 0;padding:4px}
+html.syCourse.tutorial #lessonPage .pdStudio :is(.paramGraph,.pdCurve) svg{max-height:clamp(86px,16vh,165px);background:transparent!important}
+@container(max-width:480px){
+ #lessonPage .pdStudio .pdLane{grid-template-columns:minmax(125px,1fr) minmax(0,1fr);padding:6px;gap:4px 10px}
+ #lessonPage .pdStudio .pdLane .pdStrip{grid-column:1/-1;grid-row:2;height:29px}
+ #lessonPage .pdStudio .pdFields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #lessonPage .pdStudio .pdTrackName b{width:auto;flex:1}
+ #lessonPage .pdStudio .pdHead span{font-size:13px}
+}
+@media(max-height:740px){
+ #lessonPage .pdStudio,#lessonPage .pdStudio :is(.pdBody,.pdTracks){gap:5px}
+ #lessonPage .pdStudio .pdLane{padding:5px 7px}
+ #lessonPage .pdStudio .pdStrip{height:37px}
+ #lessonPage .pdStudio .microLab p{font-size:13px;margin:2px 0}
+}
+
+/* 覆盖浅色主题原有的通用按钮底色，保证选中、播放、静音能区分。 */
+html.syCourse[data-theme] #lessonPage .pdStudio button:is(.pdMain,[aria-pressed=true]),html.syCourse[data-theme] #lessonPage .pdStudio .pdRoll button.pdBlock{background:var(--green)!important;color:var(--on)!important}
+html.syCourse[data-theme] #lessonPage .pdStudio .pdRoll button.pdBlock.pdNow{background:#ffbf60!important;color:#372408!important}
+html.syCourse[data-theme] #lessonPage .pdStudio .pdRoll button.isSelected{outline:2px solid var(--on);box-shadow:inset 0 0 0 4px var(--text)}
+html.syCourse #lessonPage .pdStudio .pdRoll button.pdBlock:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+html.syCourse #lessonPage .pdStudio .pdKnob input[type=range]:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+
+
+/* 矮窗让参数和曲线并排，仍可直接调整全部四个阶段。 */
+@media(min-width:961px) and (max-height:919px){
+ html.syCourse #lessonPage .figBox:has(.syChart:is(.pdOpen,.gdOpen)) .syFigInfo:has(.lineInfo[data-event=idle]){display:none}
+ html.syCourse #lessonPage .pdStudio .microLab:has(.paramGraph){display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:5px 14px;align-items:center}
+ html.syCourse #lessonPage .pdStudio .microLab:has(.paramGraph)::details-content{display:contents}
+ html.syCourse #lessonPage .pdStudio .microLab:has(.paramGraph)>:is(p,.row){grid-column:1/-1;margin:0}
+ html.syCourse #lessonPage .pdStudio .microLab:has(.paramGraph) .paramGraph{margin:0}
+ html.syCourse #lessonPage .pdStudio .microLab:has(.paramGraph) p.hint{padding:4px 8px;min-height:0}
+ html.syCourse #lessonPage .pdStudio .microLab:has(.paramGraph) .paramControls label{font-size:13px}
+ html.syCourse #lessonPage .pdStudio .microLab:has(.paramGraph) .paramControls{gap:6px}
+}
+
+
+/* 只在讲解副本主动操作时显示。目标框不拦截拖动。 */
+#lessonPage .pdStudio .pdRoll .pitchGoal{
+ position:absolute;box-sizing:border-box;display:grid;place-items:center;
+ height:calc(var(--row) - 2px);border:2px dashed var(--gold);color:var(--gold);
+ background:color-mix(in srgb,var(--gold) 9%,transparent);border-radius:6px;
+ font-size:13px;font-weight:700;line-height:1;pointer-events:none;overflow:hidden
+}
+#lessonPage .pdStudio small.pitchDelta{
+ display:block;font-size:14px;line-height:1.5;font-weight:600;color:var(--gold);
+ font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere
+}
+#lessonPage .pdStudio small.pitchAligned{color:var(--green)}
+#lessonPage:not([data-layout=read]) .pdStudio :is(.pitchGoal,.pitchDelta),
+#lessonPage:not([data-step-kind=follow],[data-step-kind=transfer]) .pdStudio :is(.pitchGoal,.pitchDelta){display:none!important}html.syCourse #lessonPage[data-layout=read][data-step-kind]:is([data-step-kind=follow],[data-step-kind=transfer]) .pdStudio[data-topic=L37] .pdBody>small.pitchDelta{display:block}
+#lessonPage:has(.unmarked) .pdStudio :is(.pitchGoal,.pitchDelta){display:none!important}
+html.syCourse #lessonPage .pdStudio .pdBody>small.pitchDelta{font-size:15px;line-height:1.45}
+
+
+#lessonPage .pdBody .pdAxis{display:grid;grid-template-columns:repeat(var(--length),1fr);margin-inline:calc(2.53% + 9px);font-size:13px;line-height:1.4;color:var(--sub)}
+#lessonPage .pdAxis span{border-left:1px solid var(--green);padding-left:6px}
+#lessonPage .pdBody:has(.pdAxis) .pdCurve{padding-block:0}
+html.syCourse.tutorial #lessonPage .pdStudio .pdCurve svg{width:100%;height:clamp(88px,16vh,165px);display:block}
+/* 音序轨以实际拍数对齐，拍尺与音符共享坐标。 */
+#lessonPage .pdStudio .pdRail{min-width:0;position:relative}
+#lessonPage .pdStudio .pdRuler{position:relative;height:17px;color:var(--sub);font:600 12px/16px system-ui;font-variant-numeric:tabular-nums}
+#lessonPage .pdRuler span{position:absolute;padding-left:2px}
+#lessonPage .pdStudio .pdLane .pdRail .pdStrip{background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/var(--beat) 100%,color-mix(in srgb,var(--text) 5%,transparent);height:clamp(30px,5dvh,54px);overflow:hidden}
+#lessonPage .pdStudio .pdRail .pdStrip i{border-width:1px;border-radius:3px;opacity:1}
+#lessonPage .pdStudio .pdTracks:has(.pdLane:only-child) .pdRail .pdStrip{height:clamp(54px,12dvh,120px)}
+#lessonPage .pdStudio .pdTracks .pdLane.isSolo{box-shadow:inset 3px 0 var(--green)}
+#lessonPage .pdStudio .pdRunning .pdLane:not(.isMute) .pdRail::after{content:"";position:absolute;inset:0 auto 0 var(--head);border-left:2px solid var(--text);pointer-events:none}
+@container(max-width:480px){#lessonPage .pdStudio .pdLane .pdRail{grid-column:1/-1;grid-row:2}}

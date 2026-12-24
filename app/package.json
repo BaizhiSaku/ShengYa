@@ -1,0 +1,9 @@
+{
+  "name": "shengya-public",
+  "productName": "声芽",
+  "version": "1.23.0",
+  "description": "声芽",
+  "private": true,
+  "type": "module",
+  "main": "main.mjs"
+}

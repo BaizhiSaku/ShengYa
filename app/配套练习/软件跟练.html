@@ -1,0 +1,398 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><style>html,body{scrollbar-width:none!important}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important}</style><meta name="viewport" content="width=device-width,initial-scale=1"><script defer src="导览.js"></script><title>声芽</title><script src="主题.js"></script><link rel="stylesheet" href="界面.css"><script defer src="界面.js"></script>
+<style>
+:root{--pad:clamp(16px,3.4vw,32px)}
+:root.inlineCard{--pad:12px}
+html{scroll-padding-bottom:84px}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;color:#1e3736;background:#f3f5f1;font:16px/1.75 "Microsoft YaHei",sans-serif}main{width:min(100%,920px);margin:auto;padding:28px 4vw}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}b{color:#206b54}a{color:#12604b}select,button{padding:10px 14px;border:1px solid #c5d8cc;border-radius:12px;font:inherit;background:white;color:inherit;max-width:100%;cursor:pointer}progress{width:100%;accent-color:#148064}h1{font-size:28px;line-height:1.45;margin:12px 0}summary{cursor:pointer}small{color:#4f645c}button:disabled{opacity:.45;cursor:default}
+/* 单列阅读：动作 → 素材 → 核对 → 排查 → 下一步。只作用于本页的 .cardPage */
+main.cardPage{display:block;width:min(100%,900px);padding:18px 20px 28px}
+.cardPage nav{margin:0 0 8px}
+.cardPage nav select{min-height:44px;font-weight:600}
+.cardPage .stepMeter{margin:8px 0 0}
+.cardPage #away{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin:12px 0 0;padding:10px 14px;background:#fff6df;border:1px solid #e6c88d;border-radius:12px;color:#663c0d;font-size:15px}
+.cardPage #away button{min-height:40px;padding:6px 12px;font-size:14px;font-weight:600}
+.cardPage article{margin:14px 0 0;padding:20px var(--pad) var(--pad);background:white;border-radius:18px}
+.cardPage #heading{margin:2px 0 0;font-size:26px;scroll-margin-top:64px}
+.cardPage #heading:focus:not(:focus-visible){outline:none}
+.cardPage .refTitle{margin-top:12px}
+.cardPage #step{margin-bottom:16px;max-width:42em;overflow-wrap:anywhere}
+.cardPage aside{margin:0;padding:12px 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:4px 20px;align-items:center;background:#f5f8f5;border:1px solid #d6e3db;border-radius:12px;font-size:15px}
+.cardPage aside.needed{background:#eaf3ee;border-color:var(--pine,#165f51)}
+.cardPage #refLabel{font-size:14px;color:var(--pine,#165f51)}
+.cardPage #ref{grid-column:1;line-height:1.65;overflow-wrap:anywhere}
+.cardPage #ref span{display:block}
+.cardPage audio{grid-column:2;grid-row:1/span 2;width:100%;max-width:none;height:46px;margin:0;display:block}
+.cardPage aside small{grid-column:1/-1;font-size:13px;line-height:1.6}
+.cardPage #check{margin:14px 0 4px;padding:12px 16px;background:#e8f5e9;border-radius:10px;font-weight:600}
+.cardPage .selfNote{margin:0;font-size:13px;line-height:1.6;color:#4f645c}
+.cardPage .helpRow{display:flex;align-items:flex-start;gap:4px 18px;flex-wrap:wrap;margin:8px 0 0}
+.cardPage #detail{flex:1 1 300px;min-width:0;margin:0;color:#724712}
+.cardPage #detail summary{padding:9px 0;font-weight:600;font-size:15px}
+.cardPage #detail p{margin:0 0 8px;padding-left:14px;border-left:3px solid #e1b56f;font-size:15px}
+.cardPage #manual{padding:9px 0;font-size:14px}
+.cardPage #ending{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin:10px 0 0;padding:12px 0 0;border-top:1px solid #d6e3db;font-size:15px}
+.cardPage #endBack{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--pine,#165f51);border-radius:12px;color:var(--pine,#165f51);font-weight:600;text-decoration:none}
+.cardPage footer{position:sticky;bottom:0;z-index:2;flex-wrap:nowrap;margin:14px calc(var(--pad)*-1) calc(var(--pad)*-1);padding:12px var(--pad);background:white;border-top:1px solid #d6e3db;border-radius:0 0 17px 17px}
+.cardPage footer button{min-height:46px}
+.cardPage #next{background:var(--pine,#165f51);color:white;font-weight:600}
+/* 从课程进来并做完最后一步时，主操作是回课程自评 */
+html .cardPage article.backFirst #endBack{background:var(--pine,#165f51);color:white}
+html[lang] .cardPage article.backFirst #next{background:white;color:var(--pine,#165f51);border-color:var(--pine,#165f51)}
+@media(max-width:640px){
+ main.cardPage{padding:10px 12px 18px}
+ .cardPage nav{flex-wrap:nowrap}
+ .cardPage nav select{flex:1 1 auto;min-width:0}
+ .cardPage #pos{flex:none}
+ .cardPage article{padding-top:14px}
+ .cardPage #heading{font-size:22px}
+ .cardPage aside{grid-template-columns:minmax(0,1fr);gap:6px;padding:12px}
+ .cardPage audio{grid-column:1;grid-row:auto}
+ .cardPage footer{gap:8px;padding-block:10px}
+ .cardPage footer button{padding:8px 10px;font-size:15px}
+ .cardPage #next{flex:1 1 auto}
+ .cardPage #endBack{width:100%;justify-content:center}
+}
+@media(max-height:430px){.cardPage footer{position:static}html{scroll-padding-bottom:0}}
+</style><link rel="stylesheet" href="夜间.css"><link rel="stylesheet" href="排版.css"><link rel="stylesheet" href="声芽.css"><link rel="stylesheet" href="练习路径.css"><script defer src="练习路径.js"></script>
+<main class="cardPage"><header><b>♫ 声芽　/　软件跟练</b><a id="backToBook" href="练习册.html">回到练习册</a><a id="toStudio" href="创作室.html">到创作室试试</a></header>
+<nav aria-label="操作卡课次"><select aria-label="选课" id="menu"></select><span id="pos"></span></nav><progress id="bar" aria-label="本课步骤进度"></progress>
+<div id="away" hidden><span id="awayText"></span><button id="awayBack" type="button"></button></div>
+<article id="card"><p>旧版独立练习 · 《空色》90 BPM，《问与答》80 BPM。与新版四音句和歌声双句分开保存。</p><b id="tag"></b><h1 id="heading" tabindex="-1"></h1><p id="step"></p>
+<aside id="material" aria-labelledby="refLabel"><b id="refLabel">对照素材</b><div id="ref"></div><audio id="audio" controls preload="none" aria-label="对照素材示范音"></audio><small>点播放器试听，点文件名保存素材。需要在软件里修改音符时，请选 MIDI 文件。</small></aside>
+<p id="check"></p><p class="selfNote">请在真实软件里自己核对。这张卡不会读取其他应用，翻到下一步也不等于通过。</p>
+<div class="helpRow"><details id="detail"><summary>没看到预期结果？查看排查步骤</summary><p id="tip"></p><p>菜单或按钮的名字对不上：这张卡按 <span id="ver"></span> 编写。先核对软件版本和界面语言，再到官方手册里搜索步骤中的英文名称。</p><p>暂时解决不了：可以先看下一步，之后用「上一步」回来。</p></details><a id="manual" target="_blank" rel="noopener">查看官方手册 ↗</a></div>
+<div id="ending" hidden><span id="endText"></span><a id="endBack" href="练习册.html"></a></div>
+<footer><button id="prev">← 上一步</button><button id="next">我核对过了，继续 →</button></footer></article></main>
+<script>
+const refs=['01 第一次四拍','02 问与答·主旋律','03 问与答·合奏','05 霓虹路口·速度不变','07 空色·连唱','08 空色·留半拍']
+const lessons=[
+ [
+  "25　建工程与出声",
+  0,
+  [
+   "打开软件并试听对照素材",
+   "先用系统播放器打开本课提供的对照音频素材完整听一遍，记住它的速度和节奏，再启动 Cubase 13。",
+   "能正常听清对照素材内容，并且 Cubase 13 顺利弹出 Steinberg Hub 启动窗口。",
+   "若对照素材无声，先检查电脑系统音量与耳机接口。若 Cubase 无法启动，核对安装情况后重试。"
+  ],
+  [
+   "新建空工程并指定保存目录",
+   "在 Steinberg Hub 中点 More 选择 Empty，勾选 Prompt for Project Location 后点 Create，新建独立文件夹保存，再点 File → Save As 命名保存为 .cpr 工程文件。",
+   "主界面工程窗口正常打开，标题栏显示你刚命名的工程文件名，目标文件夹内已生成 .cpr 文件。",
+   "若提示无法保存，检查路径是否选在受限系统目录，改存到自己新建的普通数据文件夹。"
+  ],
+  [
+   "配置 ASIO 驱动与音频输出",
+   "打开菜单 Studio → Studio Setup，在左侧点 Audio System，右侧 ASIO Driver 选用你的声卡驱动或 Generic Low Latency ASIO Driver。再按 F4 打开 Studio → Audio Connections，切到 Outputs 标签页确认 Stereo Out 已连到左右声道输出。",
+   "Studio Setup 中显示有效 ASIO 驱动，Audio Connections 的 Outputs 页面中 Stereo Out 左右的 Device Port 均不再显示 Not Connected。",
+   "若后续无声，回到 Audio Connections 检查 Stereo Out 是否未连接端口，或在 Studio Setup 里点 Control Panel 确认输出设备未被其他程序独占。"
+  ],
+  [
+   "将速度设为 72 BPM 四四拍",
+   "在工程窗口底部的走带控制栏找到 Tempo 数值，双击输入 72 并回车。核对旁边拍号显示为 4/4，必要时打开节拍器（按 C 键）并按空格键试听数拍。",
+   "走带栏显示 72.000 与 4/4，打开节拍器按空格键能听到稳定的 72 BPM 四拍滴答声。",
+   "若输入速度后数值弹回，先点击 Tempo 旁边的 Track/Fixed 切换为 Fixed 固定速度模式再改 72。"
+  ]
+ ],
+ [
+  "26　第一条乐器轨",
+  0,
+  [
+   "区分 MIDI、WAV 与乐器轨",
+   "先理清三者分工：这里的 MIDI 记录音高、起点、时长和力度等演奏指令，本身不出声。WAV 是已经录好的音频波形。乐器轨（Instrument Track）用来承载 MIDI 音符并挂载音源把指令变成声音。",
+   "能准确说出为什么需要新建 Instrument Track 而不是只建空白 Audio Track 来画音符。",
+   "若把乐器误建成了 Audio Track，右键该轨道选 Remove Selected Tracks 删除后重新建立。"
+  ],
+  [
+   "新建乐器轨并加载钢琴音色",
+   "在轨道区空白处右键选 Add Track → Instrument（或菜单 Project → Add Track → Instrument），Instrument 下拉选 HALion Sonic 点 Add Track。在弹出的音色界面里搜索并双击加载一款钢琴预设。",
+   "轨道区出现新的乐器轨，HALion Sonic 第一槽位已显示所选钢琴预设名称。",
+   "若搜不到钢琴预设，先清空 HALion Sonic 搜索栏的过滤标签，确认音色库已完整安装后再搜 Piano。"
+  ],
+  [
+   "点击虚拟琴键试音并核对电平",
+   "点击 HALion Sonic 界面下方的虚拟琴键或打开菜单 Studio → On-Screen Keyboard（Alt+K）按几个键，同时观察轨道电平表与右下角总输出电平表是否同步跳动。",
+   "按下琴键能听到清晰的钢琴声，轨道与总输出电平表同步亮起绿柱且不顶红。",
+   "若电平表有跳动却听不见声音，按 F4 检查 Audio Connections 的 Stereo Out 输出口。若电平表完全不动，确认轨道已选中且 HALion Sonic 槽位已加载音色。"
+  ]
+ ],
+ [
+  "27　画四个音",
+  0,
+  [
+   "画两小节空白 MIDI 事件块",
+   "在顶部工具栏点选画笔工具（Draw），将光标移到钢琴乐器轨第 1 小节起点，按住左键向右拖到第 3 小节起点松开，画出一个正好占两小节的 MIDI Part。",
+   "乐器轨上出现从第 1 小节起点开始、到第 3 小节起点结束的两小节长度事件块。",
+   "若拖出的块未对齐小节线，检查顶部 Snap（吸附，快捷键 J）是否已点亮并设为 Bar 或 Grid，重新调整起点与右边界。"
+  ],
+  [
+   "打开钢琴卷帘并设 1/4 音符网格",
+   "切回选择工具（Object Selection，快捷键 1），双击刚画好的 MIDI 事件块打开 Key Editor。在顶部工具栏确认 Snap 已开启，把 Quantize Preset 设为 1/4（表示四分音符，即每拍一格，注意不是 1/4（四分音符））。",
+   "Key Editor 网格每小节清晰分成 4 个等宽竖格，且顶部网格数值显示为 1/4。",
+   "若每小节被切成了 16 格，说明误选了 1/16，重新点击 Quantize Preset 下拉框改选 1/4。"
+  ],
+  [
+   "在第 1 小节逐拍输入 C D E C",
+   "在 Key Editor 选画笔工具，对照左侧钢琴键找到中央 C 所在行（Cubase 默认标记为 C3），在第 1 小节第 1、2、3、4 拍依次画下各占一格的 C3、D3、E3、C3。",
+   "第 1 小节 4 拍各有一个等长音符条，从左到右音高依次为 C3、D3、E3、C3。",
+   "若画出的音符过短或歪斜，按 Ctrl+Z 撤销，确认网格吸附为 1/4、Length Quantize 为 Quantize Link 后重画。"
+  ],
+  [
+   "在第 2 小节输入 E D C 末音两拍",
+   "继续在第 2 小节第 1 拍画一格 E3、第 2 拍画一格 D3，在第 3 拍画下 C3 后将其右边缘向右拖满第 3、4 两拍，按空格键从头播放整段两小节。",
+   "第 2 小节依次响起一拍 E3、一拍 D3 和两拍 C3，整段两小节听感完整准确。",
+   "若最后一声只响了一拍就断掉，切回选择工具把第 2 小节 C3 音符条右端向右拖到第 3 小节线对齐。"
+  ]
+ ],
+ [
+  "28　力度与节奏",
+  1,
+  [
+   "另存工程并保留原始轨副本",
+   "编辑前先点 File → Save As 另存一个新版本工程名，或在原轨道上右键选 Duplicate Tracks 复制一条副本轨道并静音原轨，确保原始输入可随时对比还原。",
+   "工程文件夹里保留了新旧版本，或轨道区已有已静音的原轨与待修改的副本轨。",
+   "若不小心直接在原版上改乱了，按 Ctrl+Z 逐步撤销或直接重新打开刚才保存的上一版工程文件。"
+  ],
+  [
+   "在下方力度栏调整单音轻重",
+   "双击副本 MIDI 块进入 Key Editor，确认底部控制器栏显示 Velocity。用画笔或选择工具上下拖动单个音符对应的力度竖条，试着把句尾或次要拍调轻、重点拍调亮，并按空格播放听变化。",
+   "底部 Velocity 栏里各音竖条出现高低错落，播放时能明显听出每个音的强弱差别。",
+   "若下方看不到 Velocity 栏，点击 Key Editor 左下角加号或下拉菜单选择 Velocity 展开控制器区。"
+  ],
+  [
+   "用 1/4 音符网格对音符归整对齐",
+   "在 Key Editor 确认顶部 Quantize Preset 设为 1/4，按 Ctrl+A 全选需要对齐的音符，按快捷键 Q（或菜单 Edit → Quantize）将所有音符起点自动吸附到最近的四分音符拍线上。",
+   "原本略早或略晚的音符条左端全部贴紧竖直拍线，打开节拍器播放时每个音都对齐拍点。",
+   "若按 Q 后音符跳到了错误拍位，按 Ctrl+Z 撤销，检查 Quantize Preset 是否设成了 1/1 或 1/16，改回 1/4 后再执行。"
+  ]
+ ],
+ [
+  "29　分轨听伴奏",
+  3,
+  [
+   "导入 05 号 MIDI 并设 108 BPM",
+   "新建空白工程，先将速度设为 108 BPM，再通过菜单 File → Import → MIDI File 导入对照素材 05 的 .mid 文件（若询问是否创建新工程，选“否”并在走带栏复核速度为 108 BPM）。",
+   "工程里出现导入的多个分轨，走带栏速度显示 108 BPM，按空格播放各轨能正常发声。",
+   "若导入后无声，检查各轨是否被导成了未挂音源的 MIDI Track，或为各轨加载 HALion Sonic 对应乐器音色。"
+  ],
+  [
+   "分别独奏贝斯轨与鼓组轨",
+   "在左侧轨道控制区先点击 Bass 轨的黄色 S（Solo）按钮单听贝斯，听清后关闭 Bass 的 S。再点亮 Drums 轨的 S 按钮单听鼓组，最后关闭所有 S 恢复全轨合听。",
+   "点亮某轨 S 时其余轨道自动静音，能分别清晰听到纯贝斯低音线与纯鼓组节奏。",
+   "若点亮 S 后仍听到别的轨，确认另一条轨上的 S 没有同时处于点亮状态，或点击顶部 Deactivate All Solo States 一键取消全部独奏。"
+  ],
+  [
+   "对比前四小节与后四小节踩镲密度",
+   "保持 Drums 轨处于 Solo 状态，从第 1 小节播放到第 8 小节，也可双击鼓轨 MIDI 块打开 Key Editor 或 Drum Editor，对照第 1 至 4 小节和第 5 至 8 小节的踩镲音符行。",
+   "听觉与视图上都能明确看出底鼓保留且速度保持 108 BPM，第 5 小节起踩镲从每拍一次加密为每拍两次。",
+   "若分辨不清踩镲，可在编辑器里放大横向视图，直接数第 4 小节与第 5 小节内高频踩镲行里每拍落下的音符个数。"
+  ]
+ ],
+ [
+  "30　让别人能听到",
+  2,
+  [
+   "框选起止范围并取消全部独奏",
+   "在工程顶部时间标尺上用鼠标设定左定位器（L，对齐第 1 小节起点）与右定位器（R，包住乐曲结尾并多留一至两拍尾响），也可以全选所有块按 P 键快速定范围再把 R 稍向右拉。同时确认所有轨道的 S（独奏）和 M（静音）均已取消。",
+   "时间标尺上方出现从左到右覆盖完整曲目及尾响的蓝色范围条，全部需要导出的轨道均正常发声。",
+   "若标尺范围条变成红色，说明左右定位器反了（左在右后），重新拖动左侧点到开头、右侧点到结尾即可变蓝。"
+  ],
+  [
+   "通过音频混缩导出标准 WAV",
+   "打开菜单 File → Export → Audio Mixdown，填写清晰文件名并选好保存路径，在 File Type 中选择 Wave File（.wav），Channel Selection 勾选 Stereo Out，确认后点击 Export Audio。",
+   "导出进度条走完，目标文件夹中生成了对应名称的 .wav 音频文件。",
+   "若导出按钮呈灰色或报错，检查左右定位器是否已正确设成蓝色范围、磁盘路径是否可写且无同名文件正被播放器占用。"
+  ],
+  [
+   "用外部播放器完整核对导出 WAV",
+   "到文件夹里双击刚导出的 .wav 文件，用系统或第三方播放器从第一秒完整听到最后一秒，重点查开头有没有缺音、结尾残响有没有被硬切、是否漏掉某一轨道。",
+   "外部播放器里的 WAV 音量正常、轨道齐备、开头无吞音且结尾自然收净。",
+   "若发现漏轨或截尾，回到 Cubase 检查对应轨道的静音状态，或把右定位器再往后延几拍后重新执行 Audio Mixdown。"
+  ]
+ ],
+ [
+  "31　认识歌手工程",
+  4,
+  [
+   "新建工程并区分歌声轨与音频轨",
+   "启动 VOCALOID 7 并新建空白工程，查看左侧轨道类型：VOCALOID 轨专门放音符与歌词由歌手演唱，Audio 轨专门导入现成的伴奏 WAV 音频，两者用途不同不可混放。",
+   "能清楚分辨界面中的 VOCALOID 轨道与 Audio 轨道，并确认当前已有一条可用的 VOCALOID 轨。",
+   "若工程里缺少 VOCALOID 轨，点击轨道区添加轨道按钮选择新增 VOCALOID Track。"
+  ],
+  [
+   "在 Voice 栏选定可用的目标歌手",
+   "选中 VOCALOID 轨，在轨道参数或 Voice 下拉列表中选择你本机可用的歌声库，确认语言、版本与轨道匹配。",
+   "轨道 Voice 栏显示可用的歌手名称，后续输入测试音符能正常发声。",
+   "若没有声音，请核对轨道类型、所选音源与音频输出设备。"
+  ],
+  [
+   "设 90 BPM 四四拍并另存工程",
+   "在走带控制区将速度修改为 90 BPM，确认拍号为 4/4。随后点 File → Save As，将工程保存到专用练习目录并命名。",
+   "速度显示 90.0、拍号显示 4/4，保存目录中已出现 .vpr 工程文件。",
+   "若未找到保存文件，留意 Save As 弹窗顶部当前路径，重新定位到自己的课程文件夹保存。"
+  ]
+ ],
+ [
+  "32　第一句哼唱",
+  4,
+  [
+   "打开音符编辑区并准备画音工具",
+   "在 VOCALOID 轨上创建或双击进入空白片段（Musical Part），展开下方的钢琴卷帘音符编辑区，切换到画笔工具并将网格粒度设为四分音符（1/4）。",
+   "下方编辑区清晰显示左侧钢琴键与每小节四格的横向网格，画笔工具已就绪。",
+   "若双击轨道无反应，先用画笔工具在 VOCALOID 轨上拖出一个两小节的空白 Part，再双击打开编辑区。"
+  ],
+  [
+   "在第 1 小节逐拍画出 E G A G",
+   "对照左侧琴键，在当前合适演唱音区（如 E3、G3、A3、G3 或对应中音区）的第 1、2、3、4 拍依次画出四个各占一拍的音符 E、G、A、G，按空格试听。",
+   "第 1 小节四拍依次唱出清晰的 E、G、A、G，每个音占满一拍。",
+   "若唱出的音高过低发闷或过高尖细，全选四个音符整体向上或向下移动一个八度再试听。"
+  ],
+  [
+   "在第 2 小节重复四音并保存工程",
+   "在第 2 小节第 1 至第 4 拍按同样音高与拍长再画一遍 E、G、A、G（或选中第 1 小节四音复制粘贴到第 2 小节），完整播放两小节无误后点 File → Save 保存。",
+   "两小节共八个一拍音符连贯播放，音高依次为两遍 E、G、A、G，工程已保存。",
+   "若粘贴后位置错位到半拍上，按 Ctrl+Z 撤销，先将播放头光标对齐到第 2 小节第 1 拍再粘贴。"
+  ]
+ ],
+ [
+  "33　导入自己的旋律",
+  1,
+  [
+   "另开独立工程并准备 02 号单旋律 MIDI",
+   "不要覆盖上一课工程，先点 File → New 新建一个完全独立的空白工程，并核对准备导入的对照素材 02 为 80 BPM 的纯单旋律 .mid 文件（确保不是多音和弦轨）。",
+   "当前为一个干净的空白新工程，且已定位到对照素材 02 的单旋律 .mid 文件。",
+   "若发现 02 号工程和上一课混在一起，先保存关闭旧工程，再重新 File → New 开启独立工程。"
+  ],
+  [
+   "通过导入菜单载入单旋律 MIDI",
+   "点击 File → Import → MIDI File，浏览选中对照素材 02 的 .mid 文件并确认导入，导入后在对应歌声轨的 Voice 栏选好可用的歌手声库。",
+   "轨道区出现导入的旋律片段，展开编辑区能看到完整的单声部音符序列，按空格可听清歌声。",
+   "若导入后没有声音，检查歌声轨是否选定了可用的声库，以及是否存在多余的重叠双音导致发声异常。"
+  ],
+  [
+   "核对导入后的速度、拍号与音高",
+   "检查走带栏速度是否为 80 BPM、拍号是否为 4/4。播放旋律对照原对照素材 02，按实际 MIDI 编号与听感核对音区是否正确，不要仅因软件八度记号写法不同就盲目整体移八度。",
+   "速度 80 BPM、拍号 4/4 与原素材一致，歌声唱出的音高与对照素材 02 吻合。",
+   "若速度仍停在默认值，手动将走带速度改为 80 BPM。若确认实听确实偏高或偏低一整八度，再全选音符按八度微调。"
+  ]
+ ],
+ [
+  "34　给音符填歌词",
+  4,
+  [
+   "重新打开第 32 课 90 BPM 工程",
+   "通过 File → Open 打开第 32 课保存的四音重复工程，核对速度为 90 BPM、两小节共八个音符仍为两遍 E、G、A、G，并且使用的是日语歌手声库。",
+   "工程顺利载入，速度为 90 BPM，八个音符整齐排列且可正常播放默认元音。",
+   "若当前轨道挂载的是非日语声库，先在 Voice 栏切换为可用的日语声库再填日语假名。"
+  ],
+  [
+   "双击第一个音符并输入日语假名",
+   "在音符编辑区双击第 1 小节第一个音符上的默认歌词文字，将其改为平假名“そ”后按回车确认（或按 Tab 键跳到下一个音符继续输入），播放验证第一字发音。",
+   "第一个音符下方文字已更新为“そ”，播放时能清楚听到日语“so”的发音。",
+   "若输入后显示乱码或发不出日语读音，切换输入法输入标准日语平假名，或改用对应罗马音 so 并确认声库语言为日语。"
+  ],
+  [
+   "按顺序填满两遍そらいろ并试听",
+   "依次把第 1 小节四个音符填入“そ”“ら”“い”“ろ”，再把第 2 小节四个音符同样填入“そ”“ら”“い”“ろ”，从头播放两小节检查每个字咬字清晰后保存工程。",
+   "八个音符依次显示两遍“そ・ら・い・ろ”，90 BPM 下连续唱出两遍清晰歌词。",
+   "若某个字漏填仍唱成默认元音，双击该音符补填对应平假名。若字位错开一格，从错位处逐格向后核对修正。"
+  ]
+ ],
+ [
+  "35　留出呼吸",
+  4,
+  [
+   "将第 34 课工程另存为新版本",
+   "先打开第 34 课填好两遍“そらいろ”的工程，再点击 File → Save As 另存为第 35 课独立工程名，保留第 34 课连唱原版不覆盖。",
+   "标题栏切换为新工程名，文件夹里同时存在第 34 课原版与第 35 课新文件。",
+   "若不小心直接点了 Save 覆盖原版，完成本课后可把第 4 音拉回一整拍另存回第 34 课版本。"
+  ],
+  [
+   "把第 4 音尾端缩半拍且第 5 音不动",
+   "将网格调整为八分音符（1/8，每格半拍），用选择工具点住第 1 小节第 4 个音（第一个“ろ”）的右边缘向左拖动半拍。注意不要移动第 2 小节第 1 拍（第 5 个音“そ”）的左起点。",
+   "第 4 个音长度变为半拍，第 4 拍后半空出半拍空白，第 5 个音左端仍紧贴第 2 小节第 1 拍线。",
+   "若拖动时把整个第 4 音向左移走了，按 Ctrl+Z 撤销，把鼠标精准停在音符条最右侧出现缩放箭头时再向左拖。"
+  ],
+  [
+   "播放并对比连唱版与留白版停顿",
+   "按空格播放当前留白版，专心听第一遍“ろ”结束后到第二遍“そ”开口之间的半拍呼吸空隙，并与第 34 课无停顿连唱版对照，确认满意后保存。",
+   "能清晰听出两遍歌词之间多出半拍自然断句停顿，且第二遍开口拍点没有偏移。",
+   "若感觉第二遍进早了，检查第 5 音左端是否被误拖进第 1 小节，将其移回第 2 小节第 1 拍起点。"
+  ]
+ ],
+ [
+  "36　人声回到编曲里",
+  5,
+  [
+   "核对 90 BPM 与第 1 小节首拍起点",
+   "在第 35 课工程里核对速度为 90 BPM，确认第一音位于第 1 小节第 1 拍起点（或与后续 Cubase 工程约定的同一起点对齐），导出范围左起点设为第 1 小节首拍、右终点多留两拍余量。",
+   "速度固定在 90 BPM，起止导出范围从第 1 小节第 1 拍开始并完整包住最后一个“ろ”的尾音。",
+   "若首音之前多出意外空白或结尾紧贴音符边缘，先核对片段起点位置并将导出右边界向后多留两拍。"
+  ],
+  [
+   "用 Audio Mixdown 导出人声 WAV",
+   "打开菜单 File → Audio Mixdown，选择导出目标人声轨与 WAVE（.wav）格式，指定文件名与保存位置后点击导出。若需送回宿主单独加效果，可先绕过人声轨效果插件导出干声。",
+   "目标目录生成 90 BPM 人声 .wav 文件，系统播放器试听声音清晰、无截尾。",
+   "若导出的 WAV 里混入了伴奏或无声，检查 Audio Mixdown 中的轨道勾选状态，确保只勾选目标人声轨且未静音。"
+  ],
+  [
+   "在 Cubase 从同一起点导入并复听",
+   "打开 Cubase 13 并新建或切入 90 BPM、4/4 拍工程，点 File → Import → Audio File 导入刚才导出的 WAV，将音频块左端严格对齐第 1 小节第 1 拍（与导出起点一致），打开节拍器按空格复听。",
+   "音频块左端贴紧第 1 小节起点，播放时人声两遍“そらいろ”以及第 4 拍后半留白均与 90 BPM 节拍器对齐。",
+   "若听起来越往后越错拍，先核对 Cubase 工程速度是否设成 90 BPM 以及音频块是否开启了 Musical Mode 误拉伸。若整段固定早晚，检查音频块左端是否对齐了同一导出起点。"
+  ]
+ ]
+]
+const $=k=>document.getElementById(k)
+let lesson=0,index=0
+// 来源课：嵌入时取首次锚点，单独打开时取 ?lesson。翻到别的课也不改变返回目标。
+const query=new URLSearchParams(location.search),inline=query.get('inline')==='1'
+const asLesson=(s,lo,hi)=>/^\d{1,2}$/.test(s||'')&&+s>=lo&&+s<=hi?+s:0
+const source=inline?asLesson(location.hash.slice(1).split('-')[0],25,36):asLesson(query.get('lesson'),1,48)
+let sourceStep=0
+document.documentElement.classList.toggle('inlineCard',inline)
+lessons.forEach((l,i)=>$('menu').add(new Option(l[0],i)))
+function showMaterial(ref,row){
+ const needed=['25-1','27-3','29-1','32-3','33-1','33-2','33-3','34-1'].includes((lesson+25)+'-'+(index+1))
+ $('material').classList.toggle('needed',needed)
+ $('refLabel').textContent=needed?'这一步要用的对照素材':'本课对照素材（需要时再听）'
+ $('ref').replaceChildren(...[['听　',ref+'.wav'],['导入　',ref+'.mid']].map(([use,name])=>{const s=document.createElement('a');s.href=name;s.download=name;s.textContent=use+name;return s}))
+ if($('audio').getAttribute('src')!==ref+'.wav')$('audio').src=ref+'.wav'
+}
+function showReturn(l,i,last){
+ const no=l+25,back=source||no,fromCourse=source===no
+ $('backToBook').href='练习册.html#'+back
+ $('backToBook').textContent=(source?'← 返回第 ':'回到第 ')+back+' 课'
+ $('toStudio').href='创作室.html#'+no
+ if(fromCourse)sourceStep=i
+ const away=source>=25&&source<=36&&!fromCourse
+ $('away').hidden=!away
+ if(away){$('awayText').textContent='现在看的是第 '+no+' 课的操作卡，你从第 '+source+' 课进来。';$('awayBack').textContent='回到第 '+source+' 课的卡片'}
+ $('ending').hidden=!last
+ $('endText').textContent='第 '+no+' 课的操作卡到这里结束。'+(inline?"这一步是否完成，请回课程页由你自己自评。":'')
+ $('endBack').hidden=inline
+ $('endBack').href='练习册.html#'+back
+ $('endBack').textContent='回到第 '+back+' 课，自己核对完成情况'
+ $('card').classList.toggle('backFirst',last&&fromCourse)
+}
+function show(l,i){
+ lesson=l;index=i;const item=lessons[l],row=item[2+i],last=i===item.length-3
+ $('menu').value=l;$('tag').textContent=l<6?'Cubase Pro 13':'VOCALOID 7';$('ver').textContent=$('tag').textContent
+ $('bar').max=item.length-2;$('bar').value=i+1;$('pos').textContent='第 '+(i+1)+' / '+(item.length-2)+' 步'
+ $('heading').textContent=row[0];$('step').textContent=row[1];$('check').textContent='核对一下　'+row[2];$('tip').textContent=row[3];$('detail').open=false
+ $('prev').disabled=!l&&!i;$('prev').textContent=i||!l?'← 上一步':'← 第 '+(l+24)+' 课'
+ $('next').textContent=last?(l===11?'回到第 25 课卡片 ↺':'看第 '+(l+26)+' 课卡片 →'):'我核对过了，继续 →'
+ $('manual').href=l<6?'https://www.steinberg.help/api/khub/documents/sbqU_cWxA2hUVVPuj5P8zw/content':'https://rsc-net.vocaloid.com/assets/pdf_files/cc/VOCALOID7_Reference_Manual_ENG.pdf'
+ showMaterial(refs[item[1]],row)
+ showReturn(l,i,last)
+ location.hash=(l+25)+'-'+(i+1)
+}
+// 主动翻页后把视线和键盘焦点带回新步骤的标题；首次载入不抢焦点。
+function go(l,i){show(l,i);$('heading').focus({preventScroll:true});$('heading').scrollIntoView({block:'nearest'})}
+$('menu').onchange=e=>show(+e.target.value,0)
+$('next').onclick=()=>index===lessons[lesson].length-3?go((lesson+1)%12,0):go(lesson,index+1)
+$('prev').onclick=()=>index?go(lesson,index-1):go(lesson-1,lessons[lesson-1].length-3)
+$('awayBack').onclick=()=>go(source-25,sourceStep)
+function restore(){let [a,b]=location.hash.slice(1).split('-').map(Number);if(lessons[a-25]?.[b+1]&&b>=1)show(a-25,b-1);else show(0,0)}
+restore();window.onhashchange=restore
+</script></html>

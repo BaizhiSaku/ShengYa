@@ -1,0 +1,386 @@
+/* 自动生成，请勿手改。来源见交付说明中的 生成夜间样式.py。手工补充写在文件末尾的来源 夜间补充 中。 */
+/* 界面.css */
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room]{--pine:#91d8c5;--fill:#115f50;--forest:#113638;--leaf:#c2f0d9;--mist:#2a3330;--edge:#404e46;--sun:#ffd185;--quiet:#a3c4be}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room] body{background:#2a322f;color:#c2e5e5}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room] :focus-visible{outline:3px solid #d69e65}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room] .top nav .current{color:var(--pine);background:#243730}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room] .brand i{background:#113638;color:#ffd185}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room] .workbox{border-color:#3c5046}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) body[data-unit="2"],html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) body[data-unit="5"]{--accent:#94ceff}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) body[data-unit="3"],html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) body[data-unit="6"]{--accent:#d2b9fc}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) body[data-unit="4"],html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) body[data-unit="7"]{--accent:#fbb592}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) #lesson #tag,html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) #lesson #reading .kicker{color:var(--accent)}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) #lesson #reading .workbox{border-top-color:var(--accent)}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) [data-step="4"] #slots{background:#113638}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) [data-step="4"] #slots button{border-color:#88b5ae;background:#254c4b;color:#effefa}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) [data-step="4"] #slots button small{color:inherit}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) [data-step="4"] #slots button.lit{background:#ffd185;color:#18342f}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) [data-step="6"] #stage p{background:#113638;color:var(--leaf)}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) [data-step="6"] #stage b{color:#ffd185}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) #navlinks .banner{background:#102f31}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) #navlinks .tileGrid>a:hover{border-color:#355145}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) .mapIcon{background:#213930;color:#92d8c2}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) .tileGrid a:nth-child(3n+2) .mapIcon{background:#3f2f11;color:#f9b68d}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) .tileGrid a:nth-child(3n) .mapIcon{background:#273731;color:#9dcdfa}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room] header:not(.top){border-bottom-color:#3f4f46}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room] header:not(.top)>b{color:var(--ink,#e4eeea)}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room] header:not(.top) a{color:var(--pine)}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room] #tabs{background:#2b3732}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room] #tabs button{background:none;color:#b0d0cc}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room] #tabs button:is(.sel,.selected,[aria-pressed=true]){background:#1a2627;color:var(--pine)}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room] #tabs button:hover{background:#1a2627b0}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room] main>section:not(#listen){border-color:var(--edge)}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room] :is(#listen,html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) .panel,html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) section>article:has(#seek)) #play{background:#ffd185;color:#16373a}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room] :is(#choices,#versions)>button{border-color:#3a5047}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room] :is(#feedback,#hint):not(:empty){border-left-color:var(--pine)}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="复刻台"] #listen{background:#113638}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="复刻台"] #grid{background:#2b3632}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="三首歌"] .panel{background:#152f37}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="听觉实验室"] article{background:#123436}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="听觉实验室"] #bars{background:repeating-linear-gradient(to right,transparent 0 calc(12.5% - 1px),#1a262718 calc(12.5% - 1px) 12.5%);border-block-color:#4b4a4730}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) .stepMeter span{background:#2c3934;color:#a6c5be}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) .stepMeter .current{background:var(--fill,#1f6f5c);color:white}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) .stepMeter .done{background:#204333;color:#9ed5c8}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) [data-tool="vocal"]{--pine:#d5b8fa;--fill:#644686}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="软件跟练"] article{border-color:var(--edge);border-top-color:var(--pine)}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="软件跟练"] :is(#tag,#pos){color:var(--pine)}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="软件跟练"] #next{background:var(--fill,#1f6f5c)}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="软件跟练"] aside{background:#2b3732}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="软件跟练"] #check{border-left-color:var(--pine)}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) #studio .studioNav button{background:#2a3833;color:var(--pine)}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) #studio .studioNav button:hover{background:#1e4030}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) #studio section:first-of-type>.between:first-child,html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) #studio section:first-of-type>.row:has(#play){background:#113638;color:white}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) #studio section:first-of-type>.between:first-child :is(input,select),html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) #studio section:first-of-type>.row:has(#play) button{background:#285052;color:white;border-color:#8db4ae}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) #studio section:first-of-type>.row:has(#play) #play{color:#142f32;background:#ffd185}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) #studio #board{background:#2c3934}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) #studio #roll button.cell:hover{outline:2px solid #d89c67}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="创作室"] #roll button:nth-child(-n+9){background:#254d49;color:#e3f8ec}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="创作室"] #roll button:nth-child(-n+9):nth-child(odd):not(:first-child){background:#273c34;color:#a7d2ce}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="复刻台"] #listen select{color:#c0e4e6;background:#2a322f}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="复刻台"] #listen select option{color:#c0e4e6}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="软件跟练"] aside small{color:#abc9c1}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room] .top .lessonReturn,html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room] .lessonReturn{color:#98d6c4;background:#283731}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room] details.supplement summary{color:#95d7c3}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="练习册"] #readAgain{color:#95d7c6}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) .courseStages li{color:#a7beb5}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) .courseStages li:not(:last-child)::after{background:#33433d}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) .courseStages span{border-color:#3b5044}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) .courseStages .here{color:#93d8c4}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) .courseStages .here span{color:#fff;background:#126453;border-color:#72bca8}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) .courseStages .past span{background:#233a31;color:#9bd6c3}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="练习册"] #practice>section{border-color:#424e45;background:#1a2627}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="练习册"] #listen .answerRow button:disabled{background:#2a322f;color:#acc0b6}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="练习册"] #listen .listenTools button{color:#96d8be;background:none}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="练习册"] #options button{color:#b5dfd8;background:#2a322e}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="练习册"] #options button:hover{background:#243830;border-color:#6bbda8}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="练习册"] #options button::before{color:#93d8c4}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) .taskMain #assignment{color:#c2e5e5}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) .taskSide{border-left-color:#414e44}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="练习册"] .recap strong{color:#91d8c3}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="练习册"] #practice .recap #result{color:#b1cec8;background:none}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="练习册"] .taskSide :is(#again,#create,#related){background:transparent;color:#95d7c6}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="练习册"] .taskSide .extensionLinks{border-top-color:#414e44}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) .extensionLinks>span{color:#a8beb6}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-phase="3"]:not(.practiceDone) #practice #next{background:#1a2627;color:#94d8c3;border-color:#345246}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="练习册"] #practice>section>.navFoot #next:disabled{background:#2c3532;color:#acc0b6}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="练习册"] #practice .lessonTools details{background:none;border-top-color:#434d45}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="练习册"] #practice .lessonTools summary{color:#a8d0c6}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="练习册"] #practice>section #prev{background:none;color:#adcac4}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="从零开始"] #lesson .workbox{border-top-color:var(--pine)}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="研习"] #projects #transfer{color:var(--dim)}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="研习"] #projects .workbox>h3{border-top-color:var(--edge)}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="书架"] .shelfSearch{border-color:#395143;background:#1a2627;color:#b9e1d8}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) .shelfCount{color:#adc9bc}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="创作室"] #studio .supplement{border-color:#424e45;background:#1a2627}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) .refTitle,html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) .partName,html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) .answerTitle,html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练]) .listenPrompt>span{color:var(--pine)}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="复刻台"] #listen .partName{color:#a6e4cd}
+@media(max-width:1099px){html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room] .directory{color:#98d7c2}html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room] .frame.withRail>.rail{background:#1a2627;border-color:var(--edge)}}
+@media(max-width:860px){html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="练习册"] .taskSide{border-top-color:var(--edge)}html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="练习册"] #practice>section>.navFoot{background:#1a2627;border-top-color:var(--edge)}}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="练习册"] #lesson #practice #apply .taskSide .it-extra:before{color:#b1cabf}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="练习册"] body[data-phase="3"]:not(.practiceDone) #lesson #practice .navFoot #next{background:#1a2627;color:#94d8c3;border-color:#355145}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="练习册"] #lesson #practice .answerRow button:not(:disabled){background:#29332f;color:#96d7c1;border-color:#355145}
+html[data-theme=dark]:is([data-page=三首歌],[data-page=书架],[data-page=从零开始],[data-page=创作室],[data-page=听觉实验室],[data-page=复刻台],[data-page=文化],[data-page=研习],[data-page=练习册],[data-page=软件跟练])[data-room="练习册"] #lesson #practice .answerRow button:not(:disabled):hover{background:#1e3c30}
+/* book.css */
+html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) body{--ink:#b7e1d7;--deep:#98d7c2;--light:#283731;--gold:#f7bb53;--pale:#2a322f;--muted:#a1c2b9;--paper:#1a2627;--border:#444d43;color:var(--ink);background:var(--pale)}
+html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) header{border-bottom-color:var(--border)}
+html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) .brand i{background:#1f6f5c;color:#ffda8c}
+html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) a,html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) button,html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) select,html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) input,html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) textarea{color:inherit}
+html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) button,html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) select,html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) .row a,html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) .btn{background:#2c3531}
+html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) header .row a{background:none}
+html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) button:focus-visible,html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) a:focus-visible,html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) summary:focus-visible{outline:3px solid #d1a161}
+html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) .primary,html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) .row a.primary{background:#1f6f5c;color:white}
+html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) small{color:var(--muted)}
+html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) aside details{border-top-color:var(--border)}
+html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) aside button{background:none}
+html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) aside button.sel{background:#263d2e}
+html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) aside button:hover{background:var(--light)}
+html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) .eyebrow{color:#9bd7bc}
+html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) section,html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) #extra,html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) .paper{background:var(--paper);border-color:var(--border)}
+html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) .hint{background:#1f382f}
+html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) .hint.ok{background:#253831}
+html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) #score{background:#2b3531}
+html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) .beat{background:#d09530;color:#14302c}
+html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) button.playing{background:#f0c165;color:#153d35}
+html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) textarea,html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) input[type=text],html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) input[type=number]{background:#1a2627;border-color:#404e45}
+@media(max-width:870px){html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) aside{border-bottom-color:var(--border)}}
+html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) #record{border-color:var(--border)}
+html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) #log p{border-top-color:var(--border)}
+html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) #stageTitle{color:var(--deep)}
+html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) #prelude{background:#27342f}
+html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) #prelude button{background:#1a2627;border-color:#404f3f}
+html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) #prelude button.playing{background:#ffde9a;color:#14302c}
+html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) .demoArea small{color:#a2c2b8}
+html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) .demoArea b{background:#377464;color:#fff}
+html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) .demoArea b.lit{background:#f7c361;color:#15362a}
+html[data-theme=dark]:is([data-page=创作室],[data-page=练习册]) #breakdown{background:#25352f}
+/* 课堂.css */
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]){--canvas:#2a322f;--ink:#cbe6ea;--dark:#142f32;--green:#8adac4;--dim:#a8bec3;--line:#434d47;--soft:#2b3330;--amber:#f8bf69;--paper:#1a2627}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) body{background:var(--canvas);color:var(--ink)}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) button,html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) a,html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) input,html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) select,html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) textarea{color:inherit}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) button,html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .btn{border-color:var(--line);background:#1a2627}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) button:hover,html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .btn:hover{background:#293631}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) button:focus-visible,html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) a:focus-visible,html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) summary:focus-visible{outline:3px solid #d89d67}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) button.go,html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .primary,html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .row a.primary,html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .btn.go{color:#fff;background:#1f6f5c}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) button.go:hover,html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .primary:hover,html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .btn.go:hover{background:#0b5346}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) button.playing{background:#f8bf69;color:#142f32}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) small,html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .small{color:var(--dim)}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) textarea,html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) select,html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) input[type=text]{border-color:#414e47;background:#1a2627}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) details{border-top-color:var(--line)}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) details[open]>summary{color:var(--green)}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .top{background:#1a2627;border-bottom-color:var(--line)}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .brand i{background:#142f32;color:#ffd79d}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .top nav a,html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .top nav button{background:none}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .top nav a:hover,html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .top nav button:hover{color:var(--green)}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .top nav .current{color:var(--green)}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .top label{color:var(--dim)}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .rail button{background:transparent}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .rail button:hover{background:#2e3633}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .rail button.sel,html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .rail button.active{background:#263a33;color:#95d7c2}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .rail button i{border-color:#404e48;background:#1a2627}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .rail button.active i{background:#1f6f5c;color:white}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .rail .sidelink{color:var(--green);border-top-color:#424e45}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .eyebrow,html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .kicker{color:var(--green)}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .lead{color:#abc7c8}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .paper{background:var(--paper);border-color:var(--line)}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .rule{background:var(--line)}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .example{background:#2a332f;color:#add7ce}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .example strong{color:#92d8c2}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .source a{color:#91d8c5}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .source summary{color:var(--dim)}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .kicker:before{background:currentColor}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .workbox .kicker{color:#f6b988}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .hint,html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) #help{background:#3a2e16;border-left-color:#e4ac55}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .hint.ok,html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) #help.good{background:#243730;border-color:#69bf9b;color:#99d7c0}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .navFoot{background:#1a2627;border-color:var(--line)}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .navFoot .bridge{color:var(--dim)}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .bridge strong{color:var(--ink)}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .textBtn{background:none!important;color:var(--dim)}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .footnote{color:var(--dim)}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .extraLinks{color:var(--green)}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .banner{background:#142f32;color:white}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .banner p{color:#cde6dc}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .banner .eyebrow{color:#aee2cb}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .tileGrid>a{background:#1a2627;border-color:var(--line)}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .tileGrid a:hover{background:var(--soft)}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .slots button.lit{background:#fac66b;color:#173c34}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .slots button{background:#2b3330}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .slots button.sel{outline:2px solid var(--green)}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .wave{background:#16373a;color:white}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .wave small{color:#bee2d9}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .wave g.lit path{stroke:#ffc668}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .wave g.lit text{fill:#ffc668}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .wave g.lit rect{fill:#265658}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) #progress i{background:#303b37}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) #progress i.active{background:#21785e}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .motif{background:#2b3330}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .motif b{color:#91d8c8}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]){--canvas:#2a312e;--ink:#d5e7e6;--green:#8ed9c3}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) button:focus-visible,html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) a:focus-visible{outline:3px solid #db9b6a}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) #lesson #practice .navFoot{border-top-color:var(--line)}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) .rail details summary{background:none}
+html[data-theme=dark]:is([data-page=书架],[data-page=从零开始],[data-page=学程],[data-page=文化],[data-page=研习],[data-page=练习册]) #rev{background:#293832}
+/* 学程.css */
+html[data-theme=dark]:is([data-page=学程],[data-page=练习册]) .unitLink,html[data-theme=dark]:is([data-page=学程],[data-page=练习册]) .toPlan{color:#b1dbd0}
+html[data-theme=dark]:is([data-page=学程],[data-page=练习册]) .unitLink.sel{background:#243c30;color:#9ed5c5;border-left-color:#71bca6}
+html[data-theme=dark]:is([data-page=学程],[data-page=练习册]) #home .banner{background:linear-gradient(120deg,#153c3d,#144d45)}
+html[data-theme=dark]:is([data-page=学程],[data-page=练习册]) .part.activePart{border-color:#6ebca7}
+html[data-theme=dark]:is([data-page=学程],[data-page=练习册]) .unitLink:hover{background:#273630}
+html[data-theme=dark]:is([data-page=学程],[data-page=练习册]) .story{background:#293430}
+html[data-theme=dark]:is([data-page=学程],[data-page=练习册]) .story h3{color:#9bd5c7}
+html[data-theme=dark]:is([data-page=学程],[data-page=练习册]) #quiz button.chosen{background:#223a31;border-color:#6bbe9c}
+html[data-theme=dark]:is([data-page=学程],[data-page=练习册]) #quiz button.mistake{background:#20352e;border-color:#dc9a6c}
+html[data-theme=dark]:is([data-page=学程],[data-page=练习册]) .exerciseKeys .dark{background:#193b37;color:white}
+html[data-theme=dark]:is([data-page=学程],[data-page=练习册]) .exerciseKeys .sound,html[data-theme=dark]:is([data-page=学程],[data-page=练习册]) .exerciseKeys .picked{background:#ffc573;color:#16372c}
+html[data-theme=dark]:is([data-page=学程],[data-page=练习册]) .exerciseKeys .picked{outline:2px solid #6bbea1}
+html[data-theme=dark]:is([data-page=学程],[data-page=练习册]) #tools .notation{background:#1a2627;border-color:#414e48}
+html[data-theme=dark]:is([data-page=学程],[data-page=练习册]) .btn.on,html[data-theme=dark]:is([data-page=学程],[data-page=练习册]) .beatTools .on{background:#155b4f;color:white}
+html[data-theme=dark]:is([data-page=学程],[data-page=练习册]) .beatTools .sound{background:#ffce7f;color:#193931}
+html[data-theme=dark]:is([data-page=学程],[data-page=练习册]) .muted{color:#a1bcb7}
+html[data-theme=dark]:is([data-page=学程],[data-page=练习册]) .scoreline span{background:#2a332f;color:#a0d4c4}
+html[data-theme=dark]:is([data-page=学程],[data-page=练习册]) .scoreline span.current{background:#ffcd7f;color:#14302c}
+html[data-theme=dark]:is([data-page=学程],[data-page=练习册]) #tools .activeTab{color:#fff;background:#195a49}
+html[data-theme=dark]:is([data-page=学程],[data-page=练习册]) #tools .songprompt{border-left-color:#82b99f}
+html[data-theme=dark]:is([data-page=学程],[data-page=练习册]) .wordList details[open]{background:#2b332f}
+/* 九节.css */
+html[data-theme=dark]:is([data-page=学程]) .stageSection,html[data-theme=dark]:is([data-page=学程]) .missionBlock{border-color:#404e49;background:#1a2627}
+html[data-theme=dark]:is([data-page=学程]) .stageHeading{background:#2b3531}
+html[data-theme=dark]:is([data-page=学程]) .stageHeading p{color:#a7c7c1}
+html[data-theme=dark]:is([data-page=学程]) .stageNumber{color:#90d8c4}
+html[data-theme=dark]:is([data-page=学程]) .courseUnit[open]{background:#1a2627}
+html[data-theme=dark]:is([data-page=学程]) .unitIndex{color:var(--green)}
+html[data-theme=dark]:is([data-page=学程]) .topicGroup{border-top-color:var(--line)}
+html[data-theme=dark]:is([data-page=学程]) .unitProof{border-left-color:#dfa453;background:#22332d}
+html[data-theme=dark]:is([data-page=学程]) #mission button[aria-pressed=true],html[data-theme=dark]:is([data-page=学程]) #mission .selected{background:#176554;color:white}
+html[data-theme=dark]:is([data-page=学程]) #mission .feedback{background:#3b2e13}
+/* 随堂练习.css */
+html[data-theme=dark]:is([data-page=练习册]) .inline-task{--warm:#f8c369;background:#2a322f;border-color:#3e4f47}
+html[data-theme=dark]:is([data-page=练习册]) .inline-task .it-head small{color:#9ec3b7}
+html[data-theme=dark]:is([data-page=练习册]) .inline-task button[aria-pressed=true],html[data-theme=dark]:is([data-page=练习册]) .inline-task button.main{background:#1f6f5c;color:white}
+html[data-theme=dark]:is([data-page=练习册]) .inline-task .it-status{border-left-color:#83b9a0;background:#1a2627;color:#b5decc}
+html[data-theme=dark]:is([data-page=练习册]) .inline-task .it-status.warn{border-color:#d59e64;background:#372e16;color:#f3ba8a}
+html[data-theme=dark]:is([data-page=练习册]) .inline-task .it-grid button{border-color:#3e4f45;background:#1a2627}
+html[data-theme=dark]:is([data-page=练习册]) .inline-task .it-grid button.selected:not(.filled):not(.sounding){color:#a2d4bf}
+html[data-theme=dark]:is([data-page=练习册]) .inline-task .it-grid button.filled{background:#253c30;color:#a2d4bf}
+html[data-theme=dark]:is([data-page=练习册]) .inline-task .it-grid button.sounding,html[data-theme=dark]:is([data-page=练习册]) .inline-task .sounding{background:#ffd18a;color:#223633}
+html[data-theme=dark]:is([data-page=练习册]) .inline-task .it-grid button.emph{border-bottom-color:#64bea8}
+html[data-theme=dark]:is([data-page=练习册]) .inline-task .it-label{color:#a9c8bd}
+html[data-theme=dark]:is([data-page=练习册]) .inline-task iframe{background:#1a2627}
+html[data-theme=dark]:is([data-page=练习册]) #apply .it-extra a{color:#94d8c0;background:none;border-bottom-color:#375143}
+html[data-theme=dark]:is([data-page=练习册]) .inline-task .it-read{background:#1a2627}
+html[data-theme=dark]:is([data-page=练习册]) .inline-task .it-read.sounding{background:#ffd18a;color:#14302c}
+html[data-theme=dark]:is([data-page=练习册]) #apply .it-extra:before{color:#a1bdb3}
+html[data-theme=dark]:is([data-page=练习册]) .inline-task button.sounding{background:#ffd18a!important;color:#213d37!important}
+html[data-theme=dark]:is([data-page=练习册]) .inline-task .it-grid button.filled:first-child{border-color:#375143}
+/* 三首歌 页内样式 */
+html[data-theme=dark]:is([data-page=三首歌]) body{color:#cbe4ed;background:#2a322f}
+html[data-theme=dark]:is([data-page=三首歌]) a{color:inherit}
+html[data-theme=dark]:is([data-page=三首歌]) button{color:inherit;background:#2f3734}
+html[data-theme=dark]:is([data-page=三首歌]) button.selected,html[data-theme=dark]:is([data-page=三首歌]) .primary{background:#154f48;color:white}
+html[data-theme=dark]:is([data-page=三首歌]) section{background:#1a2627}
+html[data-theme=dark]:is([data-page=三首歌]) small{color:#a6bdc1}
+html[data-theme=dark]:is([data-page=三首歌]) .panel{background:#172f3c;color:white}
+html[data-theme=dark]:is([data-page=三首歌]) .panel small{color:#c1d4da}
+html[data-theme=dark]:is([data-page=三首歌]) .panel button{background:#304956;color:white}
+html[data-theme=dark]:is([data-page=三首歌]) .panel .selected{background:#cbf1a6;color:#193c39}
+html[data-theme=dark]:is([data-page=三首歌]) .panel .play{background:#1a2627;color:#bce0f2}
+html[data-theme=dark]:is([data-page=三首歌]) #feedback{color:#fbb591}
+html[data-theme=dark]:is([data-page=三首歌]) #facts{border-left-color:#79baaa}
+html[data-theme=dark]:is([data-page=三首歌]) #graphic>div{background:#2b322f}
+html[data-theme=dark]:is([data-page=三首歌]) #graphic span{background:#308476}
+html[data-theme=dark]:is([data-page=三首歌]) #graphic>div+div span{background:#cf8057}
+html[data-theme=dark]:is([data-page=三首歌]) .pad button{background:#2b3430}
+html[data-theme=dark]:is([data-page=三首歌]) .pad button.on{outline:3px solid #6bbcad}
+html[data-theme=dark]:is([data-page=三首歌]) .pad i{background:#358677}
+html[data-theme=dark]:is([data-page=三首歌]) #status{color:#ffd29c}
+html[data-theme=dark]:is([data-page=三首歌]) details{border-top-color:#4b4a47}
+html[data-theme=dark]:is([data-page=三首歌]) button:focus-visible{outline:3px solid #dd996f}
+/* 创作室 页内样式 */
+html[data-theme=dark]:is([data-page=创作室]) #board{background:#2a3430}
+html[data-theme=dark]:is([data-page=创作室]) #roll button{background:#1a2627}
+html[data-theme=dark]:is([data-page=创作室]) #roll button.key{background:#29302d}
+html[data-theme=dark]:is([data-page=创作室]) #roll .cell.alt{background:#29312e}
+html[data-theme=dark]:is([data-page=创作室]) #roll button.note{background:#247761;color:white}
+html[data-theme=dark]:is([data-page=创作室]) #roll button.linked{background:#45917d;color:white}
+html[data-theme=dark]:is([data-page=创作室]) #roll button.hit{background:#25678b;color:white}
+html[data-theme=dark]:is([data-page=创作室]) #roll button.now{background:#f7cc78;color:#123835}
+html[data-theme=dark]:is([data-page=创作室]) #roll button.key.dark{background:#40514f;color:white}
+html[data-theme=dark]:is([data-page=创作室]) #bars button.sel{background:#195a49;color:white}
+html[data-theme=dark]:is([data-page=创作室]) #bars button.now{background:#ecbe6c;color:#193f38}
+html[data-theme=dark]:is([data-page=创作室]) #timing{background:#2f3834}
+html[data-theme=dark]:is([data-page=创作室]) #cursor{background:#e69f3a;color:#14302c}
+html[data-theme=dark]:is([data-page=创作室]) #tutor{background:#2a3823}
+html[data-theme=dark]:is([data-page=创作室]) #roll button.here{background:#fac665;outline:2px solid #d79d65;color:#633200}
+html[data-theme=dark]:is([data-page=创作室]) #roll button.wrong{background:#aa4c26}
+html[data-theme=dark]:is([data-page=创作室]) #labTask,html[data-theme=dark]:is([data-page=创作室]) #handoff{background:#1a2627;border-color:#4c4b3c}
+html[data-theme=dark]:is([data-page=创作室]) #evaluation{color:#97d7be}
+html[data-theme=dark]:is([data-page=创作室]) #shorten{background:#f7d491;color:#14302c}
+/* 听觉实验室 页内样式 */
+html[data-theme=dark]:is([data-page=听觉实验室]) body{background:#2a322f;color:#bfe3dc}
+html[data-theme=dark]:is([data-page=听觉实验室]) small,html[data-theme=dark]:is([data-page=听觉实验室]) aside{color:#a1beb7}
+html[data-theme=dark]:is([data-page=听觉实验室]) section{background:#1a2627}
+html[data-theme=dark]:is([data-page=听觉实验室]) button,html[data-theme=dark]:is([data-page=听觉实验室]) a{background:#2b3531;color:#b0dbd1}
+html[data-theme=dark]:is([data-page=听觉实验室]) button:hover,html[data-theme=dark]:is([data-page=听觉实验室]) a:hover{background:#1f402f}
+html[data-theme=dark]:is([data-page=听觉实验室]) button[aria-pressed=true],html[data-theme=dark]:is([data-page=听觉实验室]) .main{background:#165f51;color:white}
+html[data-theme=dark]:is([data-page=听觉实验室]) .main:hover{background:#207966}
+html[data-theme=dark]:is([data-page=听觉实验室]) article{background:#123e37;color:white}
+html[data-theme=dark]:is([data-page=听觉实验室]) #bars i{background:#51847a}
+html[data-theme=dark]:is([data-page=听觉实验室]) #bars .on{background:#caf49b;color:#14302c}
+html[data-theme=dark]:is([data-page=听觉实验室]) article small{color:#cce5df}
+html[data-theme=dark]:is([data-page=听觉实验室]) #feedback{color:#fbb591}
+html[data-theme=dark]:is([data-page=听觉实验室]) details{border-top-color:#4b4b44}
+html[data-theme=dark]:is([data-page=听觉实验室]) button:focus-visible{outline:3px solid #e39844}
+/* 复刻台 页内样式 */
+html[data-theme=dark]:is([data-page=复刻台]) body{background:#2a322f;color:#c5e3e9}
+html[data-theme=dark]:is([data-page=复刻台]) a{color:#97d6c9}
+html[data-theme=dark]:is([data-page=复刻台]) button,html[data-theme=dark]:is([data-page=复刻台]) select{background:#2d3532;color:inherit}
+html[data-theme=dark]:is([data-page=复刻台]) button:hover,html[data-theme=dark]:is([data-page=复刻台]) button:focus-visible{outline:2px solid #64beac}
+html[data-theme=dark]:is([data-page=复刻台]) button.sel,html[data-theme=dark]:is([data-page=复刻台]) .go{background:#126355;color:white}
+html[data-theme=dark]:is([data-page=复刻台]) section{background:#1a2627}
+html[data-theme=dark]:is([data-page=复刻台]) small{color:#a7bec3}
+html[data-theme=dark]:is([data-page=复刻台]) #listen{background:#193547;color:white}
+html[data-theme=dark]:is([data-page=复刻台]) #listen small{color:#c4ddd9}
+html[data-theme=dark]:is([data-page=复刻台]) #listen button{color:#bee1f8;background:#253630}
+html[data-theme=dark]:is([data-page=复刻台]) #listen .go{background:#aaf3cc;color:#14302c}
+html[data-theme=dark]:is([data-page=复刻台]) #listen button.active{background:#ffca90;color:#14302c}
+html[data-theme=dark]:is([data-page=复刻台]) #rail{background:#2d5160}
+html[data-theme=dark]:is([data-page=复刻台]) #rail i{background:#2c5750}
+html[data-theme=dark]:is([data-page=复刻台]) #rail em{background:#8effcb42;border-right-color:#c8ffac;color:#14302c}
+html[data-theme=dark]:is([data-page=复刻台]) #grid button{background:#2b3330}
+html[data-theme=dark]:is([data-page=复刻台]) #grid button b{background:#1c866d}
+html[data-theme=dark]:is([data-page=复刻台]) #grid button.chosen{outline:2px solid #68bea0}
+html[data-theme=dark]:is([data-page=复刻台]) #grid button.on{background:#443316}
+html[data-theme=dark]:is([data-page=复刻台]) #grid button.miss{outline:2px dashed #df9772}
+html[data-theme=dark]:is([data-page=复刻台]) #grid button.ok{background:#1f3c28}
+html[data-theme=dark]:is([data-page=复刻台]) #hint{background:#27342f}
+html[data-theme=dark]:is([data-page=复刻台]) details{border-top-color:#474c44}
+html[data-theme=dark]:is([data-page=复刻台]) #status{color:#ffdcad}
+html[data-theme=dark]:is([data-page=复刻台]) #guide{color:#a9c4bf}
+/* 文化 页内样式 */
+html[data-theme=dark]:is([data-page=文化]) #choices label{background:var(--soft)}
+/* 研习 页内样式 */
+html[data-theme=dark]:is([data-page=研习]) .phases .active,html[data-theme=dark]:is([data-page=研习]) #units .active{background:#195b4d;color:#fff}
+/* 软件跟练 页内样式 */
+html[data-theme=dark]:is([data-page=软件跟练]) body{color:#c4e2e0;background:#2a322f}
+html[data-theme=dark]:is([data-page=软件跟练]) b{color:#91d9be}
+html[data-theme=dark]:is([data-page=软件跟练]) a{color:#91d9bf}
+html[data-theme=dark]:is([data-page=软件跟练]) select,html[data-theme=dark]:is([data-page=软件跟练]) button{border-color:#3c5044;background:#1a2627;color:inherit}
+html[data-theme=dark]:is([data-page=软件跟练]) small{color:#aac1b8}
+html[data-theme=dark]:is([data-page=软件跟练]) .cardPage #away{background:#372e16;border-color:#554931;color:#eebc8f}
+html[data-theme=dark]:is([data-page=软件跟练]) .cardPage article{background:#1a2627}
+html[data-theme=dark]:is([data-page=软件跟练]) .cardPage aside{background:#29312e;border-color:#404e46}
+html[data-theme=dark]:is([data-page=软件跟练]) .cardPage aside.needed{background:#2a3430;border-color:var(--pine,#77baaa)}
+html[data-theme=dark]:is([data-page=软件跟练]) .cardPage #refLabel{color:var(--pine,#93d7c6)}
+html[data-theme=dark]:is([data-page=软件跟练]) .cardPage #check{background:#23362f}
+html[data-theme=dark]:is([data-page=软件跟练]) .cardPage .selfNote{color:#aac1b8}
+html[data-theme=dark]:is([data-page=软件跟练]) .cardPage #detail{color:#efbc8a}
+html[data-theme=dark]:is([data-page=软件跟练]) .cardPage #detail p{border-left-color:#e1b56f}
+html[data-theme=dark]:is([data-page=软件跟练]) .cardPage #ending{border-top-color:#404e46}
+html[data-theme=dark]:is([data-page=软件跟练]) .cardPage #endBack{border-color:#77baaa;color:var(--pine,#93d7c6)}
+html[data-theme=dark]:is([data-page=软件跟练]) .cardPage footer{background:#1a2627;border-top-color:#404e46}
+html[data-theme=dark]:is([data-page=软件跟练]) .cardPage #next{background:var(--fill,#1f6f5c);color:white}
+html[data-theme=dark]:is([data-page=软件跟练]) .cardPage article.backFirst #endBack{background:var(--fill,#1f6f5c);color:white}
+html[data-theme=dark]:is([data-page=软件跟练])[lang] .cardPage article.backFirst #next{background:#1a2627;color:var(--pine,#93d7c6);border-color:var(--pine,#77baaa)}
+/* 夜间补充：生成规则照顾不到的地方 */
+/* 已有完整夜间配色，停用 悬浮入口.css 的整页反色滤镜 */
+html[data-theme=dark]{--canvas:#111a1b;color-scheme:dark;filter:none!important}
+html[data-theme=dark] :is(img,video,canvas,#sy-toolbox){filter:none!important}
+html[data-theme=dark][data-page] body{background:#111a1b!important;color:#e4eeea}
+html[data-theme=dark][data-page] body{--ink:#e4eeea;--pale:#111a1b}
+html[data-theme=dark] :is(input[type=text],input[type=search],input[type=number],textarea,select){color:#e4eeea}
+html[data-theme=dark] ::placeholder{color:#8fa39e;opacity:1}
+html[data-theme=dark] :focus-visible{outline-color:#f0b35a!important}
+/* 琴键保持黑白，和真实键盘一致 */
+html[data-theme=dark] body :is(.keys,.it-piano,#keys) button:not(.black):not(.dark){background:#eef4f0;color:#16302d}
+html[data-theme=dark] body :is(.keys,.it-piano,#keys) button:is(.lit,.sounding,:active,.active){background:#ffc66b;color:#16302d}
+html[data-theme=dark] body :is(.keys,.it-piano) button.black:not(.lit):not(.sounding){background:#0b1718;color:#e4eeea}
+html[data-theme=dark] .it-piano button small{color:#3f5a51}
+html[data-theme=dark] .it-piano button.black small{color:#b5c9c2}
+/* 记谱保留浅色纸面，便于辨认线和符头 */
+html[data-theme=dark] #tools .notation,html[data-theme=dark] #scorecard .notation{background:#eef4f0;color:#16302d}
+html[data-theme=dark] #score{background:#1d2c2b}
+html[data-theme=dark] #score text[fill="#3b6052"],html[data-theme=dark] #score text[fill="#42695c"]{fill:#a9c4ba}
+html[data-theme=dark] #score text[fill="#214939"],html[data-theme=dark] #score text[fill="#163e36"],html[data-theme=dark] #score svg[aria-label^="高音"] text{fill:#e4eeea}
+html[data-theme=dark] #score path[stroke="#b9d2c1"]{stroke:#43605a}
+html[data-theme=dark] #score svg[aria-label^="高音"] :is(ellipse){fill:#8ad6bb}
+html[data-theme=dark] #score svg[aria-label^="高音"] path{stroke:#8ad6bb}
+

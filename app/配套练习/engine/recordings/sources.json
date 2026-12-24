@@ -1,0 +1,1830 @@
+[
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/guitar-acoustic/A2.mp3",
+  "instrument": "guitar",
+  "root": 45,
+  "cents": 0,
+  "trim": 0.0483,
+  "sha256": "43e339bcd75f5f26336be8e1e59b131a0bf06dbf66f588f1c59a8d9faf53613f"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/guitar-acoustic/A3.mp3",
+  "instrument": "guitar",
+  "root": 57,
+  "cents": 2,
+  "trim": 0.0501,
+  "sha256": "025dbfd0aa2be101518bbf4587bbf0d81b96f6f9d01880287af749dc28201551"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/guitar-acoustic/A4.mp3",
+  "instrument": "guitar",
+  "root": 69,
+  "cents": 2,
+  "trim": 0.0515,
+  "sha256": "1f8263f10e24509d8d0bb82c7dd873bfe7da5354ba0333f23ebfc0f02076361a"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/guitar-acoustic/C3.mp3",
+  "instrument": "guitar",
+  "root": 48,
+  "cents": -2,
+  "trim": 0.0478,
+  "sha256": "b9533ea5477879ddb9e1742c29f9084488ef70beee50a6fb44429d5b9a994e99"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/guitar-acoustic/C4.mp3",
+  "instrument": "guitar",
+  "root": 60,
+  "cents": 0,
+  "trim": 0.0481,
+  "sha256": "594c98aa8f9d1a426078e91899525f143e0bc82218b7b2c3f4cea2c54c181925"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/guitar-acoustic/C5.mp3",
+  "instrument": "guitar",
+  "root": 72,
+  "cents": 0,
+  "trim": 0.0491,
+  "sha256": "bed99fde143232c3a33847b82cf3e07c5d5e47b56d584d3d829d01deb9defbab"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/guitar-acoustic/Cs3.mp3",
+  "instrument": "guitar",
+  "root": 49,
+  "cents": -2,
+  "trim": 0.048,
+  "sha256": "fa6ba9fe6a9671166a6e64464c1697a567145aecc0c9e5dea4f0dbb07cc8bb50"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/guitar-acoustic/Cs4.mp3",
+  "instrument": "guitar",
+  "root": 61,
+  "cents": 0,
+  "trim": 0.0497,
+  "sha256": "220a4f2b31b1e5bd12cbbbc8d4e91d6e95d24ea62a5c3eabbd323c059c2aff7d"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/guitar-acoustic/Ds3.mp3",
+  "instrument": "guitar",
+  "root": 51,
+  "cents": -2,
+  "trim": 0.0534,
+  "sha256": "87580a3fad8132d7f3e202af2b5f26277c7ef8f46ac7ac2de4e661b1c8959e15"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/guitar-acoustic/Ds4.mp3",
+  "instrument": "guitar",
+  "root": 63,
+  "cents": 4,
+  "trim": 0.0492,
+  "sha256": "cf43f70485f77a9a064c2455c6d9ed9eaa4decdeaf77139247bd666feabf65cd"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/guitar-acoustic/E2.mp3",
+  "instrument": "guitar",
+  "root": 40,
+  "cents": -2,
+  "trim": 0.0502,
+  "sha256": "917820984d1bb0b7712b4f2c42a9694efbb2479ccede45aa78af73811fc6818d"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/guitar-acoustic/E3.mp3",
+  "instrument": "guitar",
+  "root": 52,
+  "cents": -2,
+  "trim": 0.0463,
+  "sha256": "ffd6add4d02e0c9e45af59db231af77274b83602762878a9b1945210ae04bef5"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/guitar-acoustic/E4.mp3",
+  "instrument": "guitar",
+  "root": 64,
+  "cents": 2,
+  "trim": 0.0533,
+  "sha256": "3b02f5448695ac92f257ea9e36ba77be1b1b4a08f62a549b95c7ea9f5303ce14"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/guitar-acoustic/F3.mp3",
+  "instrument": "guitar",
+  "root": 53,
+  "cents": -2,
+  "trim": 0.0463,
+  "sha256": "98b1a5e1e442752aba163e5fc4410fc8fdddafac4c920a0dd22991387b46e66e"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/guitar-acoustic/F4.mp3",
+  "instrument": "guitar",
+  "root": 65,
+  "cents": 2,
+  "trim": 0.0512,
+  "sha256": "f1d2f58575ac5cc666942c6f084d0328c2ceb28f485d315f41f66d9eafd33a05"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/guitar-acoustic/Fs3.mp3",
+  "instrument": "guitar",
+  "root": 54,
+  "cents": -2,
+  "trim": 0.0502,
+  "sha256": "fbead0c33ab6e7ad2345be84c286f185f8a760149e848b711758606c6f55a12c"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/guitar-acoustic/Fs4.mp3",
+  "instrument": "guitar",
+  "root": 66,
+  "cents": 2,
+  "trim": 0.0534,
+  "sha256": "51a5d7eab58e82579f9ae23daa73bae57561af96498eb39f73662e578d00fd9b"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/guitar-acoustic/G3.mp3",
+  "instrument": "guitar",
+  "root": 55,
+  "cents": -2,
+  "trim": 0.0495,
+  "sha256": "8a8ddf06e2d4824f5086e6ad0cf32371da6afc594bf2efd9bb5ec9a2dfe9c040"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/guitar-acoustic/G4.mp3",
+  "instrument": "guitar",
+  "root": 67,
+  "cents": 0,
+  "trim": 0.0542,
+  "sha256": "f26371971ba4e34431a709985b3d09ef74be441a6c49612e085f7f8eaf825ef4"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/guitar-electric/A2.mp3",
+  "instrument": "electric",
+  "root": 45,
+  "cents": 0,
+  "trim": 0.0273,
+  "sha256": "cef8d3fe2cb17c36e4e9a96a002613aac15fe6224ef3d09e91ba23cc3555b910"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/guitar-electric/A3.mp3",
+  "instrument": "electric",
+  "root": 57,
+  "cents": 0,
+  "trim": 0.0274,
+  "sha256": "b840f271794efc3efcce886d71d1ee57cf6d524b6da1be15b1429f6bc8fe2f45"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/guitar-electric/A4.mp3",
+  "instrument": "electric",
+  "root": 69,
+  "cents": 0,
+  "trim": 0.0285,
+  "sha256": "a817ca1ebdbdc32d0011044c41d906438cc1b0358a0adb6373f2f26d140e5cb2"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/guitar-electric/C3.mp3",
+  "instrument": "electric",
+  "root": 48,
+  "cents": 0,
+  "trim": 0.0312,
+  "sha256": "4859bcaf12f9bf953bdcdbfbbbac18c86516b3f0566b8ea0a2b195ba7beb09a9"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/guitar-electric/C4.mp3",
+  "instrument": "electric",
+  "root": 60,
+  "cents": -2,
+  "trim": 0.0288,
+  "sha256": "b2252b95bbea34faba9d7800c1ab1c819d548d18d0cbada7882395fdc34e2617"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/guitar-electric/C5.mp3",
+  "instrument": "electric",
+  "root": 72,
+  "cents": 0,
+  "trim": 0.029,
+  "sha256": "6b0671195f6d82b2fdf8afab8d1883554d2c0fb7d99cc935adc609c2816397f3"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/guitar-electric/Ds3.mp3",
+  "instrument": "electric",
+  "root": 51,
+  "cents": 0,
+  "trim": 0.0278,
+  "sha256": "0b6e69576b898eb61460a4b2b32ba4bcd4943a95035ba5794c19abdffc0208a0"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/guitar-electric/Ds4.mp3",
+  "instrument": "electric",
+  "root": 63,
+  "cents": 0,
+  "trim": 0.0279,
+  "sha256": "0d9d732faa3ec958c9e537a8bcc4421077150362617266636407ee7a93ca11eb"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/guitar-electric/Ds5.mp3",
+  "instrument": "electric",
+  "root": 75,
+  "cents": 6,
+  "trim": 0.0281,
+  "sha256": "f8c690e0fa3fd235196673e6ef32a5929534c70bc9eaaa5a7632e39cca263cf4"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/guitar-electric/E2.mp3",
+  "instrument": "electric",
+  "root": 40,
+  "cents": -2,
+  "trim": 0.0281,
+  "sha256": "7dd2be5de9d91dcd7f525ef8e1bfc8d77ffc27ac98faeb61e5eea0357ce42b75"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/guitar-electric/Fs2.mp3",
+  "instrument": "electric",
+  "root": 42,
+  "cents": 0,
+  "trim": 0.0273,
+  "sha256": "217477bb8e08f0f8e6f8d4fc8d660cf22e0538425ae0172b6d023e3bd853d869"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/guitar-electric/Fs3.mp3",
+  "instrument": "electric",
+  "root": 54,
+  "cents": -2,
+  "trim": 0.028,
+  "sha256": "c8ac921a460d64d162a79e0c7174ddabec7b7d501ddcf875efe81c84ae160b8e"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/guitar-electric/Fs4.mp3",
+  "instrument": "electric",
+  "root": 66,
+  "cents": -2,
+  "trim": 0.0275,
+  "sha256": "ff8045e8c863e3cad7a6094f32b672893ddc98a00de88460ef114d99f3e7c016"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/bass-electric/As1.mp3",
+  "instrument": "bass",
+  "root": 34,
+  "cents": -2,
+  "trim": 0.0273,
+  "sha256": "45bdecf48711f9f0455b2256d1b1b3bfa41a1950d70eab64ef2a28da6c2e605b"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/bass-electric/As2.mp3",
+  "instrument": "bass",
+  "root": 46,
+  "cents": -2,
+  "trim": 0.0276,
+  "sha256": "c6f79e3e05bad4e41e2858b3acbd3edbee4e399529a7a97b9ade411080eac4b4"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/bass-electric/As3.mp3",
+  "instrument": "bass",
+  "root": 58,
+  "cents": 0,
+  "trim": 0.0273,
+  "sha256": "72bf18ddd24a9d52663ada69249880946fb6d62cae5e14158750f438db2a176d"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/bass-electric/Cs2.mp3",
+  "instrument": "bass",
+  "root": 37,
+  "cents": -2,
+  "trim": 0.0274,
+  "sha256": "7558885c23cf0a313c9651b7b2e11fd297902bb063db6b003748156ca9c07e9f"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/bass-electric/Cs3.mp3",
+  "instrument": "bass",
+  "root": 49,
+  "cents": 0,
+  "trim": 0.0273,
+  "sha256": "5bd48a1633be2aae2d1032e7c304afa98568d947dc0bc0efa630bc2569a4dc7d"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/bass-electric/Cs4.mp3",
+  "instrument": "bass",
+  "root": 61,
+  "cents": 0,
+  "trim": 0.0275,
+  "sha256": "2d72028b1af2ed42783f9cb905c5f5ec8b211032350c1c27c771bd4beaf04d16"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/bass-electric/E1.mp3",
+  "instrument": "bass",
+  "root": 28,
+  "cents": 2,
+  "trim": 0.0276,
+  "sha256": "41fd91721398a47c6afa030feb324a1cd981ffac7da9bd313b775ad4f7b1a24c"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/bass-electric/E2.mp3",
+  "instrument": "bass",
+  "root": 40,
+  "cents": -2,
+  "trim": 0.0275,
+  "sha256": "6a3c12185068beb22fc3225e1f2216f1f7440f4ba32a97dc8476c068df8307e8"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/bass-electric/E3.mp3",
+  "instrument": "bass",
+  "root": 52,
+  "cents": -2,
+  "trim": 0.0276,
+  "sha256": "489482662d6fe265fb306f0acbad35ad775c699c7d7ae5485c3b3f583234d4a7"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/bass-electric/E4.mp3",
+  "instrument": "bass",
+  "root": 64,
+  "cents": -2,
+  "trim": 0.0273,
+  "sha256": "59cdf868d2707b91946996e505b7311c6091c22b97aa170f316aa4156280d19d"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/bass-electric/G1.mp3",
+  "instrument": "bass",
+  "root": 31,
+  "cents": -6,
+  "trim": 0.0275,
+  "sha256": "fd14e6e099056b6f0ff4433ef1d86358bffe7916f90c7ed2c6a7e2b0b4186cc6"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/bass-electric/G2.mp3",
+  "instrument": "bass",
+  "root": 43,
+  "cents": -2,
+  "trim": 0.0274,
+  "sha256": "b5990f64a7094c946b0e88a47280649bab1ea0bff8f1ae1c420a97c1c2996cd2"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/bass-electric/G3.mp3",
+  "instrument": "bass",
+  "root": 55,
+  "cents": 0,
+  "trim": 0.0274,
+  "sha256": "4c2f27ab0836f56e239fe30cca70e5c182157a5ff7b658bc19eb1169aeaf0a2e"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/bass-electric/G4.mp3",
+  "instrument": "bass",
+  "root": 67,
+  "cents": 0,
+  "trim": 0.0273,
+  "sha256": "24c0d0ec8411e62e090c3e37b90e30d213e42897f728c810841cd2ede6d31a62"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Electrophones/TX81Z/FM%20Piano/FMPiano_C2_vl2.wav",
+  "instrument": "keys",
+  "root": 36,
+  "cents": 2,
+  "trim": 0.0002,
+  "sha256": "1c22c1eca8ecc5474fd8ee254a0af1c69623c938ee0bc0076a11a4e7d1f2020a"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Electrophones/TX81Z/FM%20Piano/FMPiano_C3_vl2.wav",
+  "instrument": "keys",
+  "root": 48,
+  "cents": 2,
+  "trim": 0.0013,
+  "sha256": "6f11eda294358ac5931225e3cf2400dadf0730a1fe092a75457f6e097148fdec"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Electrophones/TX81Z/FM%20Piano/FMPiano_C4_vl2.wav",
+  "instrument": "keys",
+  "root": 60,
+  "cents": 0,
+  "trim": 0.0008,
+  "sha256": "7578fbb7b8203d1cfdcff1f3cbb74f158e183d810faa52dfb3656114e33fa595"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Electrophones/TX81Z/FM%20Piano/FMPiano_E2_vl2.wav",
+  "instrument": "keys",
+  "root": 40,
+  "cents": 2,
+  "trim": 0.0008,
+  "sha256": "d738ad3fa006ca3429cef9dc13a7f8d8f27154100c8c6ea8757016d5e46114a9"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Electrophones/TX81Z/FM%20Piano/FMPiano_E3_vl2.wav",
+  "instrument": "keys",
+  "root": 52,
+  "cents": 2,
+  "trim": 0.0003,
+  "sha256": "f950e18183502e94637fb0fcad09c39f3d67ea5be26673e2de55b7bd34198d30"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Electrophones/TX81Z/FM%20Piano/FMPiano_E4_vl2.wav",
+  "instrument": "keys",
+  "root": 64,
+  "cents": 0,
+  "trim": 0.0002,
+  "sha256": "ffdb976f02bc4b1ab8a8eda4f880a46c2505804f35ce07e73fff02b177b54e46"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Electrophones/TX81Z/FM%20Piano/FMPiano_G%231_vl2.wav",
+  "instrument": "keys",
+  "root": 32,
+  "cents": 2,
+  "trim": 0.0011,
+  "sha256": "940fe3b627525e5e0d8f9677e40320e7e02b3846c3baf3db8832ae87fe03ea16"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Electrophones/TX81Z/FM%20Piano/FMPiano_G%232_vl2.wav",
+  "instrument": "keys",
+  "root": 44,
+  "cents": 2,
+  "trim": 0.0002,
+  "sha256": "629441d4ff0de4ab03009d985b8b1961d66d80b73faf9f40fabe78bc46df13cb"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Electrophones/TX81Z/FM%20Piano/FMPiano_G%233_vl2.wav",
+  "instrument": "keys",
+  "root": 56,
+  "cents": 0,
+  "trim": 0.0007,
+  "sha256": "6c32c0dea461ea49f4cf3c3439b20f5f94340e387fd0a32d6d5cbaa937a4a04d"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Electrophones/TX81Z/FM%20Piano/FMPiano_G%234_vl2.wav",
+  "instrument": "keys",
+  "root": 68,
+  "cents": 0,
+  "trim": 0.0002,
+  "sha256": "fceb186ca57ae8c15666e2e23a066e0c5be5d63dc569136b2b136142923bb16e"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Electrophones/TX81Z/Clavisynth/Clavisynth_C2_vl2.wav",
+  "instrument": "lead",
+  "root": 60,
+  "cents": 4,
+  "trim": 0.0002,
+  "sha256": "2a4b0166bf15cc6f29a964d1f96f681672fc81bd0def5eb660e8b9653caf12ab"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Electrophones/TX81Z/Clavisynth/Clavisynth_C3_vl2.wav",
+  "instrument": "lead",
+  "root": 72,
+  "cents": 2,
+  "trim": 0.0003,
+  "sha256": "eccc4d3c7cb08871c91b682272f7efc3b968516888e46c29246b90d96421b2a7"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Electrophones/TX81Z/Clavisynth/Clavisynth_C4_vl2.wav",
+  "instrument": "lead",
+  "root": 84,
+  "cents": 2,
+  "trim": 0.0001,
+  "sha256": "ebd6b4553dbaae56e4baa62e2e1284d8bb7c8de258a036c96427e31ac227709f"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Electrophones/TX81Z/Clavisynth/Clavisynth_E2_vl2.wav",
+  "instrument": "lead",
+  "root": 64,
+  "cents": 4,
+  "trim": 0.0025,
+  "sha256": "24e831cdcd6a1254af56d9e960ec9212fc68edcdd5a973b9765cae8cbacbf91e"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Electrophones/TX81Z/Clavisynth/Clavisynth_E3_vl2.wav",
+  "instrument": "lead",
+  "root": 76,
+  "cents": 2,
+  "trim": 0.0002,
+  "sha256": "6115bf3cc71d1a645b5e13a78b15c61a839631b5a21acaa994a25fe7a8d033c5"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Electrophones/TX81Z/Clavisynth/Clavisynth_E4_vl2.wav",
+  "instrument": "lead",
+  "root": 88,
+  "cents": 2,
+  "trim": 0.0002,
+  "sha256": "538e90936fed56aa55d93d2c9b4b9f80217b57618b11ab7e82838258e1a2a14c"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Electrophones/TX81Z/Clavisynth/Clavisynth_G%231_vl2.wav",
+  "instrument": "lead",
+  "root": 56,
+  "cents": 4,
+  "trim": 0.0004,
+  "sha256": "9c5de55a3368b1452cffdf746ff147310833cbaf24b46a56f1bf8e2b1371ced9"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Electrophones/TX81Z/Clavisynth/Clavisynth_G%232_vl2.wav",
+  "instrument": "lead",
+  "root": 68,
+  "cents": 2,
+  "trim": 0.0002,
+  "sha256": "778c0d364d281c35da076b549ff58c5a37d97a79656e68fc959767d573bb6ee2"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Electrophones/TX81Z/Clavisynth/Clavisynth_G%233_vl2.wav",
+  "instrument": "lead",
+  "root": 80,
+  "cents": 2,
+  "trim": 0.0003,
+  "sha256": "7edb603b7a1903780ae611379abb5902d608276cdd8b414aa36d14d0b4f794b2"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Electrophones/TX81Z/Clavisynth/Clavisynth_G%234_vl2.wav",
+  "instrument": "lead",
+  "root": 92,
+  "cents": 0,
+  "trim": 0.0001,
+  "sha256": "394a1e8702de14a032bb142bbf74f0828e172a07001a3d6bc0b9091bc9b4a260"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Pipe%20Organ/Quiet/NT5_Man3Quiet_A2_rr1.wav",
+  "instrument": "organ",
+  "root": 57,
+  "cents": 4,
+  "trim": 0.052,
+  "sha256": "c39ec6c7e26dee6a3661e54a96c4a2a04bce08130864244458a7db1b627b3c93"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Pipe%20Organ/Quiet/NT5_Man3Quiet_A3_rr1.wav",
+  "instrument": "organ",
+  "root": 69,
+  "cents": -4,
+  "trim": 0.047,
+  "sha256": "97df359ea6827d9b751cf85de91fb460d8c95871cb98dff0441494bc35ca1cb1"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Pipe%20Organ/Quiet/NT5_Man3Quiet_A4_rr1.wav",
+  "instrument": "organ",
+  "root": 81,
+  "cents": 0,
+  "trim": 0.0462,
+  "sha256": "9b23b50db700b4b881ddac02ca8d99922d745c3cd9fcc31022b0fa48a2eec31c"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Pipe%20Organ/Quiet/NT5_Man3Quiet_C2_rr1.wav",
+  "instrument": "organ",
+  "root": 48,
+  "cents": 0,
+  "trim": 0.0765,
+  "sha256": "5906348057006cfa5451a2cb3f02b8cd639d89f9ddf3cc98df3102f5c942cd5a"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Pipe%20Organ/Quiet/NT5_Man3Quiet_C3_rr1.wav",
+  "instrument": "organ",
+  "root": 60,
+  "cents": 2,
+  "trim": 0.0467,
+  "sha256": "55b246625c8a2fe71c271d2335ba6cc5f12d3cd48cc691aa047197b7f825084f"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Pipe%20Organ/Quiet/NT5_Man3Quiet_C4_rr1.wav",
+  "instrument": "organ",
+  "root": 72,
+  "cents": -4,
+  "trim": 0.0379,
+  "sha256": "14f3a97253046b883e9689d9fb5420b9eb69e7b65564e2396b5098f245b0cd10"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Pipe%20Organ/Quiet/NT5_Man3Quiet_D%232_rr1.wav",
+  "instrument": "organ",
+  "root": 51,
+  "cents": 2,
+  "trim": 0.0852,
+  "sha256": "eb92c50999e9a117939de73e74b263730b66eadbdb868f67b9bd89681ed8f113"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Pipe%20Organ/Quiet/NT5_Man3Quiet_D%233_rr1.wav",
+  "instrument": "organ",
+  "root": 63,
+  "cents": 0,
+  "trim": 0.0847,
+  "sha256": "fa2784dca7e6ef639be46a2d9f129f480755b678c9cce145d257bb59839a77a9"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Pipe%20Organ/Quiet/NT5_Man3Quiet_D%234_rr1.wav",
+  "instrument": "organ",
+  "root": 75,
+  "cents": -4,
+  "trim": 0.0491,
+  "sha256": "f7547dc90d06e1329420f3e9db4b11d0cb616878357949884dd411ce693fc508"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Pipe%20Organ/Quiet/NT5_Man3Quiet_F%232_rr1.wav",
+  "instrument": "organ",
+  "root": 54,
+  "cents": 6,
+  "trim": 0.0629,
+  "sha256": "3afa6caad64d5ef3c527b8bc4c22b7a0c55bc5dfaa6701c8b2b98c53de5876ae"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Pipe%20Organ/Quiet/NT5_Man3Quiet_F%233_rr1.wav",
+  "instrument": "organ",
+  "root": 66,
+  "cents": 0,
+  "trim": 0.0568,
+  "sha256": "7ad4206bebfaffe36d3c506e55670abf4a5bed9c72d52a8eea44fe5a20c62b9a"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Edge-blown%20Aerophones/Pipe%20Organ/Quiet/NT5_Man3Quiet_F%234_rr1.wav",
+  "instrument": "organ",
+  "root": 78,
+  "cents": 0,
+  "trim": 0.0417,
+  "sha256": "e7e1996aaf564294f3c0476592b3055fc00e6e6d19348172ea604170a1b07076"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Membranophones/Struck%20Membranophones/Bass%20Drum%201/BDrumNew_hit_v5_rr1_Sum.wav",
+  "instrument": "drum",
+  "root": 36,
+  "cents": 0,
+  "trim": 0.0002,
+  "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Membranophones/Struck%20Membranophones/Snare%20Drum%2C%20Rope%20Tension/RopeSnare_sidestick_Main_vl2_rr1.wav",
+  "instrument": "drum",
+  "root": 37,
+  "cents": 0,
+  "trim": 0.0008,
+  "sha256": "290a959c245f877156d753c4f403b4237d9f9e809328e4941b02a6a819773b7a"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Membranophones/Struck%20Membranophones/Snare%20Drum%2C%20Modern%201/Snare2_HitSN_v5_rr1_Mid.wav",
+  "instrument": "drum",
+  "root": 38,
+  "cents": 0,
+  "trim": 0.0085,
+  "sha256": "6ec8445cb207df8f1178d8c3894f47969fd53fb2b81c404317e466de4598dc3e"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Claps/Clap_rr1.wav",
+  "instrument": "drum",
+  "root": 39,
+  "cents": 0,
+  "trim": 0.0005,
+  "sha256": "4c9f3fe4a34733b9be6ed9ce5e5aad48b19c1029ae9c6dd1b96294a847539e3f"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Hi-Hat%20Cymbal/HiHat_HitC_v3_rr1_Mid.wav",
+  "instrument": "drum",
+  "root": 42,
+  "cents": 0,
+  "trim": 0.0077,
+  "sha256": "b65ca06ea4f8b5209fc8d98912094be1212911f21e01bd949cc9960db049d37c"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Membranophones/Struck%20Membranophones/Tom%202/Stick/TomL_HitS_v3_rr1_Mid.wav",
+  "instrument": "drum",
+  "root": 45,
+  "cents": 0,
+  "trim": 0.0102,
+  "sha256": "bdc312f2f4c799cb43319a7aa0e664bf6194c6f8b14151051b375968df55eab4"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Hi-Hat%20Cymbal/HiHat_HitO_rr1_Mid.wav",
+  "instrument": "drum",
+  "root": 46,
+  "cents": 0,
+  "trim": 0.0084,
+  "sha256": "fa492ec14cc6924b43ad5fcf9e9a0f406d926998835bde2eb5847cd15ad25be7"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Membranophones/Struck%20Membranophones/Tom%201/Stick/TomH_HitS_v3_rr1_Mid.wav",
+  "instrument": "drum",
+  "root": 48,
+  "cents": 0,
+  "trim": 0.0102,
+  "sha256": "40bd5cf904ed20eb8e7bba6298e356b66cedd313b4f459c5a5884c054bf447a4"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Clash%20Cymbals%201/cymbal_crash1_mf1.wav",
+  "instrument": "drum",
+  "root": 49,
+  "cents": 0,
+  "trim": 0.002,
+  "sha256": "3b4a6ed42627eedca39f6480e9825dedeaab538197fc734f85be13ba655aa6aa"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_A3_f.wav",
+  "instrument": "violin",
+  "root": 57,
+  "cents": 2,
+  "trim": 0.0001,
+  "sha256": "76934f3a85e4ba3b6518132c2fe6effa340c33fbb02f94e88c60b00073dc722f"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_A4_f.wav",
+  "instrument": "violin",
+  "root": 69,
+  "cents": 16,
+  "trim": 0.0122,
+  "sha256": "19e5374658351508a9e2c929e871a43caff41e62d5e3363ead6f88428a9ab863"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_A5_f.wav",
+  "instrument": "violin",
+  "root": 81,
+  "cents": -6,
+  "trim": 0.0006,
+  "sha256": "0558d79d23db55c710e664e6283b62619f5a582ce261a5c082700a0d01536627"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_C4_f.wav",
+  "instrument": "violin",
+  "root": 60,
+  "cents": -2,
+  "trim": 0.0005,
+  "sha256": "4169605b51a72454f11bc2c34efc66c1d9993fd2b7d5f097a025ef9d3a2dbdfa"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_C5_f.wav",
+  "instrument": "violin",
+  "root": 72,
+  "cents": 0,
+  "trim": 0.0009,
+  "sha256": "af72f852ef2892233699851dacf5f8d97d446822d8eb4ce9e0ec27d5a721b118"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_C6_f.wav",
+  "instrument": "violin",
+  "root": 84,
+  "cents": -20,
+  "trim": 0.0002,
+  "sha256": "7ec8e0c2dde75282a4aaacccc713c84faa3e84daa9cf43df45ffc0e209964d46"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_E4_f.wav",
+  "instrument": "violin",
+  "root": 64,
+  "cents": 2,
+  "trim": 0.0002,
+  "sha256": "418512905f3294a23cf999f0587bf8e04d60192fe317ea8c80c150a85670eda2"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_E5_f.wav",
+  "instrument": "violin",
+  "root": 76,
+  "cents": 26,
+  "trim": 0.0002,
+  "sha256": "5c278e263fd59650190fc58294945cd291906eb1abd8293f728a96a878d1d478"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_G3_f.wav",
+  "instrument": "violin",
+  "root": 55,
+  "cents": 0,
+  "trim": 0.0001,
+  "sha256": "80bae3776b0ccd3d4774f47429e829c7764f5fe6061ff844a8affc6ac68b7899"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_G4_f.wav",
+  "instrument": "violin",
+  "root": 67,
+  "cents": 8,
+  "trim": 0.0002,
+  "sha256": "14e3ea3d5172722d4d2686bae5da3d603800a7a474fa295d98275a9410913822"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_G5_f.wav",
+  "instrument": "violin",
+  "root": 79,
+  "cents": 2,
+  "trim": 0.0003,
+  "sha256": "b5bb27541d6187e6eeb20baf50625ca35fc9d44c7f113936a9369bc7ce490a68"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_A2_v1_1.wav",
+  "instrument": "cello",
+  "root": 57,
+  "cents": -4,
+  "trim": 0.0518,
+  "sha256": "c97a003184fdcb153d6b6c0bae8d82a90592a1b04b06bd7caaeda8b9776d5284"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_B1_v1_1.wav",
+  "instrument": "cello",
+  "root": 47,
+  "cents": 2,
+  "trim": 0.1872,
+  "sha256": "4f95c087c4b8d87ee591e9d39c3c9caf085c6f1b9125eac3ca9e4e637da628ee"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_B3_v1_1.wav",
+  "instrument": "cello",
+  "root": 71,
+  "cents": -4,
+  "trim": 0.0408,
+  "sha256": "bd25d66c1c4e73f5827bf3b931244e51ec8388594d8004529a762be81258097f"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_C1_v1_1.wav",
+  "instrument": "cello",
+  "root": 36,
+  "cents": -2,
+  "trim": 0.1041,
+  "sha256": "abdcea431f384e135c469b0f3e4ac2a437f282f521dc5bcbe22abc221536e8de"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_C3_v1_1.wav",
+  "instrument": "cello",
+  "root": 60,
+  "cents": 0,
+  "trim": 0.0637,
+  "sha256": "a614ee7ca821b44660236e47b89620cf914ec6ad27a99bc0d9764f47dbe512e1"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_D2_v1_1.wav",
+  "instrument": "cello",
+  "root": 50,
+  "cents": 6,
+  "trim": 0.0491,
+  "sha256": "e8640dec9febc6e39fcf06b19d2c95a85d5ff8c38f13c9879e69f551eaf38ab8"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_D4_v1_1.wav",
+  "instrument": "cello",
+  "root": 74,
+  "cents": -4,
+  "trim": 0.1603,
+  "sha256": "b4aa3a7fec1f0e783fa560f493868c17045feb271738e3d6834d1b00594b1c38"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_E1_v1_1.wav",
+  "instrument": "cello",
+  "root": 40,
+  "cents": -4,
+  "trim": 0.0378,
+  "sha256": "de31a61b02d4e1d5a79b8bc432b0f35fe2e434290ad34402cc0f2dd7dc278cde"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_E3_v1_1.wav",
+  "instrument": "cello",
+  "root": 64,
+  "cents": 2,
+  "trim": 0.0257,
+  "sha256": "d2f961e30bf64021cf4acbd88e0e7a1fd1840943ae78c62a711bcce3d109216e"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_F2_v1_1.wav",
+  "instrument": "cello",
+  "root": 53,
+  "cents": 6,
+  "trim": 0.1767,
+  "sha256": "162054eab4ba118924f8f8986cf1b17ccfd65211d1945743ffbae30b4953f901"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_G1_v1_1.wav",
+  "instrument": "cello",
+  "root": 43,
+  "cents": 0,
+  "trim": 0.1399,
+  "sha256": "9e5d24e8e28d6c7f650f9bb2b33d43c13e341a8bd33124c64e23881378b181ba"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_G3_v1_1.wav",
+  "instrument": "cello",
+  "root": 67,
+  "cents": 2,
+  "trim": 0.0235,
+  "sha256": "8d658346b8d2054fd534b3222b5d7a23196d22a83a68c3a04ffb76b21853a3db"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_A%232_v1_rr1_sum.wav",
+  "instrument": "clarinet",
+  "root": 58,
+  "cents": 4,
+  "trim": 0.071,
+  "sha256": "f4e51e4addda4e87e84b0a57b1de21cb447adff0a2c1aa5c71b5d3ef5618a93e"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_A%233_v1_rr1_sum.wav",
+  "instrument": "clarinet",
+  "root": 70,
+  "cents": 4,
+  "trim": 0.1491,
+  "sha256": "c314aa26ec148ffa30afe988d7f4f178941a38ca401f487ea2633ce635e78d3f"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_D2_v1_rr1_sum.wav",
+  "instrument": "clarinet",
+  "root": 50,
+  "cents": 2,
+  "trim": 0.0753,
+  "sha256": "359344f125ee42ea30b1143ef7ad3ea0d8a19f871d400a07bf784bd691b1a72a"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_D3_v1_rr1_sum.wav",
+  "instrument": "clarinet",
+  "root": 62,
+  "cents": 4,
+  "trim": 0.1218,
+  "sha256": "74ba0ec6cb0698f314b07cee2f63cd309d5fd30db262d10d1f69e6aec9cd5896"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_D4_v1_rr1_sum.wav",
+  "instrument": "clarinet",
+  "root": 74,
+  "cents": 2,
+  "trim": 0.2436,
+  "sha256": "61ff877d4b500c2e1b6b51f693cd1ea8df05c7473c2ea458a207b1450495e430"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_F2_v1_rr1_sum.wav",
+  "instrument": "clarinet",
+  "root": 53,
+  "cents": 2,
+  "trim": 0.0618,
+  "sha256": "008d2f0894c90e912f8315639ff8ed2687454195be14054e5fadee8e0db3b559"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_F3_v1_rr1_sum.wav",
+  "instrument": "clarinet",
+  "root": 65,
+  "cents": 0,
+  "trim": 0.0775,
+  "sha256": "0677787afa8d1fdc99e267a1518a49dacf3f1899dc27239c1fbe93568fda2222"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_F4_v1_rr1_sum.wav",
+  "instrument": "clarinet",
+  "root": 77,
+  "cents": 2,
+  "trim": 0.1142,
+  "sha256": "e7b54b1ac626a6c54db3fa320a38acd3f099c33c936fca0d82259f9f9641e4f3"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/F%20Horn/sus/MOHorn_sus_A%231_v1_1.wav",
+  "instrument": "horn",
+  "root": 46,
+  "cents": 2,
+  "trim": 0.0003,
+  "sha256": "134f9c522ea928e5bfebb49c649b5eeb809075f1b9f42ac6b984f16ff7457fec"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/F%20Horn/sus/MOHorn_sus_A2_v1_1.wav",
+  "instrument": "horn",
+  "root": 57,
+  "cents": -6,
+  "trim": 0.0374,
+  "sha256": "897ffa7cfdf4e0413e4c80e7fa935f28e0a0971691e112f1516c6102da61809f"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/F%20Horn/sus/MOHorn_sus_C3_v1_1.wav",
+  "instrument": "horn",
+  "root": 60,
+  "cents": 0,
+  "trim": 0.1029,
+  "sha256": "d96bc1821e46352e620fc0e3eaa9bbc415824e0f84f19aac6373c54c6aaa34da"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/F%20Horn/sus/MOHorn_sus_D2_v1_1.wav",
+  "instrument": "horn",
+  "root": 50,
+  "cents": 2,
+  "trim": 0.1071,
+  "sha256": "c8a320cff7c6d19f7089c374e3041b1cbbc73718ba9de37149a82a1117866015"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/F%20Horn/sus/MOHorn_sus_D4_v1_1.wav",
+  "instrument": "horn",
+  "root": 74,
+  "cents": 0,
+  "trim": 0.016,
+  "sha256": "2866520e737f3826ee9f53693f148109a9cc2d2e54235db0b92f78b2c100b8f7"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/F%20Horn/sus/MOHorn_sus_F2_v1_1.wav",
+  "instrument": "horn",
+  "root": 53,
+  "cents": -4,
+  "trim": 0.0013,
+  "sha256": "d3dcfb6c90cb76954887eb56a85041d5e758bad21234ec0ed11e476d6f05352b"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/F%20Horn/sus/MOHorn_sus_F4_v1_1.wav",
+  "instrument": "horn",
+  "root": 77,
+  "cents": 0,
+  "trim": 0.1196,
+  "sha256": "580b2e57aa42f5fd6e4ecb65dcb79f01dfe510e98ddc2bea0a77fca1cba8d424"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Flute/susNV/LDFlute_susNV_A3_v1_1.wav",
+  "instrument": "flute",
+  "root": 69,
+  "cents": 0,
+  "trim": 0.0462,
+  "sha256": "6fc8d707afddfaaf3003551b95a83b52f514adbe488bfea1c8c5250080a07278"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Flute/susNV/LDFlute_susNV_A4_v1_1.wav",
+  "instrument": "flute",
+  "root": 81,
+  "cents": 0,
+  "trim": 0.0902,
+  "sha256": "c8fd15bb561dbdac6d35ffd9c5e49413131d96f8948d5bdf03d4a03fa344c5c0"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Flute/susNV/LDFlute_susNV_C3_v1_1.wav",
+  "instrument": "flute",
+  "root": 60,
+  "cents": -4,
+  "trim": 0.0316,
+  "sha256": "4f221909317e257e4d0bc49f10479643c80cb213a0486455c1bdc1d6ed13a450"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Flute/susNV/LDFlute_susNV_C4_v1_1.wav",
+  "instrument": "flute",
+  "root": 72,
+  "cents": 0,
+  "trim": 0.0583,
+  "sha256": "105a6dbced98de7ae04a317bdd3ba1a5c6b90dc94034439b68cce6635e2781df"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Flute/susNV/LDFlute_susNV_C5_v1_1.wav",
+  "instrument": "flute",
+  "root": 84,
+  "cents": 0,
+  "trim": 0.0978,
+  "sha256": "46a335b804c9b2f081efa8e6c695f155d05b3700c69bf73950cc9cb40ed53d41"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Flute/susNV/LDFlute_susNV_E3_v1_1.wav",
+  "instrument": "flute",
+  "root": 64,
+  "cents": -2,
+  "trim": 0.0815,
+  "sha256": "87c667c2af888ed86dff87f2452248de3e3d958fc93848a4426b7c16f85f09da"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Flute/susNV/LDFlute_susNV_E4_v1_1.wav",
+  "instrument": "flute",
+  "root": 76,
+  "cents": 0,
+  "trim": 0.0775,
+  "sha256": "b609d37fb577e2a0f64f20800fba4bed067151375349bf713c0d4e803f862580"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_A%233_v1_rr1.wav",
+  "instrument": "brass",
+  "root": 70,
+  "cents": 0,
+  "trim": 0.0068,
+  "sha256": "0a432ceeddcecea962e2e0ebb5c3e80be3d3f251d38c5d4ddc0df4089e97351b"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_A2_v1_rr1.wav",
+  "instrument": "brass",
+  "root": 57,
+  "cents": -2,
+  "trim": 0.001,
+  "sha256": "151613515233cb0ac29daba9c9c0db443e2e19465285d50967c66824b5ccdba9"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_A4_v1_rr1.wav",
+  "instrument": "brass",
+  "root": 81,
+  "cents": -2,
+  "trim": 0.0028,
+  "sha256": "f720df13ae0eef9889692283a4ea9033ef4d4826ded3f47dbe81a0dd2585a3cf"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_C3_v1_rr1.wav",
+  "instrument": "brass",
+  "root": 60,
+  "cents": -2,
+  "trim": 0.0103,
+  "sha256": "fc49adedf0922c42583145eedd7ba4707cf97a92fb446b73bf160003190efebe"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_D%233_v1_rr1.wav",
+  "instrument": "brass",
+  "root": 63,
+  "cents": 2,
+  "trim": 0.0089,
+  "sha256": "360a5b80fcb79e0ebe95b993eaaf031a47c1a5fbf9a235eb2c359ceb9796765d"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_D4_v1_rr1.wav",
+  "instrument": "brass",
+  "root": 74,
+  "cents": 0,
+  "trim": 0.0064,
+  "sha256": "fa4a3f77ead22cb58afdaa1732b9b6c8ec6033708ae339df6446a56c1b7cc8e9"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_F4_v1_rr1.wav",
+  "instrument": "brass",
+  "root": 77,
+  "cents": -2,
+  "trim": 0.0007,
+  "sha256": "81954b71f23a9ebe3ea02c7c9c6cfb68a3904a965bc916bc27f061e643604992"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_G3_v1_rr1.wav",
+  "instrument": "brass",
+  "root": 67,
+  "cents": 8,
+  "trim": 0.0015,
+  "sha256": "949446498df4e1402f00023c91bd45c3b9a793ce8076a871b800e76ce144d4fa"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_A3_v2_1.wav",
+  "instrument": "viola",
+  "root": 69,
+  "cents": 6,
+  "trim": 0.067,
+  "sha256": "35984c7bfffe781d8e33bee045f66427a827794ff5c53c3d3bb82baeee3272dd"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_B2_v2_1.wav",
+  "instrument": "viola",
+  "root": 59,
+  "cents": 2,
+  "trim": 0.0038,
+  "sha256": "edc77038a83f47cf49296c0009fdac23cb5ade3133a2beabd0d2d1f591ccf3cb"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_C2_v2_1.wav",
+  "instrument": "viola",
+  "root": 48,
+  "cents": 0,
+  "trim": 0.0253,
+  "sha256": "09db4ed2c8eda02d1f6a27258a2292b56e65e94ecc0337265bbbac5d9978dc92"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_C4_v2_1.wav",
+  "instrument": "viola",
+  "root": 72,
+  "cents": -4,
+  "trim": 0.0159,
+  "sha256": "81e1ef9109a1434974092c0165ffee44918b2553fd4afeeee42b91b8007ad263"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_D2_v2_1.wav",
+  "instrument": "viola",
+  "root": 50,
+  "cents": 0,
+  "trim": 0.0042,
+  "sha256": "d3bf192cc03925a4da5ee626763287f85aad1dc498578abf612a97eb548736eb"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_D3_v2_1.wav",
+  "instrument": "viola",
+  "root": 62,
+  "cents": 0,
+  "trim": 0.039,
+  "sha256": "f941028c5d5e854b4391669056f0f639799f80ac7c8da3939c7788b1a394d16c"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_E2_v2_1.wav",
+  "instrument": "viola",
+  "root": 52,
+  "cents": 2,
+  "trim": 0.0063,
+  "sha256": "bb31bed6936b5c855fceb94d829e2d3a0492f9af4ad7a2cee57e783719710ceb"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_E4_v2_1.wav",
+  "instrument": "viola",
+  "root": 76,
+  "cents": 6,
+  "trim": 0.0033,
+  "sha256": "29899afd4513761c3f1e3a4cc56f5c11cdb4de2b204f9f1467946327362e4bd7"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_F3_v2_1.wav",
+  "instrument": "viola",
+  "root": 65,
+  "cents": -2,
+  "trim": 0.0084,
+  "sha256": "d281171e60b852451deecce57a6f5e9b623eea9632916336324c52c4ada6c750"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_G2_v2_1.wav",
+  "instrument": "viola",
+  "root": 55,
+  "cents": -8,
+  "trim": 0.0289,
+  "sha256": "e3552ebd2d1ac5d089cd2424d31ea88be8d887643311cb23abf5b416838ce2ba"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_G4_v2_1.wav",
+  "instrument": "viola",
+  "root": 79,
+  "cents": 4,
+  "trim": 0.0096,
+  "sha256": "b09b8338945b814b9ce6dd8980a49323d10e55f89f1c4dcf6d58b04cd672d99c"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Oboe/Sus/Oboe_Sus_A%232_v1_Main.wav",
+  "instrument": "oboe",
+  "root": 58,
+  "cents": 2,
+  "trim": 0.0003,
+  "sha256": "6f943c1e5d87d6782e9ff12e4b79c6cae9a396ffa1def8d10d975adfe6050df2"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Oboe/Sus/Oboe_Sus_A%233_v1_Main.wav",
+  "instrument": "oboe",
+  "root": 70,
+  "cents": -2,
+  "trim": 0.0002,
+  "sha256": "07a36bd18290315aee1a98221c4d40935f1d926c85ba6f29017e59f7b450444a"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Oboe/Sus/Oboe_Sus_D3_v1_Main.wav",
+  "instrument": "oboe",
+  "root": 62,
+  "cents": 0,
+  "trim": 0.005,
+  "sha256": "a9ebaf19502bde43fe8409debddf8d326c0843980598f978e521ce3526750350"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Oboe/Sus/Oboe_Sus_D4_v1_Main.wav",
+  "instrument": "oboe",
+  "root": 74,
+  "cents": 0,
+  "trim": 0.0002,
+  "sha256": "cbc9cdf1b6ca5765ec67918cd4a19669f792f9c6f755837ab807d3b8e0f3dfa9"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Oboe/Sus/Oboe_Sus_F3_v1_Main.wav",
+  "instrument": "oboe",
+  "root": 65,
+  "cents": -2,
+  "trim": 0.0207,
+  "sha256": "cae24d6d4c5733067dca85203c2cec5c2eaabfcb210e3a71d9e88b5810fef9f0"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Oboe/Sus/Oboe_Sus_F4_v1_Main.wav",
+  "instrument": "oboe",
+  "root": 77,
+  "cents": 2,
+  "trim": 0.0205,
+  "sha256": "e4d1bf4166f77f42ad1f113f23c758db109e860c4764d5dd19705c70917a7c43"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusNV/BKCtbss_SusNV_A%230_v1_rr1.wav",
+  "instrument": "upright",
+  "root": 34,
+  "cents": 0,
+  "trim": 0.0116,
+  "sha256": "b3800588b7aeff8f0c81998bdc4bfe47b3fc3e621f166de3df68f614a9f53afd"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusNV/BKCtbss_SusNV_A1_v1_rr1.wav",
+  "instrument": "upright",
+  "root": 45,
+  "cents": 0,
+  "trim": 0.0494,
+  "sha256": "06057880075d08c3f5a9df78bb7ec07f4cd41bd26e09a69f7a2e92cc66f308d9"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusNV/BKCtbss_SusNV_B2_v1_rr1.wav",
+  "instrument": "upright",
+  "root": 59,
+  "cents": 0,
+  "trim": 0.0816,
+  "sha256": "75e9119ac1c1e0d60fdd28ae88c3628a40a21d4ef91731cbd890b0cd29b08ce0"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusNV/BKCtbss_SusNV_C%232_v1_rr1.wav",
+  "instrument": "upright",
+  "root": 49,
+  "cents": 2,
+  "trim": 0.0052,
+  "sha256": "2bbc1f013bf4725dc45dde12d1a83c71bf6681920824932059799c1d4c7e1a4b"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusNV/BKCtbss_SusNV_C1_v1_rr1.wav",
+  "instrument": "upright",
+  "root": 36,
+  "cents": 2,
+  "trim": 0.0015,
+  "sha256": "c930941735e707b109878f4734110412ebe26b983c2b3e300510175aedf5e61c"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusNV/BKCtbss_SusNV_D1_v1_rr1.wav",
+  "instrument": "upright",
+  "root": 38,
+  "cents": 0,
+  "trim": 0.0023,
+  "sha256": "d07634bec7bb0d736375bfb0c514f3d7586d9a625c4f56f4936556e247b33812"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusNV/BKCtbss_SusNV_E0_v1_rr1.wav",
+  "instrument": "upright",
+  "root": 28,
+  "cents": 0,
+  "trim": 0.0005,
+  "sha256": "b510c6c2eb4fb0acba5eaaaa703ebe19025cad3749f645c41f883e4217b338fa"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusNV/BKCtbss_SusNV_E1_v1_rr1.wav",
+  "instrument": "upright",
+  "root": 40,
+  "cents": 0,
+  "trim": 0.045,
+  "sha256": "90428ce30d89c2eab94187a2d2c589758bc7027b8f0c8d3e2cce165972f60e21"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusNV/BKCtbss_SusNV_E2_v1_rr1.wav",
+  "instrument": "upright",
+  "root": 52,
+  "cents": 0,
+  "trim": 0.0009,
+  "sha256": "1b9d36042135c2eda513881612fb550a1b2669caddf70a7a514caeb4725fbbf2"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusNV/BKCtbss_SusNV_F%230_v1_rr1.wav",
+  "instrument": "upright",
+  "root": 30,
+  "cents": -8,
+  "trim": 0.0056,
+  "sha256": "416f46ccdf1c27cc15767c1f1053a2246a690e8e1b150fc8f08da4548e7f2ca4"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusNV/BKCtbss_SusNV_F%231_v1_rr1.wav",
+  "instrument": "upright",
+  "root": 42,
+  "cents": 0,
+  "trim": 0.003,
+  "sha256": "a678ba2e2399b7da502628962575e904127d5f5a2a68a6ab6c4237c7281dee4b"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusNV/BKCtbss_SusNV_G%231_v1_rr1.wav",
+  "instrument": "upright",
+  "root": 44,
+  "cents": 0,
+  "trim": 0.0334,
+  "sha256": "c7adf9c807d5425e3ce88246a5ad716fdfa573b6b1185540052a5b5cf8118ac8"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusNV/BKCtbss_SusNV_G%232_v1_rr1.wav",
+  "instrument": "upright",
+  "root": 56,
+  "cents": 0,
+  "trim": 0.0224,
+  "sha256": "cfa576d12284ab9fad6e6f300cd2bd682a80b331673105c1b5d208f04230460d"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/SusNV/BKCtbss_SusNV_G0_v1_rr1.wav",
+  "instrument": "upright",
+  "root": 31,
+  "cents": 0,
+  "trim": 0.0007,
+  "sha256": "d363b0e026cae6e86dcb60e353672fbec2f1bab9e8ee4c95903d9fa83fd47606"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_A%230_v1_rr1.wav",
+  "instrument": "pizz",
+  "root": 34,
+  "cents": 2,
+  "trim": 0.0038,
+  "sha256": "c172382a1c8db63d1893e909da3c0f7f96a60371dce0cfe712e64fd622066fbe"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_A1_v1_rr1.wav",
+  "instrument": "pizz",
+  "root": 45,
+  "cents": 18,
+  "trim": 0.0006,
+  "sha256": "c88e632ac4f716d4e85112d6ea5bbe2d27d67019296787c25d27178a9e5f18ac"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_B2_v1_rr1.wav",
+  "instrument": "pizz",
+  "root": 59,
+  "cents": -12,
+  "trim": 0.0018,
+  "sha256": "58d70398829e87b9bd3b43fb3d384d9bc3e0aa9bfe70175ec2f4e7a914226c8b"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_C%232_v1_rr1.wav",
+  "instrument": "pizz",
+  "root": 49,
+  "cents": 6,
+  "trim": 0.0032,
+  "sha256": "41804fc70cf82bd1c475611e315b14b1adf5effbd3369028302a681b54064b3f"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_C1_v1_rr1.wav",
+  "instrument": "pizz",
+  "root": 36,
+  "cents": 8,
+  "trim": 0.0031,
+  "sha256": "5591160a867b21ba193d601390c9e1f35ec8d5deb0de686a410d25a98a103b06"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_D1_v1_rr1.wav",
+  "instrument": "pizz",
+  "root": 38,
+  "cents": 8,
+  "trim": 0.0032,
+  "sha256": "c4db29ae6949cb6c0d24201bb444c1d5b3806505bae47785cb199f5f0f4f02d2"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_E0_v1_rr1.wav",
+  "instrument": "pizz",
+  "root": 28,
+  "cents": 0,
+  "trim": 0,
+  "sha256": "7901d4aa056d2a6057a264ce98fc9e66a7ce48575d077a30f14083aa798cd188"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_E1_v1_rr1.wav",
+  "instrument": "pizz",
+  "root": 40,
+  "cents": -12,
+  "trim": 0.0002,
+  "sha256": "818fd3e7cc5200774333fc5dbb37e021ed0f155918cafe129acc0e90d37f9d49"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_E2_v1_rr1.wav",
+  "instrument": "pizz",
+  "root": 52,
+  "cents": 2,
+  "trim": 0.002,
+  "sha256": "b5c3dd4943ea9a3f1aa23ed07c827ec8851e28a7254bab7811b706c09fceb231"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_F%230_v1_rr1.wav",
+  "instrument": "pizz",
+  "root": 30,
+  "cents": -4,
+  "trim": 0.0007,
+  "sha256": "8d1337d6ba2b8e65e52d0623df7afa66b4b8d1863116cc6f798f629b7e27634b"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_F%231_v1_rr1.wav",
+  "instrument": "pizz",
+  "root": 42,
+  "cents": -4,
+  "trim": 0.0018,
+  "sha256": "6f91a2747ce3cea061c670f7bf5dc8611eef1c3af8d6e2dca75b6dac5a65bfc6"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_G%231_v1_rr1.wav",
+  "instrument": "pizz",
+  "root": 44,
+  "cents": 0,
+  "trim": 0.0014,
+  "sha256": "bf377a41759c17794901957edc89ff48fb405f98879549916d9b228492f7f8d1"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_G%232_v1_rr1.wav",
+  "instrument": "pizz",
+  "root": 56,
+  "cents": -18,
+  "trim": 0.0007,
+  "sha256": "f5d495c2184e6dacec7783719fbe3f6c1254995abb95ccf307026ef3dd7d5439"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_G0_v1_rr1.wav",
+  "instrument": "pizz",
+  "root": 31,
+  "cents": -8,
+  "trim": 0.0001,
+  "sha256": "6c8ed06c816b2aee6443a3df4d8c24dd05d1e6fa72595d47b0e3755cd251e60f"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_A3_v1.wav",
+  "instrument": "pad",
+  "root": 69,
+  "cents": -6,
+  "trim": 0.1926,
+  "sha256": "72817a53dfd2eb61eca94658c14e1cab6017629ca2f27bab8e394c6675bfaad7"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_B4_v1.wav",
+  "instrument": "pad",
+  "root": 83,
+  "cents": 6,
+  "trim": 0.1705,
+  "sha256": "ec4cea41ac77f251bf5f4158fe9cbeeae13755e3785106e505808de18fdddc0d"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_C4_v1.wav",
+  "instrument": "pad",
+  "root": 72,
+  "cents": 4,
+  "trim": 0.1185,
+  "sha256": "c07edd5b2119fa1da2207aba996961b50dd616f69bbcf2300ab271bc6c16239f"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_D3_v1.wav",
+  "instrument": "pad",
+  "root": 62,
+  "cents": 2,
+  "trim": 0.1199,
+  "sha256": "583e660bc5daa4e094aef5fc014fbb92751040be8741ed7a16847306a1fe0a99"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_E4_v1.wav",
+  "instrument": "pad",
+  "root": 76,
+  "cents": 2,
+  "trim": 0.046,
+  "sha256": "787fb4bcfb47d5c88ee1573c8db15f32d345386301be4a8eea6a825847413ae2"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_F%233_v1.wav",
+  "instrument": "pad",
+  "root": 66,
+  "cents": -6,
+  "trim": 0.0801,
+  "sha256": "8dc13d197373f0d1fe1b0744de57796800bde372906d3667398c55d473a383ea"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_G2_v1.wav",
+  "instrument": "pad",
+  "root": 55,
+  "cents": -2,
+  "trim": 0.0342,
+  "sha256": "feb96c5064fbef43087c495d61a9cab9f70ff1be5b22905147c1f86d5f89547c"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_G4_v1.wav",
+  "instrument": "pad",
+  "root": 79,
+  "cents": 6,
+  "trim": 0.0919,
+  "sha256": "ed2a89cf254432d2af073699fa43ebfa16cfbc5552c7fc964a184fc434eaaa39"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sfzinstruments/legato_vocal_tutorial/fac6461ee4c7f498b23246eced644616fa58d2ec/Samples/vowel_sustain/a/vowel_a_a3.wav",
+  "instrument": "vocal",
+  "root": 45,
+  "cents": -16,
+  "trim": 0.0027,
+  "sha256": "17a8c4b561172596cc198014e8a5f5cd60f4f9351fa047ed8486f1e2884d9c16"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sfzinstruments/legato_vocal_tutorial/fac6461ee4c7f498b23246eced644616fa58d2ec/Samples/vowel_sustain/a/vowel_a_c4.wav",
+  "instrument": "vocal",
+  "root": 48,
+  "cents": -8,
+  "trim": 0.0058,
+  "sha256": "4e04e8c922b48999a247a7f98974fe4f8fb329a74f7a0b5b45b3e4fc06b15dea"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sfzinstruments/legato_vocal_tutorial/fac6461ee4c7f498b23246eced644616fa58d2ec/Samples/vowel_sustain/a/vowel_a_e4.wav",
+  "instrument": "vocal",
+  "root": 52,
+  "cents": -58,
+  "trim": 0.0028,
+  "sha256": "45d1a6699d2e7f8eea7bfb497bbfefe3fe533a04049d59046457a16817ed3de3"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sfzinstruments/legato_vocal_tutorial/fac6461ee4c7f498b23246eced644616fa58d2ec/Samples/vowel_sustain/a/vowel_a_eb4.wav",
+  "instrument": "vocal",
+  "root": 51,
+  "cents": -40,
+  "trim": 0.0132,
+  "sha256": "6e79c94d094d25a97c5f91d1fd2daea0eb54ac29ee034c728166ec769343c2b5"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sfzinstruments/legato_vocal_tutorial/fac6461ee4c7f498b23246eced644616fa58d2ec/Samples/vowel_sustain/a/vowel_a_g4.wav",
+  "instrument": "vocal",
+  "root": 55,
+  "cents": -30,
+  "trim": 0.0016,
+  "sha256": "9e6812707659b3276b7508d094f70615ad336da7afea6d2e6f466d2079ad2410"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sfzinstruments/legato_vocal_tutorial/fac6461ee4c7f498b23246eced644616fa58d2ec/Samples/vowel_sustain/a/vowel_a_gb4.wav",
+  "instrument": "vocal",
+  "root": 54,
+  "cents": -40,
+  "trim": 0.006,
+  "sha256": "29fa573433d5be6c9575096f1e2b20a5c349def14867bfbae3a6199c71145879"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.shinyguitar/57243cca85277dbcc120ce17c6178032f93c80f3/Samples/acoustic/mute_strings3_rr1_1.wav",
+  "instrument": "guitarHit",
+  "root": 38,
+  "cents": 0,
+  "trim": 0,
+  "sha256": "3a892d8b76088321221eaf90481f03afed35320e40b20ff0df222619af386219"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Pizz/LLVln_Pizz_A3_f_RR1.wav",
+  "instrument": "pluck",
+  "root": 57,
+  "cents": -4,
+  "trim": 0.0052,
+  "sha256": "8f400b390219271d04eb9fc0247493d92089f2ca982b9a23be682bec18b7972d"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Pizz/LLVln_Pizz_A4_f_RR1.wav",
+  "instrument": "pluck",
+  "root": 69,
+  "cents": -3,
+  "trim": 0.0008,
+  "sha256": "bf68ed22022538e70f6b04098a03a224dc0acb7b35334bce3af0b3196bc24455"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Pizz/LLVln_Pizz_A5_f_RR1.wav",
+  "instrument": "pluck",
+  "root": 81,
+  "cents": -6,
+  "trim": 0.0005,
+  "sha256": "3eba1cba37e7bb60a879474b070a4d2bf0af03d65bee9f5f45d013c67fe0e5ae"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Pizz/LLVln_Pizz_C4_f_RR1.wav",
+  "instrument": "pluck",
+  "root": 60,
+  "cents": -19,
+  "trim": 0.0116,
+  "sha256": "f2836918ed710f19d1e63a6884409f1c9138cdb525d6295d9cdb473f0d56be95"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Pizz/LLVln_Pizz_C5_f_RR1.wav",
+  "instrument": "pluck",
+  "root": 72,
+  "cents": -2,
+  "trim": 0.0011,
+  "sha256": "df52150f00c233e6d270d7c557d90e741ef856577571f3a875b2868a5047b6a0"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Pizz/LLVln_Pizz_E4_f_RR1.wav",
+  "instrument": "pluck",
+  "root": 64,
+  "cents": -15,
+  "trim": 0.0062,
+  "sha256": "96e609d2d3ad1d01f898763ee1554ce69416238d9b2c598a89f0fad2b710eab9"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Pizz/LLVln_Pizz_E5_f_RR1.wav",
+  "instrument": "pluck",
+  "root": 76,
+  "cents": 6,
+  "trim": 0.0008,
+  "sha256": "5704be5d372702464b44fecf10669c8181001ffc9ad29f63397f3634405d2f07"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Pizz/LLVln_Pizz_G3_f_RR1.wav",
+  "instrument": "pluck",
+  "root": 55,
+  "cents": -12,
+  "trim": 0.0177,
+  "sha256": "dc56b8193aaa29d9a0704aeee8672437a00bd12ec5e964e9a02765ead48fcdf6"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Pizz/LLVln_Pizz_G4_f_RR1.wav",
+  "instrument": "pluck",
+  "root": 67,
+  "cents": -10,
+  "trim": 0.0012,
+  "sha256": "006bd7c4ae323a1b2076895ca74350a3cd7e2c82acfef3fcb1fb1b6f601c40dd"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Pizz/LLVln_Pizz_G5_f_RR1.wav",
+  "instrument": "pluck",
+  "root": 79,
+  "cents": 4,
+  "trim": 0.0002,
+  "sha256": "855b7dfd084573bd84189a539ffd08ce05d701d7a2fcf7df7a87ce81e90af738"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/pizz/ViolaEns_pizz_C2_v2_rr1.wav",
+  "instrument": "pluck",
+  "root": 48,
+  "cents": -8,
+  "trim": 0.0024,
+  "sha256": "429885f184be27c2cd73859c38ff215330b2774a2b069ad592e3cf36a4344245"
+ },
+ {
+  "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/pizz/ViolaEns_pizz_E2_v2_rr1.wav",
+  "instrument": "pluck",
+  "root": 52,
+  "cents": -8,
+  "trim": 0.0007,
+  "sha256": "790ed29cf4f16ca6c5dad815db0aca303bda30d545eb2fd64f48525af821dd23"
+ },
+ {
+  "root": 60,
+  "from": 0.81,
+  "to": 2.5,
+  "center": 59.994,
+  "cents": -0.599,
+  "peak": 0.344,
+  "level": -18.04,
+  "stable": {
+   "start": 0.035,
+   "end": 1.545,
+   "n": 152,
+   "median": 60.003,
+   "low": 59.83,
+   "high": 60.136,
+   "sd": 6.813,
+   "q": 0.996,
+   "db": -18.001,
+   "dbSd": 0.347
+  },
+  "loop": {
+   "start": 0.035,
+   "end": 0.945,
+   "n": 92,
+   "median": 59.997,
+   "low": 59.833,
+   "high": 60.092,
+   "sd": 6.601,
+   "q": 0.996,
+   "db": -17.927,
+   "dbSd": 0.219
+  },
+  "length": 1.583,
+  "loopTime": 0.979,
+  "crossfade": 0.115,
+  "corr": 0.99,
+  "stepToP99": 0.139,
+  "change45ms": 0.049,
+  "source": "https://raw.githubusercontent.com/mblackman/vocalset-vowel-voicebanks/c48ab544e94e9788fec11be52b365026bb4a017c/source/vocalset/f4_long_straight_a.wav",
+  "sha256": "4491c79131c68b10ec77aacf015339c1fa8bb795d3810e4383adbf8aa2679e73",
+  "instrument": "vocal",
+  "singer": "VocalSet f4",
+  "license": "CC BY 4.0"
+ },
+ {
+  "root": 72,
+  "from": 4.56,
+  "to": 6.12,
+  "center": 72.025,
+  "cents": 2.505,
+  "peak": 0.269,
+  "level": -18.075,
+  "stable": {
+   "start": 0.035,
+   "end": 1.495,
+   "n": 147,
+   "median": 72.025,
+   "low": 71.879,
+   "high": 72.159,
+   "sd": 6.986,
+   "q": 0.999,
+   "db": -18.037,
+   "dbSd": 0.424
+  },
+  "loop": {
+   "start": 0.035,
+   "end": 0.795,
+   "n": 77,
+   "median": 72.04,
+   "low": 71.877,
+   "high": 72.158,
+   "sd": 7.7,
+   "q": 0.998,
+   "db": -17.812,
+   "dbSd": 0.246
+  },
+  "length": 1.532,
+  "loopTime": 0.834,
+  "crossfade": 0.115,
+  "corr": 0.989,
+  "stepToP99": 0.778,
+  "change45ms": 0.157,
+  "source": "https://raw.githubusercontent.com/mblackman/vocalset-vowel-voicebanks/c48ab544e94e9788fec11be52b365026bb4a017c/source/vocalset/f4_long_straight_a.wav",
+  "sha256": "4491c79131c68b10ec77aacf015339c1fa8bb795d3810e4383adbf8aa2679e73",
+  "instrument": "vocal",
+  "singer": "VocalSet f4",
+  "license": "CC BY 4.0"
+ },
+ {
+  "root": 77,
+  "from": 7.8,
+  "to": 9.27,
+  "center": 77.083,
+  "cents": 8.307,
+  "peak": 0.262,
+  "level": -18.195,
+  "stable": {
+   "start": 0.035,
+   "end": 1.225,
+   "n": 120,
+   "median": 77.075,
+   "low": 76.894,
+   "high": 77.307,
+   "sd": 9.446,
+   "q": 0.998,
+   "db": -18.15,
+   "dbSd": 0.524
+  },
+  "loop": {
+   "start": 0.035,
+   "end": 0.825,
+   "n": 80,
+   "median": 77.065,
+   "low": 76.893,
+   "high": 77.307,
+   "sd": 10.406,
+   "q": 0.998,
+   "db": -18.212,
+   "dbSd": 0.576
+  },
+  "length": 1.263,
+  "loopTime": 0.861,
+  "crossfade": 0.115,
+  "corr": 0.961,
+  "stepToP99": 0.764,
+  "change45ms": -0.334,
+  "source": "https://raw.githubusercontent.com/mblackman/vocalset-vowel-voicebanks/c48ab544e94e9788fec11be52b365026bb4a017c/source/vocalset/f4_long_straight_a.wav",
+  "sha256": "4491c79131c68b10ec77aacf015339c1fa8bb795d3810e4383adbf8aa2679e73",
+  "instrument": "vocal",
+  "singer": "VocalSet f4",
+  "license": "CC BY 4.0"
+ }
+]

@@ -1,0 +1,101 @@
+#lessonPage .pdStudio [hidden]{display:none!important}
+#lessonPage .pdStudio :is(.psBar,.v7Menu,.v7Form){display:flex;align-items:center;gap:6px 9px;flex-wrap:wrap;font-size:14px}
+#lessonPage .psBar,#lessonPage .v7{border:1px solid var(--line);border-radius:10px;background:var(--mist);padding:9px}
+#lessonPage .psBar>span:empty{display:none}
+#lessonPage .pdStudio :is(.psBar,.v7Form) label{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+#lessonPage .pdStudio :is(.psBar,.v7Form) select{max-width:100%;padding:4px 7px}
+#lessonPage .v7{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+#lessonPage .v7Menu b{margin-right:auto}
+#lessonPage .v7Tracks{display:grid;grid-template-columns:minmax(110px,28%) 1fr;gap:8px;border-block:1px solid var(--line);padding-block:7px;align-items:center}
+#lessonPage .v7Inspector{display:grid;font-size:14px}
+#lessonPage .v7Ruler{display:grid;grid-template-columns:repeat(4,1fr);font-size:12px}
+#lessonPage .pdStudio button.v7Part{width:100%;border-left:5px solid var(--green);text-align:left}
+#lessonPage .v7Grid{position:relative;min-height:100px;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/25% 100%,linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 33.33%,var(--paper);margin-top:6px}
+html.syCourse #lessonPage .pdStudio .v7Grid button{position:absolute;padding:3px;min-height:30px;border-radius:5px;font-size:14px}
+#lessonPage .v7 button:disabled{opacity:.48;cursor:default}
+#lessonPage .pdStudio .v7Grid .pdNow{outline:3px solid #df9423;outline-offset:-3px}
+#lessonPage .pdStudio .psBar input{max-width:13em}
+#lessonPage .pdStudio .psBar .psPart{border-left:4px solid var(--green)}
+#lessonPage .pdStudio[data-topic=L37] .pdFields{display:none}
+#lessonPage .pdStudio[data-topic=L37] .pdRoll{--row:26px}
+@media(min-width:961px) and (max-height:800px){
+ #lessonPage .pdStudio :is(.v7,.pdBody,.pdTracks){gap:5px}
+ #lessonPage .pdStudio .v7Grid{min-height:90px}
+ #lessonPage .pdStudio .v7Tracks{padding-block:4px}
+ #lessonPage .pdStudio .psBar{padding:4px 6px}
+}
+@container(max-width:510px){#lessonPage .v7Tracks{grid-template-columns:1fr}#lessonPage .v7Inspector{display:flex;gap:6px}}
+html.syCourse #lessonPage .keyStudy[data-topic=L37]{gap:4px}
+html.syCourse #lessonPage .keyStudy[data-topic=L37] .ivories{height:clamp(100px,14vh,138px)}
+html.syCourse #lessonPage .keyStudy[data-topic=L37] .pianoCase{padding-block:4px}
+#lessonPage .pdStudio[data-topic=L37]{gap:4px}
+#lessonPage .psMode{font-size:14px;max-width:60%;text-align:right}
+#lessonPage .pdStudio .pdHead span{overflow-wrap:anywhere}
+html.syCourse #lessonPage .syModes.psSingle{display:none!important}
+#lessonPage .pdStudio[data-topic=I16] .pdBody,#lessonPage .pdStudio[data-topic=X5] .pdBody,#lessonPage .pdStudio[data-topic=L37] .pdBody{gap:4px}
+html.syCourse #lessonPage .pdStudio:is([data-topic=I16],[data-topic=X5],[data-topic=L37]) .psBar{padding-block:4px}
+@media(min-width:961px) and (max-height:740px){
+ html.syCourse #lessonPage .pdStudio .v7Grid{min-height:76px}
+ html.syCourse #lessonPage .pdStudio .v7Grid button{min-height:24px}
+}
+html.syCourse #lessonPage .pdStudio[data-topic=L37] .pdBody>small{display:none}
+html.syCourse #lessonPage .pdStudio[data-topic=L37] .pdBody{display:flex;align-items:center;flex-wrap:wrap;gap:3px 10px}
+html.syCourse #lessonPage .pdStudio[data-topic=L37] .pdRoll{flex:1 0 100%;--row:24px}
+@media(min-width:961px) and (max-height:760px){
+ html.syCourse #lessonPage .pdStudio[data-topic=L37] .psBar>b,html.syCourse #lessonPage .keyStudy[data-topic=L37] .keyHint{display:none}
+ html.syCourse #lessonPage .pdStudio[data-topic=L37] .psBar{border:0;padding:0;background:none}
+ html.syCourse #lessonPage .pdStudio[data-topic=V08] .pdRoll{--row:23px}
+ html.syCourse #lessonPage .pdStudio[data-topic=V08] .psBar{padding-block:2px}
+}
+/* 041 V01 Add Track 教学模拟。固定轨道、版本和歌手的相对位置。 */
+html.syCourse #lessonPage .pdStudio .v7 .v7Form:not([hidden]){
+ display:grid;grid-template-columns:clamp(96px,23%,128px) minmax(0,1fr);gap:8px 12px;
+ align-items:end;min-width:0;padding-block:5px
+}
+html.syCourse #lessonPage .pdStudio .v7Form>label{
+ display:grid;grid-template-columns:minmax(0,1fr);min-width:0;max-width:100%;gap:4px;
+ line-height:1.35;text-align:left;font-size:14px;font-weight:600
+}
+html.syCourse #lessonPage .pdStudio .v7Form>label:first-of-type{
+ grid-column:1/-1;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:12px
+}
+html.syCourse #lessonPage .pdStudio .v7Form>label select{
+ box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:38px;
+ margin:0!important;padding:4px 8px;white-space:nowrap;text-overflow:ellipsis;font-size:15px;
+ border:1px solid var(--border);background:var(--paper);color:var(--text)
+}
+html.syCourse #lessonPage .pdStudio .v7Form>.pdMain{
+ grid-column:1/-1;justify-self:end;min-width:126px;min-height:38px;white-space:nowrap
+}
+html.syCourse[data-theme] #lessonPage .pdStudio .v7Form :is(select,button):disabled{
+ background:transparent!important;color:var(--sub)!important;opacity:.8;
+ border:1px dashed var(--sub);box-shadow:none;cursor:not-allowed
+}
+html.syCourse #lessonPage .v7Form :is(select,button):focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+html.syCourse #lessonPage .pdStudio .v7:has(.v7Form:not([hidden]) select:disabled)>small{color:var(--gold);font-weight:600}
+@container(max-width:510px){
+ html.syCourse #lessonPage .pdStudio .v7 .v7Form:not([hidden]){grid-template-columns:86px minmax(0,1fr);gap:6px 8px;padding:0}
+ html.syCourse #lessonPage .pdStudio .v7Form>label{font-size:13px}
+ html.syCourse #lessonPage .pdStudio .v7Form>label select{font-size:14px;padding-inline:5px;height:36px}
+ html.syCourse #lessonPage .pdStudio .v7Form>label:last-of-type select{font-size:13px;font-weight:500}
+ html.syCourse #lessonPage .pdStudio .v7Form>.pdMain{min-height:36px}
+}
+@media(max-height:720px){
+ html.syCourse #lessonPage .pdStudio .v7 .v7Form:not([hidden]){padding:0;row-gap:5px}
+ html.syCourse #lessonPage .pdStudio .v7{gap:5px}
+ html.syCourse #lessonPage .pdStudio .v7Tracks{padding-block:5px}
+}
+@media(max-height:720px){
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=read][data-page-id] .figBox:has(.pdStudio[data-topic=V01]){gap:4px!important;padding-block:7px}
+ html.syCourse #lessonPage .figBox:has(.pdStudio[data-topic=V01]) .lineInfo:empty{display:none}
+ html.syCourse #lessonPage .pdStudio .v7{padding-block:6px}
+ html.syCourse #lessonPage .pdStudio .v7 .v7Form:not([hidden]){row-gap:4px}
+ html.syCourse #lessonPage .pdStudio .v7 .v7Form :is(button,select){min-height:35px;height:35px}
+ html.syCourse #lessonPage .pdStudio .v7 .v7Form button:disabled,
+ html.syCourse #lessonPage .pdStudio .v7 .v7Form select:disabled{border:1px dashed var(--sub)!important}
+ html.syCourse #lessonPage .figBox:has(.pdStudio[data-topic=V01]) .syTransport{padding:4px;gap:4px}
+}
+@container(min-width:370px) and (max-width:510px){
+ html.syCourse #lessonPage .pdStudio .v7Tracks{grid-template-columns:120px minmax(0,1fr)}
+ html.syCourse #lessonPage .pdStudio .v7Inspector{display:grid;gap:1px;overflow-wrap:anywhere}
+}

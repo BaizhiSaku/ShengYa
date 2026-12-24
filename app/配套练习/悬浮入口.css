@@ -1,0 +1,27 @@
+/* 原页眉节点仍为课程提供音量、锚点与返回事件，仅在工具窗成功挂载后折叠。 */
+.syVoice{display:flex;align-items:center;flex-wrap:wrap;gap:7px 10px;margin:6px 0 13px;line-height:1.5;min-width:0}
+.syVoice small{font-size:13px;flex:1 1 130px;overflow-wrap:anywhere;color:var(--muted,var(--sub,currentColor))}
+.syVoice small:empty{display:none}
+.syVoice button{font-size:14px;font-weight:600;line-height:1.4;min-height:36px;border-radius:9px;padding:6px 13px;color:var(--green);background:var(--soft,var(--mist));border:1px solid var(--border,var(--line))}
+.syVoice .voiceAction{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.syVoice .voiceAction:before{content:"";display:inline-block;width:15px;height:17px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 24'%3E%3Cpath d='M6 6a4 4 0 0 1 8 0v5a4 4 0 0 1-8 0ZM3 10v1a7 7 0 0 0 14 0v-1M10 18v4M6 22h8' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.syVoice[data-state=recording] .voiceAction{background:#fac570;color:#382000;border-color:#d89a41}
+.syVoice[data-state=recording] .voiceAction:before{mask:none;width:10px;height:10px;border-radius:2px}
+.syVoice[data-state=ready] .voiceAction{color:var(--on);background:var(--green)}
+.syVoice button[hidden]{display:none!important}
+.syVoice textarea{width:100%}
+.voiceSettings h3{margin:0}.voiceSettings .between{margin-top:0}
+.voiceSettings .hint,.voiceQuestion .pre{overflow-wrap:anywhere;line-height:1.6}
+.voiceSettings input,.voiceSettings select{min-width:0;max-width:100%}
+.voiceQuestion textarea{min-height:88px;line-height:1.65}
+.voiceQuestion .pre:empty{display:none}
+html[data-sy-tools] body>header,html[data-sy-tools] body>main>header{display:none!important}
+html[data-sy-tools] body{padding-top:8px}
+html[data-sy-tools] .rail{top:12px}
+html[data-theme=dark]{background:#101b1c;filter:invert(.91) hue-rotate(180deg)}
+html[data-theme=dark] :is(img,video,canvas,#sy-toolbox){filter:invert(1) hue-rotate(180deg)}
+html[data-theme=dark] #sy-toolbox{color-scheme:dark}
+html[data-sy-tools] #parts .stageHeading{display:flex!important}
+html[data-sy-tools] #studio{padding-top:20px}
+html[data-sy-tools] #navlinks{padding-top:20px}
+

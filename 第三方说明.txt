@@ -1,0 +1,70 @@
+声芽 · 桌面组件与课堂素材来源
+
+项目内课程讲稿含 AI 辅助撰写内容。星湾系列为项目教学插画。课堂使用声芽练习谱与基础练习，图标、界面和互动代码来自声芽项目。
+
+钢琴采样 Salamander Grand Piano v3，Alexander Holm，CC BY 3.0。剪裁、分层、间隔拼接和编码。
+https://archive.org/details/SalamanderGrandPianoV3
+https://creativecommons.org/licenses/by/3.0/
+
+其他乐器和元音的来源、作者、改动说明、录音原始链接与条款见下文。作者未为产品背书。
+运行环境为 Electron 和 Chromium，随附 LICENSE 和 LICENSES.chromium.html。应用资源内含 ws、node-forge、qrcode-generator、multicast-dns、dns-packet、thunky、@leichtgewicht/ip-codec 和 @tonejs/midi 的随附说明。
+本地分析目录保留 abcjs、Demucs、Basic Pitch、Python 及依赖包的原始说明。
+声芽 1.18 课堂、复习、创作室与练习录音
+来源和许可
+
+原声吉他、电吉他、电贝斯
+Samples from tonejs-instruments by Nicholaus P. Brosowsky (2018).
+https://github.com/nbrosowsky/tonejs-instruments
+Samples CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+https://github.com/nbrosowsky/tonejs-instruments/blob/master/LICENSE.md
+保留署名。采样经截取、单声道缩混、重采样、音准校验和电平调整，用于分区播放和示范录音。作者没有为本产品背书。
+
+弦乐、管乐、低音提琴弓奏与拨奏
+Versilian Studios, VS Chamber Orchestra Community Edition (CC0)
+https://github.com/sgossner/VSCO-2-CE
+
+打击乐、管风琴、Yamaha TX81Z 音色录音
+Versilian Community Sample Library, Versilian Studios (CC0)
+https://github.com/sgossner/VCSL
+
+吉他击弦与止音动作
+Shinyguitar, D. Smolken, Karoryfer Samples (CC0)
+https://github.com/sfzinstruments/karoryfer.shinyguitar
+
+较低音区的元音分区（根音 55 及以下）
+Hadzi-Fia, Karoryfer Samples, legato vocal tutorial (CC0)
+https://github.com/sfzinstruments/legato_vocal_tutorial
+CC0 https://creativecommons.org/publicdomain/zero/1.0/
+以上录音按音区截取、调音、剪辑并交叉淡化延音，sources.json 对应原始文件的版本链接和 SHA-256。课堂波形示范用纯音解释周期与振幅；节拍器是计时提示。
+
+另有 Salamander Grand Piano v3, Alexander Holm (CC BY 3.0)，详见上级目录 Salamander-LICENSE.txt。
+https://archive.org/details/SalamanderGrandPianoV3
+https://creativecommons.org/licenses/by/3.0/
+
+
+课堂元音分区（根音 60、72、77）
+声芽 · 人声元音录音说明
+VocalSet: A Singing Voice Dataset · sustained vowel /a/, anonymous soprano f4.
+
+Wilkins, J., Seetharaman, P., Wahl, A., & Pardo, B. (2018).
+VocalSet: A Singing Voice Dataset.
+Proceedings of the 19th International Society for Music Information Retrieval Conference (ISMIR 2018).
+
+原始数据记录 / Original dataset, v1.2
+https://zenodo.org/records/1442513
+
+源文件 / Source
+f4_long_straight_a.wav
+https://raw.githubusercontent.com/mblackman/vocalset-vowel-voicebanks/c48ab544e94e9788fec11be52b365026bb4a017c/source/vocalset/f4_long_straight_a.wav
+SHA-256 4491c79131c68b10ec77aacf015339c1fa8bb795d3810e4383adbf8aa2679e73
+
+原录音版权归原权利人。按署名 4.0 国际许可使用。
+Original recording rights remain with their respective holders. Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+原项目附带的说明与许可见 README-vocalset.txt 和 LICENSE-vocalset.txt。作者、歌手及素材整理者未为本产品背书。
+
+改动 / Changes
+声芽从同一份女高音长音录音截取 C4、C5、F5 的稳定片段，转换为 32 kHz 单声道 16 位，调整直流偏移、电平和音头，并在同一长音内部做交叉淡化循环。播放时按目标音高进行重采样与音准微调。保留录音的自然变化。未训练、克隆或复刻任何人的声音。这里提供真人元音的旋律与时值示范，用于练习时值与音高。
+Segments from a single sustained-vowel recording were trimmed, resampled, level-adjusted, faded, and looped with a crossfade within each note. Pitch offsets and transposition are applied at playback. No endorsement is implied.
+
+

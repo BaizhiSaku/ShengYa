@@ -1,0 +1,314 @@
+/* 模型中心。沿用工具窗主题；以面板实际宽度适配停靠、浮窗与独立窗口。 */
+#float :is(.modelCenter,.mcAttach,.mcPreview){
+  min-width:0;
+  max-width:100%;
+  width:100%;
+  color:var(--ink);
+  overflow-wrap:anywhere;
+  line-height:1.6;
+  text-align:left;
+}
+#float.open .modelCenter.card{
+  container:model-center / inline-size;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:14px;
+  padding:clamp(12px,2vw,20px);
+  background:var(--surface);
+}
+#float :is(.modelCenter,.mcAttach,.mcPreview) :is(div,section,fieldset,label,form,strong,small,p){
+  min-width:0;
+  max-width:100%;
+}
+#float :is(.modelCenter,.mcAttach,.mcPreview) :is(h3,h4,p,.row,.field,.hint){
+  margin-block:0;
+}
+#float :is(.modelCenter,.mcAttach,.mcPreview) :is(button,input,textarea,select,audio){
+  min-width:0;
+  max-width:100%;
+  scroll-margin-block:14px;
+}
+#float :is(.modelCenter,.mcAttach,.mcPreview) button{
+  min-height:40px;
+  line-height:1.4;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  padding:8px 12px;
+  border-radius:9px;
+  font-weight:600;
+}
+#float :is(.modelCenter,.mcAttach,.mcPreview) :is(button,input,select,textarea):focus-visible{
+  outline:2px solid var(--green);
+  outline-offset:2px;
+}
+#float :is(.modelCenter,.mcAttach,.mcPreview) :is(input:not([type=checkbox],[type=radio],[type=range],[type=file]),select,textarea){
+  width:100%;
+  border-radius:9px;
+  padding:9px 10px;
+  min-height:42px;
+  background:var(--surface);
+  color:var(--ink);
+  line-height:1.5;
+  font-size:15px;
+}
+#float :is(.modelCenter,.mcAttach,.mcPreview) textarea{min-height:88px;resize:vertical}
+#float :is(.modelCenter,.mcAttach,.mcPreview) .field{
+  color:var(--muted);
+  line-height:1.5;
+  font-weight:600;
+  font-size:14px;
+}
+#float .modelCenter .mcHead{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+}
+#float .modelCenter .mcHead h3{font-size:18px;line-height:1.4}
+#float .modelCenter .mcAdd{color:var(--green);background:var(--soft)}
+#float .modelCenter .mcList{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:8px;
+}
+#float .modelCenter .mcProfile{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:4px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:4px;
+  background:var(--surface);
+}
+#float .modelCenter .mcProfile:has(.mcSelect[aria-pressed=true],.mcSelect.chosen){
+  border-color:var(--green);
+  box-shadow:inset 3px 0 var(--green);
+  background:color-mix(in srgb,var(--green) 8%,var(--surface));
+}
+#float .modelCenter .mcProfile .mcSelect{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  text-align:left;
+  align-items:flex-start;
+  justify-content:center;
+  background:transparent;
+  color:var(--ink);
+  padding:8px 10px;
+}
+#float .modelCenter .mcSelect strong{font-size:15px;color:var(--ink)}
+#float .modelCenter .mcSelect small{color:var(--muted);font-weight:400;line-height:1.5}
+#float .modelCenter .mcEdit{
+  color:var(--green);
+  background:transparent;
+  padding-inline:10px;
+  font-size:14px;
+}
+#float .modelCenter .mcProfile :is(.mcSelect,.mcEdit):hover:not(:disabled){background:var(--soft)}
+#float .modelCenter :is(.mcForm,.mcRoutes,.mcTry){
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-items:start;
+  gap:12px;
+}
+#float .modelCenter .mcForm{
+  background:color-mix(in srgb,var(--soft) 64%,var(--surface));
+  padding:12px;
+  border-radius:12px;
+}
+#float .modelCenter :is(.mcRoutes,.mcTry){
+  padding-top:14px;
+  border-top:1px solid var(--border);
+}
+#float .modelCenter .mcCaps{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+  margin:0;
+}
+#float .modelCenter .mcCaps :is(label,span){
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  color:var(--ink);
+  font-size:14px;
+  line-height:1.45;
+}
+#float .modelCenter .mcCaps>label{
+  min-height:36px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:5px 9px;
+  cursor:pointer;
+}
+#float .modelCenter .mcCaps>label:has(input:checked){
+  border-color:var(--green);
+  color:var(--green);
+}
+#float .modelCenter .mcCaps input[type=checkbox]{margin:0;flex:none;width:16px;height:16px}
+#float .modelCenter .mcStatus{font-size:14px;color:var(--muted);line-height:1.6}
+#float .modelCenter .mcStatus:is(.warn,[role=alert],[data-state=error]){color:var(--warn);background:var(--hint)}
+#float .modelCenter .mcStatus:empty,#float .mcReply:empty{display:none}
+
+/* 设置和谱面工作台使用同一附件、选段和发送预览。 */
+#float .mcAttach{
+  container:model-attachment / inline-size;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:10px;
+  margin-block:8px;
+}
+#float .mcAttach>.row{gap:8px;flex-wrap:wrap}
+#float .mcAttach>.row>button{flex:1 1 108px}
+#float .mcAttach .mcRange{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:end;
+  gap:10px;
+}
+#float .mcRange input[type=number]{font-variant-numeric:tabular-nums}
+#float.open .mcPreview.card{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:12px;
+  margin:6px 0;
+  padding:14px;
+  border-radius:12px;
+  border:1px solid color-mix(in srgb,var(--green) 55%,var(--border));
+  background:color-mix(in srgb,var(--green) 5%,var(--surface));
+  box-shadow:none;
+  scroll-margin-block:14px;
+}
+#float .mcPreview>strong{font-size:16px;line-height:1.5;color:var(--green)}
+#float .mcPreview .pre,#float .mcReply{
+  font-size:15px;
+  line-height:1.7;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  text-align:left;
+}
+#float .mcPreview audio{display:block;width:100%;height:48px;min-width:0}
+#float .mcPreview img{
+  display:block;
+  max-width:100%;
+  width:auto;
+  height:auto;
+  max-height:clamp(140px,33dvh,340px);
+  object-fit:contain;
+  margin-inline:auto;
+  border-radius:8px;
+}
+#float .mcPreview>.row{
+  display:flex;
+  align-items:stretch;
+  justify-content:flex-end;
+  gap:8px;
+  flex-wrap:wrap;
+  padding-top:12px;
+  border-top:1px solid var(--border);
+}
+#float .mcPreview>.row button.main{background:var(--green);color:var(--on)}
+#float .mcReply:not(:empty){border-inline-start:3px solid var(--green);padding:10px 12px;background:var(--surface);border-radius:6px}
+@container model-center (min-width:540px){
+  #float .modelCenter :is(.mcList,.mcRoutes){grid-template-columns:repeat(2,minmax(0,1fr))}
+  #float .modelCenter .mcList>:not(.mcProfile),
+  #float .modelCenter .mcRoutes>:not(.field),
+  #float .modelCenter .mcProfile:only-child{grid-column:1/-1}
+}
+@container model-attachment (max-width:344px){
+  #float .mcAttach>.row>button{flex-basis:calc(50% - 4px);padding-inline:6px}
+  #float .mcAttach .mcRange{gap:8px}
+  #float.open .mcAttach .mcPreview.card{padding:10px}
+  #float .mcPreview>.row button{flex:1 1 auto;padding-inline:8px}
+}
+@container model-attachment (max-width:210px){
+  #float .mcAttach .mcRange{grid-template-columns:minmax(0,1fr)}
+  #float .mcAttach>.row>button{flex-basis:100%}
+}
+
+/* 附件模式选择与真正的外发操作分层。 */
+#float .mcAttach>:empty:not(.row){display:none}
+#float .mcAttach>.row:first-child{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:4px;
+  padding:4px;
+  background:var(--soft);
+  border-radius:11px;
+}
+#float .mcAttach>.row:first-child>button{
+  min-height:38px;
+  padding:6px 4px;
+  background:transparent;
+  color:var(--muted);
+  font-size:14px;
+}
+#float .mcAttach>.row:first-child>button:is(:hover,[aria-pressed=true]){
+  color:var(--green);
+  background:var(--surface);
+}
+#float .mcAttach>.row:first-child>button[aria-pressed=true]{
+  box-shadow:inset 0 -3px var(--green);
+}
+#float .mcAttach>div:has(.mcRange,.mcOpen,input[type=file]){min-width:0}
+#float .mcAttach input[type=file]{display:block;width:100%;font-size:14px;padding-inline:0}
+#float .mcAttach .mcRange{margin-block:9px}
+#float .mcAttach>.row:not(:first-child) button.main{
+  background:var(--surface);
+  color:var(--green);
+  border:1px solid var(--green);
+}
+#float .mcAttach>.row:not(:first-child) button.main:hover:not(:disabled){background:var(--soft)}
+#float .mcAttach .mcStatus:not(:empty){color:var(--muted);font-size:14px}
+#float .mcPreview>strong+small{margin-top:-7px;overflow-wrap:anywhere}
+#float .mcPreview>p.pre:not(.mcReply){
+  padding:10px 12px;
+  border-radius:8px;
+  background:var(--surface);
+}
+#float .mcPreview>b{font-size:14px;font-variant-numeric:tabular-nums}
+#float .mcPreview>.row button{flex:1 1 auto}
+#float .mcPreview>.row button.main{flex-grow:2}
+#float .mcPreview>.row button.main:disabled{opacity:.65}
+:host([dark]) #float .mcPreview audio{color-scheme:dark}
+@container model-attachment (max-width:215px){
+  #float .mcAttach>.row:first-child{grid-template-columns:1fr}
+}
+
+
+/* 不给未加载的模型列表或关闭的编辑槽预留空行。 */
+#float .modelCenter>:is(.mcList,div):empty,
+#float .modelCenter .mcForm>div:empty{display:none}
+#float .modelCenter .mcHead .mcAdd.main{background:var(--green);color:var(--on)}
+#float .modelCenter .mcForm .mcDelete{
+  color:var(--warn);
+  background:var(--hint);
+  margin-inline-start:auto;
+}
+#float .modelCenter .mcCaps>label:has(input:disabled){cursor:default;opacity:.7}
+#float .modelCenter label.mcCaps:has(input:checked){color:var(--warn)}
+#float .modelCenter label.mcCaps:has(input:checked) span{color:inherit}
+#float .modelCenter .mcForm>label.mcCaps{min-height:32px;cursor:pointer}
+#float .modelCenter .mcRoutes select{text-overflow:ellipsis}
+#float .modelCenter .mcForm ::placeholder{color:color-mix(in srgb,var(--muted) 90%,var(--surface));opacity:1}
+@container model-center (max-width:425px){
+  #float .modelCenter .mcForm>.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #float .modelCenter .mcForm>.row button{width:100%;padding-inline:4px}
+  #float .modelCenter .mcForm>.row button:last-child:nth-child(odd){grid-column:1/-1}
+}
+@container model-center (min-width:540px){
+  #float .modelCenter .mcForm{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+  #float .modelCenter .mcForm>*{grid-column:1/-1}
+  #float .modelCenter .mcForm>.field:nth-child(2),
+  #float .modelCenter .mcForm>.field:nth-child(3){grid-column:auto}
+  #float .modelCenter .mcForm>.field:has(input[type=password]){grid-column:1}
+  #float .modelCenter .mcForm>.field:has(input[type=password]):not(:has(+label.mcCaps:not([hidden]))){grid-column:1/-1}
+  #float .modelCenter .mcForm>label.mcCaps{grid-column:2;min-height:42px}
+  #float .modelCenter .mcForm>.field:has(+button){grid-column:1}
+  #float .modelCenter .mcForm>button{grid-column:2;min-height:42px}
+}
+

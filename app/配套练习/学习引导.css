@@ -1,0 +1,279 @@
+.taskCheck,.skipLesson{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding-block:10px;min-width:0}
+.taskCheck{border-top:1px solid color-mix(in srgb,currentColor 23%,transparent);scroll-margin-block:16px}
+.taskCheck small,#feedback small{display:block;line-height:1.55;font-size:.9em}
+#quiz .skipLesson{padding:0;margin-top:6px}
+#quiz .skipLink{background:transparent;color:inherit;text-decoration:underline;text-underline-offset:4px;font-size:.87em;border:none;box-shadow:none;min-height:32px;padding:3px}
+#quiz .compareVersions .heard::after{content:' ✓'}
+#quiz .compareVersions .heard{box-shadow:inset 0 0 0 2px currentColor}
+#tools .taskCheck button{white-space:normal;height:auto;min-height:42px}
+#feedback button{white-space:normal}
+
+#quiz .skipLesson[hidden],#quiz.passedOverview #choices{display:none!important}
+@media(max-height:700px),(max-width:880px){
+ #lessonPage #quiz{padding:12px 16px!important;gap:8px!important;min-height:0!important}
+ #lessonPage #quiz :is(#question,#choices,.compareVersions,#feedback,.tryMark){margin-block:0!important;min-height:0!important}
+ #lessonPage #quiz #question{font-size:17px!important;line-height:1.48!important;padding:0!important}
+ #lessonPage #question .bayIndex{display:inline-block!important;margin:0 4px 0 0!important}
+ #lessonPage #quiz .compareVersions{padding-block:0!important}
+ #lessonPage #quiz #choices{gap:5px!important}
+ #lessonPage #quiz #choices button{padding:6px 12px!important;min-height:38px!important;height:auto!important}
+ #lessonPage #quiz #feedback{font-size:14px!important;line-height:1.55!important;padding:8px 10px!important;scroll-margin:6px}
+ #lessonPage #quiz #feedback button{margin:4px;min-height:34px!important;padding:4px 9px!important}
+}
+/* 041 核心听辨与自评 */
+html.syCourse.tutorial #lessonPage #tools .syTry[data-challenge]{
+ border-inline-start:4px solid var(--gold);padding:14px 16px;gap:10px;text-align:left
+}
+html.syCourse.tutorial #lessonPage #tools .syTry[data-challenge] b{font-size:17px;line-height:1.45}
+html.syCourse.tutorial #lessonPage #tools .syTry[data-challenge] button{min-height:40px}
+html.syCourse.tutorial #lessonPage #tools .syTry[data-challenge] button:disabled{border:1px dashed var(--sub);color:var(--sub);opacity:.86;background:transparent}
+html.syCourse.tutorial #lessonPage #tools .syTry[data-challenge] .row button:first-child:not(:disabled){background:var(--green);color:var(--on);border-color:var(--green)}
+html.syCourse.tutorial #lessonPage #tools .syTry[data-result=ok]{border-color:var(--green)}
+html.syCourse.tutorial #lessonPage #tools .syTry[data-result=retry]{border-color:var(--gold)}
+html.syCourse.tutorial #lessonPage #quiz .skipLesson .skipLink{color:var(--sub);font-size:14px;font-weight:400;text-decoration:none;padding-inline:0}
+html.syCourse.tutorial #lessonPage #quiz .skipLesson .skipLink:is(:hover,:focus-visible){color:var(--green);text-decoration:underline}
+html.syCourse.tutorial #lessonPage #quiz:has(#choices .mistake) #feedback{border-inline-start:4px solid var(--gold)}
+html.syCourse.tutorial #lessonPage #quiz #feedback.ok{border-inline-start:4px solid var(--green)}
+html.syCourse.tutorial #lessonPage #tools .taskCheck{
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;
+ margin-block:14px 6px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--mist)
+}
+html.syCourse.tutorial #lessonPage #tools .taskCheck small{flex:1 1 190px;font-size:15px;color:var(--text);line-height:1.55;text-align:left}
+html.syCourse.tutorial #lessonPage #tools .taskCheck button[aria-pressed=true]{
+ order:1;color:var(--sub)!important;background:transparent!important;border:1px solid var(--border);font-weight:500;font-size:14px;padding:6px 12px
+}
+html.syCourse.tutorial #lessonPage #tools .taskCheck:has([aria-pressed=true]) small{font-weight:650;color:var(--green)}
+html.syCourse.tutorial #lessonPage #tools .taskCheck:has([aria-pressed=true]) small:before{content:"✓ ";font-weight:700}
+
+@media(max-width:899px){
+ html.syCourse.tutorial #lessonPage[data-layout=do] .navFoot:has(#prev[data-no-previous]){background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important;margin:0!important;min-height:0!important}
+ html.syCourse.tutorial #lessonPage[data-layout=do] .homework.workShown{gap:8px}
+}
+
+html.syCourse.tutorial #lessonPage .homework #check:empty{display:none!important}
+html.syCourse.tutorial #lessonPage #tools .taskCheck button[aria-pressed=true]{border-color:var(--line)!important}
+/* 041 看示范后保留下一步文字，播放按钮不缩小。 */
+@media(min-width:620px) and (max-width:899px) and (max-height:730px){
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=read][data-page-id]:has(.pdCurve,.pgBoard){
+  gap:7px
+ }
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=read][data-page-id] .figBox:has(.pdCurve,.pgBoard){
+  padding-block:7px;gap:4px!important
+ }
+ html.syCourse.tutorial #lessonPage[data-layout=read] .figBox:has(.pdCurve,.pgBoard) .syTransport{padding-block:4px}
+ html.syCourse.tutorial #lessonPage[data-layout=read] .pdStudio .pdCurve{padding-block:4px}
+ html.syCourse.tutorial #lessonPage[data-layout=read] .pdStudio .pdCurve svg{max-height:clamp(84px,14vh,96px)}
+ html.syCourse.tutorial #lessonPage[data-layout=read] .doorStory{margin-block:3px}
+ html.syCourse.tutorial #lessonPage[data-layout=read] .syChart .doorStory svg{height:34px;width:40px}
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=read][data-page-id]:has(.pdCurve,.pgBoard) .ctlBox{
+  padding-block:7px;row-gap:3px!important;align-content:start;min-height:0
+ }
+ html.syCourse.tutorial #lessonPage[data-layout=read]:has(.pdCurve,.pgBoard) .ctlBox :is(.listenOrder,#cue){padding-block:0!important;margin:0!important}
+}
+
+@media(min-width:620px) and (max-width:899px) and (max-height:730px){
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=read][data-page-id]:has(.pdCurve,.pgBoard) .ctlBox #cue{min-height:0!important}
+}
+/* 041 跟做清单与实作自评状态彼此独立。 */
+#tools details.hostPractice #syReading .hostLesson .hostRoadOpen{
+ color:var(--green);background:var(--mist);border:1px solid var(--green);
+ font-variant-numeric:tabular-nums
+}
+#tools details.hostPractice #syReading .hostRoad:not([hidden]){
+ display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:12px
+}
+#tools details.hostPractice #syReading .hostRoad .row{justify-content:flex-start;flex-wrap:wrap}
+#tools details.hostPractice #syReading .hostRoad .hostRoadBack{color:var(--green);border-color:var(--green)}
+#tools details.hostPractice #syReading .hostRoad .body{line-height:1.65;font-size:16px;color:var(--text);overflow-wrap:anywhere}
+#tools details.hostPractice #syReading .hostRoad ol{
+ list-style-position:outside;padding-inline-start:2em;border-block:1px solid var(--line)
+}
+#tools details.hostPractice #syReading .hostRoad li{padding:0 0 0 2px}
+#tools details.hostPractice #syReading .hostRoad li::marker{font-size:15px;font-weight:700;color:var(--sub)}
+#tools details.hostPractice #syReading .hostRoad li label{
+ display:flex;align-items:flex-start;justify-content:start;gap:12px;padding:11px 9px;
+ box-sizing:border-box;min-height:48px;font-size:16px;line-height:1.6;text-align:left;
+ color:var(--text);white-space:normal;cursor:pointer;overflow-wrap:anywhere;border-radius:7px
+}
+#tools details.hostPractice #syReading .hostRoad li label:is(:hover,:focus-within,:has(input:checked)){
+ background:var(--mist)
+}
+#tools details.hostPractice #syReading .hostRoad li:has(input:checked)::marker{color:var(--green)}
+#tools details.hostPractice #syReading .hostRoad input[type=checkbox]{
+ flex:none;inline-size:20px;block-size:20px;margin:3px 0 0;padding:0;accent-color:var(--green);cursor:pointer
+}
+#tools details.hostPractice #syReading .hostRoad input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#tools details.hostPractice #syReading .hostRoad .hostBranchBody:not([hidden]){
+ border-inline-start:3px solid var(--line);padding:7px 12px;color:var(--sub);line-height:1.65
+}
+#tools details.hostPractice #syReading .hostRoad .hint{padding:11px 14px;line-height:1.65}
+@media(max-height:620px){
+ #tools details.hostPractice #syReading .hostRoad:not([hidden]){gap:8px}
+ #tools details.hostPractice #syReading .hostRoad li label{padding-block:8px;min-height:44px}
+}
+#tools details.hostPractice #syReading .syReadingText:has(.hostRoad:not([hidden])){scroll-padding-top:72px;padding-top:0}
+#tools details.hostPractice #syReading .hostRoad>.row:first-child{
+ position:sticky;top:0;z-index:3;align-self:start;justify-content:space-between;
+ background:var(--paper);padding-block:7px;border-bottom:1px solid var(--line)
+}
+#tools details.hostPractice #syReading .hostRoad>.row:first-child strong{font-size:15px;font-variant-numeric:tabular-nums;color:var(--green)}
+#tools details.hostPractice #syReading .hostRoad>.hint{border-inline-start:4px solid var(--gold);font-size:16px}
+#tools details.hostPractice #syReading .hostRoad>small{font-size:14px;line-height:1.6;color:var(--sub)}
+#tools details.hostPractice #syReading .hostRoad .hostBranchBody ol{border:none;font-size:15px}
+#tools details.hostPractice #syReading .hostRoad .hostBranchBody li{padding-block:6px}
+
+html.syCourse.tutorial #tools details.hostPractice #syReading .syReadingText:has(.hostRoad:not([hidden])){padding-top:0}
+/* 041 作品试听、选段编辑与完整工程素材 */
+html.syCourse #tools details.scoreProject>summary{
+ color:var(--green);font-weight:650;cursor:pointer;line-height:1.55;padding-block:10px
+}
+#tools .scoreProject #syReading .syReadingHead{font-size:18px;padding:7px 14px;border-bottom:1px solid var(--line)}
+#tools .scoreProject #syReading .syReadingHead button:focus:not(:focus-visible){outline:0}
+#tools .scoreProject #syReading .syReadingText{padding:12px 18px 0;scroll-padding:12px 0 82px;scrollbar-gutter:stable}
+#tools .scoreProject #syReading .scoreBody [hidden]{display:none!important}
+#tools .scoreProject #syReading :is(.scoreWork,.scoreOut):not([hidden]){
+ display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:12px
+}
+#tools .scoreProject #syReading .scoreBody :is(.row,.body,.hint){margin:0;min-width:0}
+#tools .scoreProject #syReading .scoreBody .row{
+ display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:flex-start;gap:8px
+}
+#tools .scoreProject #syReading .scoreBody .row:empty{display:none}
+#tools .scoreProject #syReading .scoreBody .body{font-size:16px;line-height:1.6;text-align:left;color:var(--text)}
+#tools .scoreProject #syReading .scoreBody label{
+ display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0;min-width:0;max-width:100%;
+ font-size:15px;font-weight:600;line-height:1.4;color:var(--text)
+}
+#tools .scoreProject #syReading .scoreBody label:has(input){min-height:40px;padding:4px 9px;border-radius:8px;cursor:pointer}
+#tools .scoreProject #syReading .scoreBody label:has(input:checked){background:var(--mist)}
+#tools .scoreProject #syReading .scoreBody input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--green)}
+#tools .scoreProject #syReading .scoreBody :is(button,select){
+ min-height:40px;max-width:100%;margin:0;padding:7px 12px;border:1px solid var(--line);
+ border-radius:9px;line-height:1.4;font-size:15px;white-space:normal
+}
+#tools .scoreProject #syReading .scoreBody select{height:40px;width:auto;color:var(--text);background:var(--paper);padding-block:4px}
+#tools .scoreProject #syReading .scoreBody :is(.scorePlay,.scoreMidi,.scoreVoice){
+ color:#32200a!important;background:#ffc873!important;border-color:#c78a33;font-weight:700
+}
+#tools .scoreProject #syReading .scoreWork button[aria-pressed=true]{color:var(--on)!important;background:var(--green)!important;box-shadow:inset 0 0 0 2px var(--green)}
+#tools .scoreProject #syReading .scoreBody :is(.scoreFiles,.scoreBack,.scoreStem){color:var(--green);border-color:var(--green)}
+#tools .scoreProject #syReading .scoreBody :is(.row:has(.scoreFiles),.row:has(.scoreStem)){border-top:1px solid var(--line);padding-top:10px}
+#tools .scoreProject #syReading .scoreBody :is(select,button,input):focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#tools .scoreProject #syReading .scoreBody .scoreStatus{
+ position:sticky;inset-block-end:0;z-index:2;margin:10px 0 0;padding:9px 12px;
+ font-size:15px;line-height:1.5;min-height:40px;color:var(--text);background:var(--paper);
+ border-top:1px solid var(--line);border-left:4px solid var(--green);border-radius:6px;
+ overflow-wrap:anywhere;text-align:left;font-variant-numeric:tabular-nums
+}
+@media(max-height:650px),(max-width:899px){
+ #tools .scoreProject #syReading .syReadingText{padding:9px 12px 0}
+ #tools .scoreProject #syReading :is(.scoreWork,.scoreOut):not([hidden]){gap:8px}
+ #tools .scoreProject #syReading .scoreBody :is(button,select){padding-inline:9px;min-height:38px}
+ #tools .scoreProject #syReading .scoreBody select{height:38px}
+ #tools .scoreProject #syReading .scoreBody .row{gap:6px}
+ #tools .scoreProject #syReading .scoreBody .scoreStatus{padding:7px 10px;font-size:14px}
+}
+html.syCourse.tutorial #tools .scoreProject #syReading .scoreBody .row select{
+ margin:0!important;height:40px;min-height:40px;padding-inline:10px;white-space:nowrap
+}
+html.syCourse.tutorial #tools .scoreProject #syReading .scoreBody .row:has(select) button{margin:0!important;min-height:40px}
+#tools .scoreProject #syReading .scoreBody button{scroll-margin-block:4px 6px}
+@media(max-height:560px){
+ html.syCourse.tutorial #tools .scoreProject #syReading .scoreWork:not([hidden]){gap:6px}
+ html.syCourse.tutorial #tools .scoreProject #syReading .scoreBody .row:has(.scoreFiles){padding-top:6px}
+ html.syCourse.tutorial #tools .scoreProject #syReading .scoreBody .scoreStatus{margin-top:6px}
+}
+@media(max-height:560px){
+ html.syCourse.tutorial #tools details.scoreProject #syReading .syReadingHead{padding-block:3px}
+ html.syCourse.tutorial #tools details.scoreProject #syReading .syReadingText{padding-top:5px}
+ html.syCourse.tutorial #tools .scoreProject #syReading .scoreBody .row:has(.scoreFiles){padding-top:4px}
+}
+#tools .scoreProject #syReading .scoreWork button[data-part][aria-pressed=true]{outline:2px solid var(--green);outline-offset:1px}
+
+/* 答完题后让出题目区，保留结果和重答。答题时沿用原安全折叠。 */
+html.syCourse.tutorial #lessonPage.stage .homework{
+ & #check:empty{display:none}
+ & #tools .workMain>.body{white-space:pre-line;margin:0;text-align:left}
+ & #tools :is(.workMain,.workMore){min-width:0;display:flex;flex-direction:column;gap:12px}
+ & #tools :is(.workMain,.workMore)>:is(details,.row,.syTry){margin:0}
+ & #tools .workListen button:first-child:not(.sound){background:var(--amber);border-color:var(--amber);color:#192636}
+ & #tools .workMore .syTry[data-challenge] .row button:first-child:not(:disabled,.sound){background:var(--paper);border-color:var(--green);color:var(--green)}
+ & #tools .workMore .syTry .row{margin-block:0}
+ & #tools .workMore .syTry{gap:8px;padding:14px 16px}
+ & #tools .workMore details{padding:10px 14px}
+ & #tools .workMore details>summary{padding-block:3px;line-height:1.5}
+ & #tools .taskCheck{margin:0;flex-direction:row-reverse;justify-content:flex-end}
+ & #tools .taskCheck button[aria-pressed=false]{background:var(--green);color:var(--on);border-color:var(--green)}
+ & #retry{margin:0;padding:8px 0;color:var(--sub);text-align:left}
+}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice]:has(.homework #practiceGate){
+ padding-top:clamp(16px,2.4dvh,32px);
+ & .homework.workShown #practiceGate button{padding:14px 20px;margin:0}
+ & .homework.workShown #practiceGate button::before{display:none}
+ & .navFoot .bridge{margin-left:auto;flex:0 1 auto;text-align:right}
+ & .navFoot .bridge span{display:block}
+ & .homework.workShown #tools{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+}
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice]:has(#quiz .redoQuiz):has(.homework #practiceGate){
+ grid-template-columns:minmax(0,1fr);grid-template-rows:max-content max-content max-content!important;
+ align-content:start;gap:14px;scroll-padding-block:12px;
+ padding-inline:max(4vw,calc((100vw - var(--dock) - 1280px)/2));
+ & #quiz{grid-column:1;grid-row:1;display:flex;flex-flow:row wrap;align-items:center;padding:12px 22px!important;gap:10px 18px!important;min-height:0!important}
+ & #quiz :is(.sySample,#choices,.skipLesson){display:none!important}
+ & #quiz .tryMark{font-size:15px;margin:0;letter-spacing:0}
+ & #quiz #question{font-size:18px;margin:0;padding:0;min-height:0}
+ & #quiz:not(.passedOverview) #question{display:none}
+ & #quiz #feedback{background:none!important;border:0;flex:1 1 360px;min-height:0!important;padding:0!important;margin:0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;text-align:left}
+ & #quiz #feedback span{flex:1 1 200px;line-height:1.55;color:var(--sub)}
+ & #quiz #feedback .redoQuiz{margin:0 0 0 auto;white-space:nowrap;background:transparent!important;color:var(--green)!important;border:1px solid var(--border);font-size:14px;min-height:36px;padding:6px 12px}
+ & .homework{grid-column:1;grid-row:2;padding-inline:22px;gap:12px}
+ & .homework #practiceGate{margin-inline:-22px}
+ & .homework.workShown #tools:has(.workMore){grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px 26px;align-items:start}
+ & #tools .workMain{gap:16px}
+ & #tools .workMain>.body{line-height:1.85;font-size:clamp(16px,1.2vw,18px)}
+ & #tools .workMore{padding-left:22px;border-left:1px solid var(--line);gap:10px}
+ & .navFoot{grid-column:1;grid-row:3;padding:12px 20px;margin:0;align-items:center}
+ & .navFoot .bridge{flex:1;display:flex;gap:14px;align-items:baseline;justify-content:flex-end;flex-wrap:wrap}
+}
+@media(max-width:899px){
+ html.syCourse.tutorial #lessonPage.stage[data-layout=do] .homework #tools{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+ html.syCourse.tutorial #lessonPage.stage[data-layout=do] .homework #task{margin:0}
+}
+
+html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice]:has(#quiz .redoQuiz):has(.homework #practiceGate){
+ & #quiz #feedback{max-width:none}
+ & #quiz #feedback .practiceCount{order:-1;font-size:15px;color:var(--green);font-weight:600}
+ & #quiz #feedback .redoQuiz{margin-inline-end:0!important}
+ & #tools .workMore .syTry[data-challenge] b{font-size:17px}
+}
+@media(min-width:900px) and (max-height:780px){
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=practice]:has(#quiz .redoQuiz):has(.homework #practiceGate){
+  padding-block:10px;gap:10px;
+  & #quiz{padding:6px 18px!important}
+  & .homework.workShown{gap:8px;padding-bottom:10px}
+  & .homework.workShown #practiceGate button{padding-block:8px}
+  & .homework.workShown #tools:has(.workMore){row-gap:10px}
+  & #tools :is(.workMain,.workMore){gap:8px}
+  & #tools .workMain>.body{line-height:1.62}
+  & #tools .taskCheck{padding:6px 12px}
+  & #tools .workMore details{padding-block:6px}
+  & #tools .workMore .syTry{padding:10px 14px}
+  & .navFoot{padding-block:6px}
+ }
+}
+
+
+html.syCourse.tutorial #lessonPage #tools .workMain .exerciseKeys.octaveRows{
+ display:grid;grid-template-columns:minmax(0,1fr);width:100%;margin:0;gap:6px;padding:6px;box-sizing:border-box
+}
+html.syCourse.tutorial #lessonPage #tools .workMain .octaveRows .octaveRow{
+ height:clamp(88px,14cqw,116px);min-width:352px
+}
+html.syCourse.tutorial #lessonPage #tools .workMain .octaveRows .octaveRow>button{padding:2px 0 5px;line-height:1.2}
+html.syCourse.tutorial #lessonPage #tools .workMain .octaveRows .octaveRow>.ebony{height:63%;padding-bottom:12px;font-size:12px}
+html.syCourse.tutorial #lessonPage #tools .workMain .octaveRows .octaveRow>.ivory{font-size:14px}
+html.syCourse.tutorial #lessonPage .soundStudy .waveRow .waveName::before{
+ content:"▶";display:inline-block;margin-right:6px;color:var(--green);font-size:.8em
+}
+html.syCourse.tutorial #lessonPage .soundStudy .waveRow:hover .waveName{text-decoration:underline;text-underline-offset:3px}
+

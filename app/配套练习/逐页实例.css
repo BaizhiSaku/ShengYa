@@ -1,0 +1,156 @@
+/* 页内实例沿用原课堂的边框、文字与音频栏。 */
+html.syCourse #lessonPage .pgOnly{display:none!important}
+#lessonPage .pgActions,#lessonPage .pgLabel,#lessonPage .pgInfo,#lessonPage .pgVariants,#lessonPage .pgSequence,#lessonPage .pgMemo{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;min-width:0;gap:6px}
+#lessonPage .pgActions{justify-content:flex-end}
+#lessonPage .pgMode{color:var(--green);font-size:14px}
+html.syCourse #lessonPage :is(.pgActions,.pgInfo,.pgVariants,.pgSequence,.pgBeats,.pgWaves,.pgCurtain,.pgLane) button{border:1px solid var(--line);background:var(--paper);color:var(--green);font-size:14px;line-height:1.4;min-height:34px;min-width:0;padding:6px 11px;white-space:normal;border-radius:8px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:3px}
+html.syCourse #lessonPage .pgActions button{min-height:30px;font-size:13px;padding:4px 10px}
+html.syCourse #lessonPage .pgExample button:is(.pgNow,[aria-pressed=true]):not(.ivory,.ebony,.pgClip){background:var(--green)!important;color:var(--on)!important}
+html.syCourse #lessonPage .pgExample button.pgNow:not(.pgClip){background:#ffc45e!important;color:#41270c!important}
+#lessonPage .pgExample{display:grid;grid-template-columns:minmax(0,1fr);width:100%;gap:clamp(8px,1.4vh,16px);color:var(--text);font-size:15px;line-height:1.5;text-align:left}
+#lessonPage .pgExample .pgLabel{justify-content:space-between;text-align:left;font-size:clamp(14px,2.5cqw,18px)}
+#lessonPage .pgExample .pgInfo span{flex:1 1 120px;line-height:1.5;font-size:14px;overflow-wrap:anywhere}
+#lessonPage .pgExample .pgInfo:empty{display:none}
+#lessonPage .pgInfo span:only-child{flex-basis:100%;text-align:center}
+html.syCourse #lessonPage .pgExample .ivories{height:clamp(130px,min(32cqw,22dvh),235px)}
+html.syCourse #lessonPage .pgExample .ivories>button.pgGoal:not(.keyHit,.pcHit){box-shadow:inset 0 -8px 0 #35ae94,inset 0 0 0 2px #278a72}
+html.syCourse #lessonPage .pgExample .ivories .keyName{font-size:clamp(10px,calc(36cqw / var(--count)),17px)}
+html.syCourse #lessonPage .pgExample .ivories>.ebony .keyName{font-size:clamp(9px,calc(22cqw / var(--count)),13px);color:white}
+html.syCourse #lessonPage .pgExample .ivories>.ebony:has(.keyName){padding-bottom:8px}
+#lessonPage .pgExample.pgMasked :is(.keyName,.keySyllable,.keyBrackets,.pgSequence){visibility:hidden}
+#lessonPage .pgExample .pgSequence button{flex:1 1 36px;padding:5px 2px;line-height:1.4;font-size:clamp(13px,2.3cqw,16px)}
+#lessonPage .pgBeats{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+html.syCourse #lessonPage .pgBeats button{flex-direction:column;min-height:70px;padding-inline:2px;overflow-wrap:anywhere;align-self:stretch}
+#lessonPage .pgBeats button.pgHit{box-shadow:inset 0 -4px 0 #1a9d80}
+html.syCourse #lessonPage .pgExample button small{font:inherit;font-size:13px;color:inherit}
+#lessonPage .pgBeats b{font-size:clamp(14px,2.6cqw,21px);font-weight:600}
+#lessonPage .pgArrangement{--pitchH:clamp(26px,3.9vh,40px);display:grid;gap:6px;grid-template-columns:minmax(0,1fr);padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--mist);overflow:hidden;min-width:0}
+#lessonPage .pgLane{display:grid;grid-template-columns:clamp(54px,12cqw,93px) minmax(0,1fr);gap:8px;align-items:center;text-align:center}
+#lessonPage .pgLane>b{font-size:14px;color:var(--sub)}
+#lessonPage .pgBed,#lessonPage .pgRuler{position:relative;min-width:0}
+#lessonPage .pgBed{background:linear-gradient(to right,var(--line) 1px,transparent 1px) 0 0 / calc(100% / var(--span)) 100%,linear-gradient(to bottom,var(--line) 1px,transparent 1px) 0 0 / 100% var(--pitchH);border-bottom:1px solid var(--line)}
+html.syCourse #lessonPage .pgLane .pgTrack{padding:4px;min-height:29px}
+html.syCourse #lessonPage .pgBed button.pgClip{position:absolute;display:block;background:var(--green)!important;color:var(--on)!important;border:1px solid var(--mist);border-radius:5px;padding:0;line-height:1;white-space:nowrap;font-size:13px;min-height:0;height:var(--pitchH);overflow:hidden;opacity:var(--weight)}
+html.syCourse #lessonPage .pgBed button.pgClip[aria-pressed=true]{outline:2px solid var(--text);outline-offset:-3px}
+html.syCourse #lessonPage .pgBed button.pgClip.pgNow{background:#ffc45e!important;color:#392309!important;opacity:1}
+#lessonPage .pgQuiet{opacity:.42}
+#lessonPage .pgRuler{height:24px}
+html.syCourse #lessonPage .pgRuler button{position:absolute;min-height:24px;border:none;background:transparent!important;font-size:13px;padding:2px 4px}
+#lessonPage .pgHead{position:absolute;top:12px;border-left:2px solid #de9130;pointer-events:none;z-index:3}
+#lessonPage .pgWords,#lessonPage .pgWaves{display:flex;align-items:stretch;min-width:0;gap:5px}
+#lessonPage .pgWords input,#lessonPage .pgMemo label{flex:1 1 0;min-width:0}
+html.syCourse #lessonPage .pgExample input{display:block;background:var(--paper);color:var(--text);min-width:0;width:100%;border-radius:7px;border:1px solid var(--line);padding:6px;font-size:15px;text-align:center}
+#lessonPage .pgMemo label{font-size:14px;color:var(--text)}
+#lessonPage .pgWaves :is(button,.pgSilence){display:flex;align-items:center;justify-content:center;flex-direction:column;min-width:0;flex-basis:0;padding:6px 2px;text-align:center}
+#lessonPage .pgSilence{background:var(--mist);border-radius:9px}
+#lessonPage .pgSignal{width:100%}
+html.syCourse.tutorial #lessonPage .pgSignal svg{height:clamp(72px,15vh,165px);width:100%;background:none!important}
+html.syCourse.tutorial #lessonPage .pgScore svg{position:static!important;height:clamp(84px,16vh,164px);width:100%;max-width:100%;background:none!important}
+#lessonPage .syChart:has(.pgCurtain){position:relative}
+#lessonPage music-diagram[data-cover-page] .syChart>:not(.pgCurtain),#lessonPage music-diagram[data-cover-page] :is(.syFigInfo,.gdToggle){visibility:hidden!important;pointer-events:none}
+#lessonPage .pgCurtain{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;background:var(--mist);border:1px solid var(--line);border-radius:12px;color:var(--text)}
+#lessonPage .pgCurtain b{flex-basis:100%;text-align:center;align-self:end}
+#lessonPage .pgCurtain button{align-self:start}
+@media(max-height:780px){
+ html.syCourse #lessonPage .pgExample{gap:6px}
+ html.syCourse #lessonPage .pgExample .ivories{height:clamp(115px,19vh,150px)}
+ html.syCourse #lessonPage .pgExample .pianoCase:not(:has(.keyBrackets)){padding-block:7px}
+ html.syCourse #lessonPage .pgExample .pgBeats button{min-height:56px}
+ html.syCourse #lessonPage .pgArrangement{--pitchH:27px;padding:6px}
+}
+@container(max-width:480px){
+ #lessonPage .pgBeats{grid-template-columns:repeat(min(4,var(--n)),minmax(0,1fr))}
+ #lessonPage .pgVariants{justify-content:start}
+ html.syCourse #lessonPage .pgVariants button{font-size:13px;padding:4px 6px}
+ #lessonPage .pgExample .pgSequence button{flex-basis:48px}
+ #lessonPage .pgInfo span{min-width:145px}
+ #lessonPage .pgExample .pianoCase{overflow-x:auto}
+ #lessonPage .pgExample .ivories{min-width:calc(21px * var(--count))}
+}
+
+#lessonPage .pgRoll,#lessonPage .pgBlockEditor,#lessonPage .pgRhythm{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;padding:9px;background:var(--mist);border-radius:10px;--pitchH:clamp(26px,3.5dvh,38px)}
+#lessonPage .pgRollLine{display:grid;grid-template-columns:78px minmax(0,1fr);gap:8px;text-align:center;align-items:center}
+#lessonPage .pgScale{display:flex}
+#lessonPage .pgScale small{flex:1;text-align:left;color:var(--sub)}
+html.syCourse #lessonPage .pgExample .pgRoll button.pgPitch{border:1px solid #abada9;background:#fff9ec!important;color:#152635!important;font-size:14px;padding:2px 6px;min-height:var(--pitchH);display:flex;justify-content:space-between;align-items:center}
+html.syCourse #lessonPage .pgRoll .pgClip{cursor:grab;touch-action:none}
+#lessonPage .pgBlockRow{display:grid;grid-template-columns:36px repeat(4,minmax(0,1fr));align-items:center;text-align:center;gap:4px}
+html.syCourse #lessonPage .pgExample :is(.pgBlockRow,.pgRhythm) button{font-weight:600;border-radius:5px;min-width:0;min-height:var(--pitchH);font-size:15px;display:block;padding:1px;background:var(--paper)!important;color:var(--green)!important;border:1px solid var(--line)}
+html.syCourse #lessonPage .pgExample :is(.pgBlockRow,.pgRhythm) button:is(.pgOn,[aria-pressed=true]){background:var(--green)!important;color:var(--on)!important}
+html.syCourse #lessonPage .pgExample :is(.pgBlockRow,.pgRhythm) button.pgNow{background:#ffbc55!important;color:#362410!important}
+html.syCourse #lessonPage .pgExample .pgBlockRow button.pgTarget{outline:2px solid var(--on);outline-offset:-4px}
+#lessonPage .pgRhythm{grid-template-columns:54px repeat(var(--count),minmax(0,1fr));gap:5px;text-align:center}
+html.syCourse #lessonPage .pgExample .ivories>button.pgGoal:not(.keyHit,.pcHit){outline:3px solid #168870;outline-offset:-4px}
+html.syCourse #lessonPage .pgExample .pgRoll .pgBed button[aria-pressed=true]{background:#ffc561!important;color:#41270c!important}
+html.syCourse #lessonPage .pgExample .pgBed button.pgClip:focus-visible{outline:2px solid var(--gold);outline-offset:0}
+html.syCourse #lessonPage .pgExample[data-topic=B2] .pianoCase{padding-top:46px}
+html.syCourse #lessonPage .pgExample.pgMasked .pgSequence button{visibility:hidden}
+html.syCourse #lessonPage .pgExample .keyBrackets{pointer-events:none}
+@media(max-height:780px) and (min-width:961px){
+ #lessonPage .pgExample .pgRoll,#lessonPage .pgExample .pgBlockEditor{--pitchH:25px}
+ html.syCourse #lessonPage .pgExample .pgArrangement{--pitchH:24px;padding:6px;gap:3px}
+ html.syCourse #lessonPage .pgExample .pgMemo input{padding:2px 5px;min-height:30px}
+}
+
+
+#lessonPage .pgWorkTop:empty{display:none}
+#lessonPage .pgCue,#lessonPage .pgForm{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#lessonPage .pgCue{justify-content:space-between;margin-bottom:6px}
+#lessonPage .pgCue strong{font-size:15px;color:var(--green)}
+#lessonPage .pgCue output{font-size:14px;min-width:76px;color:var(--text);font-variant-numeric:tabular-nums}
+#lessonPage .pgCue .pgInfo input{max-width:65px;min-height:28px;padding:2px}
+#lessonPage .pgForm button{flex:1}
+#lessonPage .pgBoard{position:relative;height:48px;border:1px solid var(--line);border-radius:7px;background:repeating-linear-gradient(90deg,var(--mist) 0 calc(5% - 1px),var(--line) calc(5% - 1px) 5%);overflow:hidden}
+html.syCourse #lessonPage .pgExample .pgWorkTop button{font:600 14px/1.35 var(--font);border:1px solid var(--line);color:var(--green);background:var(--paper);padding:4px 9px;min-width:0;min-height:30px;border-radius:6px;text-align:center}
+html.syCourse #lessonPage .pgExample .pgFilm button{position:absolute;top:6px;font-size:13px;padding-inline:5px;white-space:nowrap}
+html.syCourse #lessonPage .pgWorkTop button.pgCurrent{background:var(--green)!important;color:var(--on)!important}
+#lessonPage .pgNeedle{position:absolute;top:0;bottom:0;border-left:2px solid #dc821f;pointer-events:none}
+#lessonPage .pgExample.pgMany .pgArrangement{--pitchH:clamp(19px,2.6vh,30px);gap:3px;padding:5px}
+html.syCourse #lessonPage .pgExample.pgMany .pgLane .pgTrack{min-height:24px;padding-block:2px}
+html.syCourse #lessonPage .pgExample.pgMany .pgArrangement .pgClip{font-size:12px}
+@media(max-height:780px){
+ #lessonPage .pgExample.pgMany .pgArrangement{--pitchH:17px}
+ html.syCourse #lessonPage .pgExample.pgMany .pgMemo{gap:5px}
+ html.syCourse #lessonPage .pgExample.pgMany .pgMemo label{display:flex;align-items:center;white-space:nowrap;gap:4px}
+ html.syCourse #lessonPage .pgExample.pgMany .pgLabel strong{font-size:14px}
+ html.syCourse #lessonPage .pgExample.pgMany .pgLabel button{min-height:28px;padding:4px 8px}
+}
+@container(max-width:440px){
+ html.syCourse #lessonPage .pgExample .pgFilm button{font-size:12px;max-width:74px;white-space:normal;line-height:1.15}
+ html.syCourse #lessonPage .pgExample .pgCue output{min-width:0}
+ #lessonPage .pgExample .pgMemo{flex-wrap:wrap}
+ html.syCourse #lessonPage .pgExample .pgMemo label{flex:1 0 106px;display:block}
+}
+
+
+/* 乐谱库的响应式占位与图示区不可叠加。 */
+html.syCourse #lessonPage .pgExample .pgScore.abcjs-container{padding:0!important;display:block!important;height:auto!important;position:static!important}
+html.syCourse.tutorial #lessonPage .pgExample .pgScore svg{display:block;position:static!important;margin:0 auto;max-width:100%;width:100%;height:clamp(96px,16dvh,200px);inset:auto!important}
+html.syCourse #lessonPage .gdStudio .gdBody>.gdRow:has(select) select{width:auto;flex:1 1 115px;max-width:100%;min-height:32px;padding:4px 8px;font-size:14px}
+html.syCourse #lessonPage .pgMany .pgArrangement .pgBed{max-height:110px}
+html.syCourse #lessonPage .pgMemo input{max-width:100%}
+@media(min-width:961px) and (max-height:780px){
+ html.syCourse #lessonPage .pgExample.pgMany .pgArrangement{--pitchH:16px!important}
+ html.syCourse #lessonPage .pgExample .pgArrangement:has(.pgWords){--pitchH:18px!important}
+ html.syCourse #lessonPage .pgExample .pgWords input{padding:2px 5px;min-height:27px;font-size:14px}
+ html.syCourse #lessonPage .figBox:has(.pgExample) .syFigInfo:has(.lineInfo[data-event=idle]){display:none}
+ html.syCourse #lessonPage .gdStudio .gdBody>.gdRow:has(select) strong{font-size:13px}
+ html.syCourse #lessonPage .gdStudio .gdBody>.gdRow:has(select) select{flex-basis:110px;min-width:0}
+ html.syCourse #lessonPage music-diagram[data-scene=piano] .pianoLab.keyStudy .ivories{height:clamp(106px,16dvh,125px)}
+ html.syCourse #lessonPage .figBox:has(.pianoLab) .syFigInfo:has(.lineInfo[data-event=idle]){display:none}
+ html.syCourse #lessonPage .gdStudio .gdBody .gdProject{padding-block:4px;row-gap:2px}
+}
+
+
+#lessonPage .pgEar{display:grid;grid-template-columns:repeat(var(--slots),minmax(0,1fr));gap:7px}
+html.syCourse #lessonPage .pgEar button{min-width:0;min-height:48px;padding:4px 1px;text-align:center;border-radius:8px;color:var(--green);background:var(--paper);border:1px solid var(--line);font-size:15px}
+#lessonPage .pgAnswers:empty{display:none}
+#lessonPage .pgAnswers{font-size:15px;text-align:center;color:var(--green)}
+#lessonPage .pgExample[data-view=ear] .pgInfo{order:5}
+#lessonPage .pgExample[data-view=ear] .pgVariants{display:none}
+#lessonPage .gdSteps.gdMetric{gap:3px}
+html.syCourse #lessonPage .gdStudio .gdSteps .gdStep.gdAccent{border-inline-start:4px solid var(--gold);background:var(--mist)!important}
+html.syCourse #lessonPage .gdStudio .gdSteps .gdStep.gdAccent.gdPlaying{background:#ffc567!important;color:#41270c!important}
+html.syCourse #lessonPage .gdSteps .gdStep .gdHold{display:block;color:inherit;font-size:13px}
+html.syCourse #lessonPage .gdSteps .gdStep.gdAcross{border-top:3px solid var(--green)}
+

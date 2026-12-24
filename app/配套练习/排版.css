@@ -1,0 +1,883 @@
+/* 002 排版层。依据用户 Figma：单屏、翻页、文本居中、悬浮工具沿用第六版。须放在最后引入。 */
+:root{--pg-bg:#f4f7f6;--pg-card:#fff;--pg-line:#dce4df;--pg-ink:#1d2b2a;--pg-dim:#4d6468;--pg-green:#1f6f5c;--pg-soft:#eaf3ee;--pg-shadow:0 10px 36px #153e3426;--side:98px}
+:root[data-theme=dark]{--pg-bg:#111a1b;--pg-card:#1a2627;--pg-line:#31413f;--pg-ink:#e4eeea;--pg-dim:#a3b8b3;--pg-green:#8ad6bb;--pg-soft:#20312f;--pg-shadow:0 10px 36px #0008;color-scheme:dark}
+.srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.offPage{display:none!important}
+header.top>label{margin-left:auto}header.top>nav{margin-inline:auto 0}
+
+/* ---------- 一级：三类 ---------- */
+#home.wide{max-width:1240px;padding-block:22px}
+#home .banner{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 40px;text-align:center;margin:0;padding:20px 28px}
+#home .banner h1{font-size:clamp(23px,2vw,30px);margin:2px 0}
+#home .banner p{margin:2px auto;font-size:15px}
+#home #resume{min-height:48px;max-width:100%}
+#home #parts{margin:20px 0 18px;gap:16px}
+#home[data-level="1"] #parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#home[data-level="1"] .stageSection{display:flex;background:var(--pg-card);border-color:var(--pg-line)}
+#home[data-level="1"] .stageHeading{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:min(46vh,400px);padding:26px 22px;text-align:center;background:none;color:inherit;text-decoration:none;transition:background .15s}
+#home[data-level="1"] .stageHeading:hover{background:var(--pg-soft)}
+#home .stageHeading h2{font-size:22px}
+#home .stageHeading>p{max-width:22em;text-wrap:balance}
+.stageUnits{list-style:none;margin:8px 0;padding:0;line-height:1.9;font-size:15px}
+.stageHeading .enter{margin-top:8px;color:var(--pg-green)}
+#home .library{justify-content:center;margin:0}
+#home .library .btn{font-size:14px;min-height:40px;padding:6px 13px}
+#works{text-align:center;margin:20px auto;max-width:860px}
+#works #proof .between{padding:3px 0;border-top:1px solid var(--pg-line)}
+
+/* ---------- 二级：各节与单元 ---------- */
+#home[data-level="2"] .banner{padding:14px 26px}
+#home[data-level="2"] .library,#home[data-level="2"] .banner .eyebrow{display:none}
+#home[data-level="2"] #parts{margin:14px 0 0}
+#home[data-level="2"] .unitSummary{padding:11px 24px}
+#home[data-level="2"] .unitText{text-align:center}
+#home[data-level="2"] .unitBody{padding:4px 24px 14px}
+#home .outline{grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:6px 28px;align-items:start}
+#home .topicGroup{border-top:0;padding:4px 0}
+#home .topicGroup>summary{text-align:center;padding:4px 0 6px;border-bottom:1px solid var(--pg-line);margin-bottom:3px}
+#home .lessonRow{padding:4px 8px;min-height:32px;border-radius:8px;line-height:1.45;font-size:15px}
+#home .lessonRow.nowRow{background:var(--pg-soft);font-weight:700}
+#home .unitProof{margin:4px 0;text-align:center;border-left:0;padding:14px 18px}
+#home .unitProof .row{justify-content:center;margin:10px 0 0}
+#home .unitLead{font-size:15px;line-height:1.75;margin:0 0 8px}
+.outlinePages{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:8px}
+.outlinePages button{min-height:38px;padding:5px 14px;font-size:14px}
+.outlinePages span{font-size:14px;color:var(--pg-dim);min-width:9em;text-align:center}
+
+/* ---------- 三级：教程外框 ---------- */
+.tutBar,.turn,.tutPages{display:none}
+.tutorial{overflow:hidden}
+.tutorial body{height:100dvh;overflow:hidden;margin:0;background:var(--pg-bg)}
+.tutorial .tutBar{position:fixed;top:0;left:0;right:16px;height:58px;display:flex;align-items:center;gap:14px;padding:0 16px;z-index:5}
+.tutTitle{display:flex;align-items:center;justify-content:center;min-height:40px;max-width:100%;padding:5px 18px;border-radius:11px;background:var(--pg-card);border:1px solid var(--pg-line);color:var(--pg-ink);font-weight:700;font-size:16px;line-height:1.4;text-align:center;text-decoration:none}
+.tutTitle:hover{background:var(--pg-soft)}
+.tutStatus{flex:none;font-size:13px;color:var(--pg-dim)}
+.tutStatus small{font-size:13px;color:inherit}
+.tutorial .stage{position:fixed;inset:58px var(--side) 54px var(--side);margin:0;padding:0 4px;max-width:none;width:auto;overflow-y:auto;overflow-x:hidden;display:flex!important;flex-direction:column;scrollbar-width:thin}
+.tutorial .stage[hidden]{display:none!important}
+.tutorial .stage::before,.tutorial .stage::after{content:"";flex:1 0 0}
+.tutorial .stage>*{flex:none;width:100%;max-width:1120px;margin-inline:auto}
+.tutorial #lessonPage>.maincol{display:contents}
+.tutorial #lessonPage>.maincol>*{flex:none;width:100%;max-width:1120px;margin-inline:auto}
+.tutorial main.frame:not(.stage){display:contents}
+.tutorial .maincol>.between:first-child,.tutorial .maincol>.heading,.tutorial .directory,.tutorial #mission .missionHelp,.tutorial .lessonReturn{display:none!important}
+.turn{font:inherit}
+.tutorial .turn{position:fixed;top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:68px;min-height:104px;padding:10px 4px;border-radius:16px;border:1px solid var(--pg-line);background:var(--pg-card);color:var(--pg-ink);font-size:12px;font-weight:600;line-height:1.35}
+.turn i{font:400 34px/1 "Segoe UI",sans-serif}
+.turn span{text-align:center;max-width:100%;overflow-wrap:anywhere}
+.turnPrev{left:20px}.turnNext{right:24px}
+html.tutorial .turn.ready.ready.ready.ready{background:#1f6f5c;border-color:#1f6f5c;color:#fff}
+.tutorial .turn:hover:not(:disabled){filter:brightness(1.08)}
+.tutorial .turn:disabled{opacity:1;background:none;border-style:dashed;color:var(--pg-dim)}
+.tutorial .turn:disabled i{opacity:.35}
+.tutorial .tutPages{position:fixed;bottom:0;left:0;right:0;height:54px;display:flex;align-items:center;justify-content:center;gap:6px;z-index:5}
+.tutPages button{min-height:36px;padding:5px 14px;border:0;border-radius:18px;background:none;color:var(--pg-dim);font-size:14px;font-weight:600}
+.tutPages button:hover:not(:disabled){background:var(--pg-soft)}
+.tutPages button.now{background:var(--pg-soft);color:var(--pg-green);box-shadow:inset 0 0 0 1px var(--pg-green)}
+.tutPages button:disabled{opacity:.62}
+
+/* 课程目录抽屉。悬浮工具由 #sy-toolbox 负责 */
+.tutorial .railOpen{flex:none;min-height:38px;padding:5px 14px;border-radius:11px;border:1px solid var(--pg-line);background:var(--pg-card);color:var(--pg-ink);font-size:14px;font-weight:600}
+.tutorial .unitRail{position:fixed;z-index:20;top:56px;left:16px;width:min(330px,calc(100vw - 32px));max-height:calc(100dvh - 76px);overflow:auto;padding:12px 16px;border-radius:16px;border:1px solid var(--pg-line);background:var(--pg-card);color:var(--pg-ink);box-shadow:var(--pg-shadow);scrollbar-width:thin}
+html:not(.tutorial) .unitRail{display:none}
+html .unitRail .rail{display:block!important;position:static;max-height:none;overflow:visible;margin:0;padding:0;border:0;background:none;width:auto}
+html .unitRail .rail details,html .unitRail .rail #stepList{width:100%;display:block}
+html .unitRail .rail #stepList button{width:100%;min-width:0;white-space:normal}
+.tutorial header.top{display:none!important}
+
+/* ---------- 讲解页：理论通栏 → 图左键右 → 总结通栏 ---------- */
+.tutorial .sheet{display:flex;flex-direction:column;gap:12px;padding:6px 0}
+.tutorial .sheet[hidden]{display:none!important}
+.tutorial .sheet .paper,.tutorial #mission .missionBlock,.tutorial #practice>section{margin:0;text-align:center;border-radius:16px;animation:none}
+.tutorial .explain .paper{padding:14px clamp(18px,3vw,40px)}
+.tutorial .explain .theory>*{max-width:50em;margin-inline:auto}
+.tutorial .explain .theory .lead{font-size:15px;margin-block:0 4px}
+.tutorial .explain .theory h2{margin:2px auto 6px}
+.tutorial .explain .theory .body{font-size:17px;line-height:1.8;margin-block:4px;text-wrap:balance}
+.tutorial .explain .showRow{padding:0;border:0;background:none;box-shadow:none}
+.tutorial .explain .summary{background:var(--pg-soft);border-color:transparent}
+.tutorial .explain .summary :is(h3,p,.story,.example,b,strong,span){text-align:center}
+.tutorial .explain .summary :is(.story,.example){background:none;padding:0;margin:0 auto 4px;max-width:54em;color:inherit}
+.tutorial .explain .summary p,.split .ctlBox p,.tutorial .hint,.tutorial #tools p{text-wrap:balance}
+.tutorial .explain .summary p{margin:3px auto;max-width:54em}
+.summary details.source{border:0;padding:4px 0 0}
+.summaryLinks{display:flex;justify-content:center;align-items:baseline;gap:4px 24px;flex-wrap:wrap}
+music-diagram.split{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,1fr);gap:12px;background:none!important;padding:0;margin:0;border-radius:0}
+.split .figBox{display:flex;flex-direction:column;justify-content:center;background:#102f31;border-radius:16px;padding:12px 16px;min-width:0}
+.split .figBox svg{margin:8px auto 0;max-height:min(36vh,330px)}
+.split .ctlBox{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-width:0;padding:14px 18px;border-radius:16px;border:1px solid var(--pg-line);background:var(--pg-card);color:var(--pg-ink);text-align:center}
+.split .ctlBox>p,.split .ctlBox>.kicker{margin:0}
+.split .ctlBox .kicker:before{display:none}
+.split .ctlBox .lineInfo{color:var(--pg-dim)!important;font-size:14px}
+.split .ctlBox .playerBar{display:grid;grid-template-columns:1fr 1fr 1fr;width:100%;max-width:330px;margin:2px 0!important}
+.split .ctlBox .playerBar>*{border:1px solid var(--pg-line);max-width:none!important;width:100%;border-radius:10px}
+.split .ctlBox .playerBar [data-play]{grid-column:1/-1;min-height:46px;font-weight:700}
+.split .ctlBox .animTop{justify-content:center;gap:8px 16px}
+.split .ctlBox .animTop label{color:var(--pg-dim)}
+.split .ctlBox button[data-switch]{color:var(--pg-green)!important;border-color:currentColor!important;background:none!important}
+
+/* ---------- 问题与练习页：题干紧接作答区，通栏居中 ---------- */
+.tutorial :is(.sheet,#practice,#mission) :is(.row,.flex,.animTop,.controls,.listenTools,.beatTools,.scoreline){justify-content:center}
+.tutorial #quiz #choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:860px;margin:12px auto}
+.tutorial #quiz #choices button{justify-content:center;text-align:center;margin:0;min-height:56px}
+.tutorial #quiz>h3{font-size:19px;line-height:1.6}
+.tutorial .hint,.tutorial #help,.tutorial #mission .feedback{max-width:860px;margin-inline:auto;text-align:center}
+.tutorial .sheet .homework{padding-block:16px}
+.tutorial .exerciseKeys{max-width:900px;margin-inline:auto}
+.tutorial .exerciseKeys button{min-height:54px;padding:4px 0}
+.tutorial #tools .case{display:inline-block;width:min(420px,100%);margin:6px 8px;text-align:center}
+.tutorial #tools .row{margin:8px 0}
+.tutorial [data-part=write] .partPlay,.tutorial [data-part=play] .partWrite{display:none}
+.tutorial #tools :is(.extraLinks,.textBtn){display:flex;width:max-content;margin:6px auto}
+.tutorial #tools .case input[type=checkbox]{width:17px}
+.tutorial :is(.sheet,#mission,#practice) :is(input[type=text],textarea){text-align:center}
+.tutorial .sheet details{border:0;padding:6px 0}
+.tutorial .doneLabel{font-size:16px}
+.tutorial .navFoot{position:static;box-shadow:none;margin:0;text-align:center}
+.tutorial .wordList{text-align:center}
+.tutorial .wordList details:not([open]){padding:4px 0}
+.tutorial #dictionary{margin:0}
+/* 九节实践 */
+.tutorial #mission .banner{padding:14px 28px;text-align:center;margin-bottom:12px}
+.tutorial #mission .banner h1{font-size:24px;margin:0}
+.tutorial #mission .banner p{margin:4px auto}
+.tutorial #mission .missionBlock{padding:18px clamp(16px,3vw,36px);overflow:visible}
+.tutorial #mission .missionBlock>.between{justify-content:center;gap:4px 20px}
+.tutorial #mission .missionBlock>label{margin:8px 0}
+.tutorial #mission label:has(input[type=text]){display:inline-block;width:min(440px,46%);min-width:240px;margin:5px 8px;vertical-align:top}
+.tutorial #mission .navFoot{margin-top:12px}
+/* 练习册四阶段 */
+.tutorial .courseStages{display:none!important}
+html.tutorial[data-room] #practice{display:block;margin:0 auto}
+html.tutorial[data-room] #practice[hidden],html.tutorial[data-room] #readFoot,html.tutorial[data-room] #readAgain{display:none!important}
+html.tutorial[data-room] #practice :is(#task,#question){margin-inline:auto;text-align:center}
+html.tutorial[data-room] #listen .answerRow{margin-inline:auto}
+html.tutorial[data-room] #options button{justify-content:center;text-align:center}
+html.tutorial[data-room] #options{max-width:860px;margin-inline:auto}
+html.tutorial[data-room]:not([data-x]) body:not([data-phase="3"]) #practice>section>.navFoot{display:none}
+html.tutorial[data-room] .lessonTools{margin:8px 0 0}
+html.tutorial[data-room="练习册"] #practice #apply{display:block}
+html.tutorial[data-room="练习册"] #practice #apply[hidden]{display:none}
+.tutorial .taskMain #assignment{max-width:50em;margin-inline:auto}
+html.tutorial[data-room="练习册"] .taskSide{border:0;padding:0;margin:12px auto 0;max-width:860px}
+.tutorial [data-sub="0"] :is(.finishTask,.repeatRow,.extensionLinks,.taskSide>.supplement),.tutorial [data-sub="1"] :is(.taskMain){display:none!important}
+.tutorial [data-sub="0"] #practice:has(#apply:not([hidden]))>section>.navFoot,.tutorial [data-sub="0"] #practice:has(#apply:not([hidden]))>.lessonTools{display:none}
+.tutorial .taskSide{display:flex;flex-direction:column;gap:8px}
+html.tutorial[data-room="练习册"] .taskSide :is(.repeatRow,.extensionLinks){flex-direction:row!important;align-items:center!important;justify-content:center;gap:6px 18px!important}
+.tutorial .finishTask{justify-content:center;margin-top:12px}
+html.tutorial[data-room="练习册"] #practice .finishTask label{font-size:17px}
+.tutorial .inline-task .it-controls{justify-content:center}
+.tutorial .inline-task{margin:8px 0 0;padding:14px}
+.tutorial .inline-task .it-status{text-align:center}
+/* 准备课 */
+.tutorial [data-sheet=try] .scene .keys{max-width:640px}
+.tutorial [data-sheet=try] .slots{max-width:640px}
+.tutorial [data-sheet=try] .wave{max-width:640px;margin-inline:auto}
+.tutorial [data-sheet=try] .kicker{justify-content:center}
+.tutorial [data-sheet=try] #teacher{text-align:center;padding:2px 0}
+.tutorial .footnote{display:flex!important}
+
+@media(max-height:800px){
+ .tutorial .explain .paper{padding-block:10px}
+ .tutorial .explain .theory .body{font-size:16px;line-height:1.7}
+ .split .figBox svg{max-height:30vh}
+ .split .ctlBox{padding:10px 14px;gap:6px}
+ .tutorial .sheet{gap:9px}
+ #home[data-level="1"] .stageHeading{min-height:36vh;padding-block:16px}
+ #home.wide{padding-block:14px}
+ #home .banner{padding-block:14px}
+ #home #parts{margin:14px 0 12px}
+ #home[data-level="2"] .unitSummary{padding-block:7px}
+ #home .lessonRow{min-height:29px;padding-block:2px}
+}
+/* 窄窗：翻页键移到底部，题干与作答仍在一起 */
+@media(max-width:760px){
+ :root{--side:10px}
+ .tutorial .tutBar{right:66px;padding-left:10px;gap:8px}
+ .tutTitle{font-size:14px;padding:4px 10px}
+ .tutStatus{display:none}
+ .turnNext{right:10px}.turnPrev{left:10px}
+ .tutorial .stage{bottom:74px}
+ .tutorial .turn{top:auto;bottom:9px;transform:none;flex-direction:row;width:auto;max-width:42%;min-height:54px;padding:6px 14px;gap:8px;font-size:14px}
+ .turnNext{flex-direction:row-reverse!important}
+ .turn i{font-size:26px}
+ .tutorial .tutPages{height:74px;pointer-events:none}
+ .tutPages button{display:none}.tutPages button.now{display:block;padding:4px 8px;font-size:12px;box-shadow:none;background:none;max-width:24vw}
+ music-diagram.split{grid-template-columns:1fr}
+ .tutorial #quiz #choices{grid-template-columns:1fr}
+ .tutorial #mission label:has(input[type=text]){width:100%;margin-inline:0}
+ .tutorial .navFoot .bridge{display:none}
+ #home[data-level="1"] #parts{grid-template-columns:1fr}
+ #home[data-level="1"] .stageHeading{min-height:0;padding:14px;gap:3px}
+ .stageUnits{display:none}
+ #home.wide{padding-top:64px}
+ .unitText{text-align:left!important}
+}
+/* 打印、极矮窗口仍可滚动 */
+@media(max-height:460px){.tutorial .turn{min-height:64px}}
+
+/* 双栏总结，省出高度 */
+.tutorial .sheet .paper,.tutorial #mission .missionBlock{margin-inline:auto}
+.tutorial #mission .missionBlock{margin:0 auto}
+.tutorial .explain .theory>.kicker{display:none}
+html.tutorial[data-room] #reading .summary{display:grid;grid-template-columns:1fr;gap:4px 32px;align-items:start}
+html.tutorial[data-room] #reading .summaryLinks{grid-column:1/-1}
+html.tutorial[data-room] #lesson #reading .workbox{border-top:0}
+html.tutorial[data-room="练习册"] #practice .feedbackDock #result,html.tutorial[data-room="练习册"] #practice .recap #result{margin:12px auto}
+html.tutorial[data-room="练习册"] #practice .recap{text-align:center}
+
+/* 十七键、二十五键排成从低到高的整行，不再折成三行 */
+@media(min-width:1000px){
+ .tutorial .exerciseKeys:has(>:nth-child(17)){max-width:1020px;grid-template-columns:repeat(17,minmax(0,1fr));gap:3px}
+ .tutorial .exerciseKeys:has(>:nth-child(25)){grid-template-columns:repeat(13,minmax(0,1fr))}
+ .tutorial .exerciseKeys:has(>:nth-child(17)) button{font-size:13px;min-height:62px}
+ .tutorial .exerciseKeys:has(>:nth-child(25)) button{min-height:50px}
+}
+.tutorial .exerciseKeys:has(+.exerciseKeys+.exerciseKeys) button,.tutorial .exerciseKeys+.exerciseKeys:has(+.exerciseKeys) button{min-height:46px}
+.tutorial #tools .exerciseKeys{margin-block:5px}
+@media(max-height:800px){
+ .tutorial .tutBar{height:50px}.tutorial .unitRail{top:50px}
+ .tutorial .stage{inset-block:50px 44px}.tutorial .tutPages{height:44px}
+ .tutorial .explain .paper{padding-block:8px}
+ .tutorial .sheet{gap:8px;padding:2px 0}
+ .tutorial .explain .theory .lead{margin:0 auto}
+ .split .figBox{padding:8px 12px}.split .figBox svg{margin-top:4px;max-height:min(27vh,220px)}
+ .split .ctlBox .playerBar{grid-template-columns:repeat(4,1fr);max-width:400px}
+ .split .ctlBox .playerBar [data-play]{grid-column:1/-1;min-height:42px}
+ .split .ctlBox .playerBar>[data-re]{grid-column:span 1}
+ .split .ctlBox .playerBar select{grid-column:span 2}
+ .split .ctlBox p{font-size:15px;line-height:1.6}.split .ctlBox .small{font-size:13px}
+ .tutorial .sheet .homework,.tutorial #mission .missionBlock{padding-block:12px}
+ .tutorial .homework h2{margin:0 auto 4px}
+ .tutorial #tools .hint,.tutorial .sheet .hint{margin-top:8px;padding-block:8px}
+ .tutorial .exerciseKeys button,.tutorial .beatTools button{min-height:44px;line-height:1.35}
+ .tutorial #tools .case{margin-block:3px}
+}
+@media(max-width:760px){.tutorial .stage{bottom:74px}.tutorial .tutPages{height:74px}}
+.tutorial .sheet>*,.tutorial #mission>*{width:100%}
+.tutorial #tools>b{display:block;margin-top:2px;font-size:14px;line-height:1.5}
+.tutorial #tools .beatTools{max-width:900px;margin:3px auto}
+@media(min-width:1000px) and (max-height:800px){
+ .tutorial #tools>.textBtn{min-height:30px;margin:2px auto}
+ .tutorial #retry{padding:2px 0}
+ .tutorial .exerciseKeys:has(+.exerciseKeys+.exerciseKeys) button,.tutorial .exerciseKeys+.exerciseKeys:has(+.exerciseKeys) button{min-height:38px;font-size:13px;line-height:1.25}
+ .tutorial .exerciseKeys:has(>:nth-child(17)) button{min-height:52px}
+}
+@media(min-width:1000px) and (max-height:700px){
+ .tutorial .sheet .paper,.tutorial #mission .missionBlock{padding-block:8px}
+ .tutorial .sheet .wordList details:not([open]){padding:1px 0}.tutorial .wordList details[open]{padding:8px;margin-bottom:4px}
+ .tutorial .wordList p{margin:3px 0}.tutorial #dictionary>p{margin:2px}
+ .tutorial #tools :is(p,.row){margin-block:4px}.tutorial .sheet .hint{margin-top:5px;padding-block:6px}
+ .tutorial #mission label{margin-block:3px!important}.tutorial #mission input[type=text]{padding-block:6px;margin-top:2px}
+ .tutorial #mission .navFoot{margin-top:6px;padding-block:8px}
+}
+@media(min-width:1000px) and (max-height:700px){.tutorial #tools .beatTools button{min-height:40px}}
+/* 两小节鼓格并排，时间仍从左往右 */
+@media(min-width:1000px){
+ .tutorial .inline-task .it-body>div:has(>.it-grid+small){display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,auto);grid-template-columns:1fr 1fr;gap:0 22px}
+ .tutorial .inline-task .it-body>div:has(>.it-grid+small) .it-grid{margin:2px 0 6px;gap:4px}
+ .tutorial .inline-task .it-body>div:has(>.it-grid+small) .it-grid button{min-height:42px;padding:2px 0}
+}
+.tutorial .inline-task .it-sliders{max-width:640px;margin-inline:auto}
+@media(min-width:1000px) and (max-height:960px){
+ html.tutorial[data-room="练习册"] #practice>section{padding:10px 24px}
+ html.tutorial[data-room="练习册"] #practice #apply .taskMain>h2{display:none}
+ html.tutorial[data-room="练习册"] .taskMain #assignment{font-size:16px;line-height:1.6;margin-bottom:6px}
+ .tutorial .inline-task{padding:8px 14px;margin:4px 0 0}
+ .tutorial .inline-task .it-head{margin-bottom:2px}
+ .tutorial .inline-task .it-piano{height:118px;margin-block:6px}
+ .tutorial .inline-task .it-grid{margin-block:4px}.tutorial .inline-task .it-grid button{padding-block:3px}
+ .tutorial .inline-task :is(.it-controls,.it-label){margin-block:5px}
+ .tutorial .inline-task button{min-height:38px;padding-block:5px}
+ .tutorial .inline-task .it-status{margin-top:6px;padding-block:6px}
+ html.tutorial[data-room="练习册"] .taskSide{margin-top:6px}
+ html.tutorial[data-room="练习册"] #practice .recap strong{display:inline}
+ html.tutorial[data-room="练习册"] #practice .recap #result{display:inline;font-size:14px;line-height:1.6;margin:0}
+ .tutorial .inline-task iframe{margin:4px 0}
+}
+.tutorial #practice p{margin-inline:auto}
+html.tutorial[data-room="练习册"] .extensionLinks:not(:has(a:not([hidden]))){display:none!important}
+@media(min-width:1000px) and (max-height:960px){
+ .tutorial .inline-task .it-body>div:has(>.it-grid+small) .it-grid button{min-height:34px;padding:0;line-height:1.2}
+ .tutorial .inline-task .it-body>div:has(>.it-grid+small) .it-grid{margin:0 0 3px}
+ .tutorial .inline-task .it-body>div:has(>.it-grid+small){line-height:1.4}
+}
+/* 课内嵌入的创作室：工具收成短行，让卷帘尽早出现 */
+html[data-inline][data-page="创作室"] #studio{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+html[data-inline][data-page="创作室"] #studio>*{width:100%}
+html[data-inline][data-page="创作室"] #studio>:is(.between:first-child,#labTask:not([hidden])){width:auto;flex:1 1 360px;margin:0!important;padding:4px 8px!important;display:flex;justify-content:center;border:0}
+html[data-inline][data-page="创作室"] #studio #labTask{flex-wrap:wrap}
+html[data-inline][data-page="创作室"] #studio #labTask>*{margin:0}
+html[data-inline][data-page="创作室"] #studio>section{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:2px 0!important;padding:0 10px 8px!important}
+html[data-inline][data-page="创作室"] #studio>section>*{margin:0!important}
+html[data-inline][data-page="创作室"] #studio>section>:is(#timing,#board,details,#advice,#tutor,.between:first-child,.row:has(#play)){width:100%}
+html[data-inline][data-page="创作室"] #studio>section>:is(.between:first-child,.row:has(#play)){padding:5px 10px!important}
+html[data-inline][data-page="创作室"] #studio>section>.editorLabel{display:none}
+html[data-inline][data-page="创作室"] #studio :is(button,select,input[type=text],input[type=number]){min-height:34px;padding-block:3px}
+html[data-inline][data-page="创作室"] #studio #roll button{min-height:0;height:21px;padding-block:0}
+html[data-inline][data-page="创作室"] #studio #board{padding:2px}
+html[data-inline][data-page="创作室"] #studio details{padding:2px 8px}
+html[data-inline][data-page="创作室"] #studio details summary{padding:5px 0}
+/* 填歌词的一课，歌词格放在卷帘之前 */
+html[data-inline="34"][data-page="创作室"] #studio>section>details:has(#tags){order:-1}
+html[data-inline="34"][data-page="创作室"] #studio details:has(#tags)>:is(p,.row){display:none}
+.tutorial #scorecard .notation{max-width:620px;margin:10px auto;border-radius:12px}
+html.tutorial[data-room] #reading .summary:has(#contextBox:not([hidden])){grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+#home #previousWork{order:-1;min-height:40px;display:inline-flex;align-items:center;padding:5px 14px;border:1px solid #ffffff55;border-radius:10px;color:#e0f2ea;font-size:14px;font-weight:600}
+#home #previousWork[hidden]{display:none}
+html[data-sy-tools].tutorial body{padding:0}
+
+/* 让分页容器仅计算可见内容，避免空分组和旧栅格留下间距 */
+html.tutorial .stage{gap:0}
+.tutorial .sheet.explain:not(:has(>.paper:not(.offPage))){display:none}
+html.tutorial[data-room="练习册"] #lesson[data-sub="0"] #apply .taskSide{display:none}
+html.tutorial[data-room="练习册"] #lesson[data-sub="1"] #apply .taskSide{display:flex}
+html.tutorial[data-room="练习册"] #lesson #inlinePractice .lessonCard{margin:2px auto 0;padding:5px 0}
+html.tutorial[data-room="练习册"] #lesson #inlinePractice .lessonCard>summary{cursor:pointer;color:var(--pg-green)}
+html.tutorial[data-room="练习册"] #lesson #inlinePractice .inline-task:has(.lessonCard[open])>:not(.lessonCard){display:none!important}
+html.tutorial[data-room="练习册"] #lesson #apply:has(.lessonCard[open]) #assignment{display:none}
+html[data-inline][data-page="创作室"] #studio.lessonEdit>:is(.between:has(#shelf),.supplement),
+html[data-inline][data-page="创作室"] #studio.lessonEdit>section>.between:first-child,
+html[data-inline][data-page="创作室"] #studio.lessonEdit>section>details:not(:has(#tags)),
+html[data-inline]:not([data-inline="34"]) #studio.lessonEdit>section>details:has(#tags),
+html[data-inline]:not([data-inline="24"]) #studio.lessonEdit>section>.row:has(#chord){display:none!important}
+html[data-inline="24"][data-page="创作室"] #studio.lessonEdit>section>.row:has(#chord){display:flex!important}
+html[data-inline="34"][data-page="创作室"] #studio.lessonEdit>section>details:has(#tags){display:block!important}
+html[data-inline="34"] #studio.lessonEdit>section>details:has(#tags) summary{font-size:14px}
+html[data-inline] #studio.lessonEdit>section:has(#roll){gap:3px 10px;padding:4px!important}
+html[data-inline] #studio.lessonEdit #roll button{height:21px}
+html[data-inline] #studio.lessonEdit #roll{gap:2px}
+html[data-inline] #studio.lessonEdit #board{margin:0!important;padding:0}
+html[data-inline] #studio.lessonEdit #labTask{padding-block:0!important}
+html[data-inline] #studio.lessonEdit #labTask .row{justify-content:center}
+html[data-inline] #studio.lessonEdit #bars{flex:1}
+html[data-inline] #studio.lessonEdit #timing{display:none}
+html[data-inline] #studio.lessonEdit #tags input::placeholder{color:var(--pg-dim);opacity:1}
+html.tutorial .turn:disabled{color:var(--pg-dim)}
+@media(max-width:760px){
+ .tutorial .tutTitle{min-width:0;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+ .tutorial .railOpen{flex:none;min-width:48px;padding-inline:6px}
+ .tutorial .tutBar{gap:5px}
+ .tutorial .sheet .paper{padding:12px}
+ .tutorial .stage .sheet .showRow{padding:0}
+ .tutorial .stage .sheet .homework{padding:10px}
+ .tutorial .stage .sheet .homework>h2{font-size:17px;line-height:1.55}
+ .tutorial #tools .case{margin-inline:0}
+ .tutorial .figBox svg text{font-size:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #home .stageSection{animation:syAppear .16s ease-out}
+ .inline-task .it-grid button.filled:not(.sounding){animation:syPlaced .12s ease-out}
+}
+@keyframes syAppear{from{opacity:.4}}
+@keyframes syPlaced{from{transform:scale(.94)}}
+
+/* 软件操作卡在课程内有自己的步骤，不重复显示顶栏与作品管理区。 */
+html[data-inline].inlineCard .cardPage .stepMeter{margin:4px 0}
+html[data-inline].inlineCard .cardPage .refTitle{display:none}
+html[data-inline].inlineCard .cardPage :is(#tag,#heading){display:inline-block;vertical-align:middle;margin:0 10px 0 0}
+html[data-inline].inlineCard .cardPage #heading{font-size:20px}
+html[data-inline].inlineCard .cardPage #step{margin:6px 0 10px;max-width:none;font-size:16px;line-height:1.6}
+html[data-inline].inlineCard .cardPage #material{padding:6px 12px}
+html[data-inline].inlineCard .cardPage #check{margin-top:8px;padding-block:6px}
+html[data-inline].inlineCard .cardPage footer{position:static;margin:4px 0 0;padding:6px 0 0}
+html[data-inline].inlineCard .cardPage .helpRow{margin:0}
+html[data-inline].inlineCard .cardPage #detail summary{padding-block:5px}
+html[data-inline].inlineCard .cardPage .selfNote{margin-bottom:0}
+html[data-inline].inlineCard .cardPage #manual{padding-block:5px}
+html[data-inline].inlineCard .cardPage .stepMeter span{line-height:22px}
+html.tutorial #lesson #inlinePractice .inline-task:has(.it-body>iframe) .it-head{display:none}
+html.tutorial #lesson #inlinePractice .inline-task:has(.it-body>iframe){padding:0;border:none}
+html.tutorial #lesson #inlinePractice iframe{margin:0}
+html.tutorial #lesson #inlinePractice .inline-task:has(.lessonCard[open]){padding-block:0}
+html.tutorial #lesson #inlinePractice .inline-task:has(.lessonCard[open]) .lessonCard{border:none}
+@media(min-width:1000px) and (max-height:800px){
+ html.tutorial #lesson #practice>section:has(.it-body>iframe){padding:6px 8px}
+ html.tutorial #lesson #practice>section:has(.inline-task audio) .it-head{display:none}
+ html.tutorial #lesson #practice>section:has(.inline-task audio) .it-controls{margin-block:2px}
+}
+html[data-inline] #studio.lessonEdit #labTask:not([hidden]){display:flex;gap:3px}
+html[data-inline] #studio.lessonEdit>section{margin:0!important}
+html[data-inline="34"] #studio.lessonEdit #tags{margin-top:0}
+html[data-inline="34"] #studio.lessonEdit details:has(#tags)>summary{padding:0;font-size:13px}
+html[data-inline] body{background-color:var(--pg-bg)!important}
+html.tutorial .tutBar{pointer-events:none}
+html.tutorial .tutBar>*{pointer-events:auto}
+html.tutorial .stage :is(button,a,textarea,input,select):focus-visible{outline:3px solid #bf791a;outline-offset:-2px}
+
+/* 窄屏单列时让八拍和琴键按乐句分行。 */
+@media(max-width:760px){
+ html.tutorial #tools .exerciseKeys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+ html.tutorial #tools .exerciseKeys:has(>button:nth-child(8):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+ html.tutorial #tools .exerciseKeys button{font-size:13px;line-height:1.35;min-width:0;min-height:44px;padding:3px 0}
+ html.tutorial #tools :is(p,.row){margin-block:4px}
+ html.tutorial #tools .row button{font-size:14px;min-height:42px;padding-inline:9px}
+ html.tutorial #tools .row{gap:5px}
+ html.tutorial .sheet #dictionary .wordList details:not([open]){padding:3px 0}
+ html.tutorial .sheet #dictionary .wordList summary{line-height:1.55}
+ html.tutorial #dictionary>p{margin:4px auto}
+ html.tutorial #mission .missionBlock:has(textarea){padding:10px 13px}
+ html.tutorial #mission .missionBlock>label{margin-block:4px}
+ html.tutorial #mission .missionBlock textarea{min-height:50px;height:54px;resize:vertical}
+ html.tutorial #mission .missionBlock h2{font-size:18px;line-height:1.45}
+ html.tutorial #mission .missionBlock .hint{padding:6px 12px;margin-top:6px}
+ html.tutorial #mission .navFoot{margin:8px auto 0;padding:9px 12px;gap:6px}
+ html.tutorial #lesson #practice>section{padding:10px}
+ html.tutorial #lesson #practice #apply .taskMain>h2{display:none}
+ html.tutorial #lesson #practice .taskMain #assignment{margin:0 0 8px;font-size:16px;line-height:1.55}
+ html.tutorial .inline-task .it-grid{margin:5px 0}
+ html.tutorial .inline-task .it-controls{gap:6px;margin:6px 0}
+ html.tutorial .inline-task .it-controls button{font-size:14px;padding-inline:9px}
+ html.tutorial .inline-task .it-grid:has([data-pulse]){grid-template-columns:repeat(8,minmax(0,1fr))}
+ html.tutorial .inline-task .it-status{padding:7px;margin-top:6px}
+ html.tutorial .inline-task .it-body>div:has(>.it-grid+small) .it-grid{margin:0 0 2px}
+ html.tutorial .inline-task .it-body>div:has(>.it-grid+small) .it-grid button{padding:1px;line-height:1.25;min-height:38px}
+ html.tutorial .inline-task .it-body>div:has(>.it-grid+small){line-height:1.4}
+}
+@media(min-width:400px) and (max-width:760px){
+ html.tutorial #tools .exerciseKeys:has(>button:nth-child(8):last-child){grid-template-columns:repeat(8,minmax(0,1fr))}
+ html.tutorial #tools .exerciseKeys:has(>button:nth-child(8):last-child) button{font-size:12px;line-height:1.35}
+}
+@media(max-width:375px){
+ html.tutorial #tools .exerciseKeys{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+
+.barChoices{display:none}
+@media(max-width:999px){
+ .inline-task .barChoices{display:flex;justify-content:center;gap:8px;margin:6px auto}
+ .inline-task .barChoices button{min-height:40px;padding:5px 14px}
+ .inline-task .drumBars>.restBar,.inline-task .drumBars>b{display:none!important}
+ .inline-task:has(.barChoices) .it-head{display:none}
+ .inline-task:has(.barChoices) .it-label{font-size:14px;margin:3px 0}
+ .inline-task:has(.barChoices) audio{height:35px}
+ .inline-task:has(.barChoices) .it-controls button{min-height:38px}
+}
+@media(max-width:760px){
+ .tutorial #mission>.navFoot:not(.offPage){align-self:center}
+ html.tutorial .sheet .wordList details:not([open]){padding:1px 0}
+ html.tutorial #tools .exerciseKeys:has(>button:nth-child(8):last-child) button{line-height:1.25;min-height:42px}
+ html.tutorial .sheet .homework #tools .row{margin:3px 0}
+ html.tutorial .sheet .homework #tools>.textBtn{margin:0 auto;min-height:32px}
+}
+
+/* ==================== 004 宽屏分栏 ====================
+   窗口足够大时，把同一课的相关内容并排放进一页并撑满窗口。
+   .dense 与 data-layout 由 排版.js 加上；放不下或窄窗时不加，沿用上面的逐块翻页。 */
+
+/* 一级：三类，各节直接可见 */
+#home[data-level="1"] .stageSection{flex-direction:column}
+#home[data-level="1"] .stageHeading{flex:none;min-height:0;padding:18px 22px 14px;gap:4px;background:var(--pg-soft);border-bottom:1px solid var(--pg-line)}
+#home[data-level="1"] .stageHeading>p{max-width:30em}
+#home .stageUnits{flex:1;display:flex;flex-direction:column;margin:0;padding:8px;gap:4px;line-height:1.6}
+#home .stageUnits li{flex:1;display:flex}
+#home .stageUnit{flex:1;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:10px 14px;border-radius:11px;color:var(--pg-ink);text-decoration:none}
+#home .stageUnit:hover,#home .stageUnit.nowRow{background:var(--pg-soft)}
+#home .stageUnit .between{margin:0;gap:10px;flex-wrap:nowrap}
+#home .stageUnit strong{font-size:17px}
+#home .stageUnit small{color:var(--pg-dim);font-size:13.5px;line-height:1.6}
+#home .stageUnit .between small{white-space:nowrap}
+#home .stageUnit .unitGoal{font-size:15px}
+#home .stageSection>.enter{display:flex;justify-content:space-between;align-items:center;padding:11px 22px;border-top:1px solid var(--pg-line);color:var(--pg-green);text-decoration:none}
+#home .stageSection>.enter:hover{background:var(--pg-soft)}
+#home .stageSection>.enter small{color:var(--pg-dim)}
+
+/* 二级：左选节，右列全部单元 */
+#home[data-level="2"] .stageSection{display:grid;grid-template-columns:230px minmax(0,1fr);background:var(--pg-card);border-color:var(--pg-line)}
+#home .unitTabs{grid-row:1;display:flex;flex-direction:column;gap:6px;padding:12px;background:var(--pg-soft);border-right:1px solid var(--pg-line)}
+#home[data-level="2"] .unitTabs .unitSummary{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex:0 1 190px;width:100%;padding:14px 12px;border:1px solid transparent;border-radius:12px;background:none;color:var(--pg-ink);text-align:center;white-space:normal;font-weight:400}
+#home .unitTabs .unitSummary:after{content:none}
+#home .unitTabs .unitSummary:hover{background:var(--pg-card)}
+#home .unitTabs .unitSummary[aria-selected=true]{background:var(--pg-card);border-color:var(--pg-green)}
+#home .unitTabs .unitText{flex:none;min-width:0}
+#home .unitTabs .unitText strong{font-size:17px;line-height:1.5}
+#home .unitTabs small{color:var(--pg-dim);font-size:13.5px;line-height:1.6;margin:0}
+#home .courseUnit{grid-row:1;grid-column:2;min-width:0;background:none}
+#home .courseUnit[hidden]{display:none}
+#home[data-level="2"] .unitBody{height:100%;display:flex;flex-direction:column;gap:10px;padding:14px 18px}
+#home .unitProof{display:flex;align-items:center;gap:8px 22px;margin:0;padding:10px 18px;text-align:left;background:var(--pg-soft)}
+#home .unitProof .proofText{flex:1;min-width:0}
+#home .unitProof p{font-size:14.5px;line-height:1.7;margin:0}
+#home .unitProof .row{margin:0;flex:none}
+#home .unitProof .btn{font-size:14px;min-height:38px;padding:5px 14px}
+#home .outline{flex:1;display:block;columns:220px;column-gap:18px}
+#home .outline.detailed{columns:330px}
+#home .outline.roomy{columns:3 280px}
+#home .topicGroup{break-inside:avoid;padding:0 0 12px}
+#home .topicGroup>summary{font-size:15px}
+#home .outline .lessonRow{font-size:15px;padding:4px 6px;min-height:30px;align-items:baseline}
+#home .lessonName{min-width:0}
+#home .lessonBrief{display:block;white-space:normal!important;margin:1px 0 2px 2.6em;font-size:13.5px;line-height:1.6;color:var(--pg-dim);font-weight:400}
+#home .roomy .lessonRow{padding:10px 8px;font-size:16px}
+#home .roomy .lessonBrief{font-size:14.5px;line-height:1.7}
+@media(min-width:1000px){
+ #home.wide{max-width:min(1640px,calc(100vw - 160px));padding-inline:0;min-height:calc(100dvh - 10px);box-sizing:border-box;display:flex;flex-direction:column;padding-block:18px}
+ #home[hidden]{display:none!important}
+ #home #parts{flex:1;margin:14px 0}
+ #home #parts[hidden]{display:none}
+ #home .banner{padding:14px 28px}
+ #home[data-level="2"] #parts{margin:12px 0 0;display:grid;grid-template-columns:1fr}
+}
+@media(max-width:999px){
+ #home[data-level="1"] #parts{grid-template-columns:1fr}
+ #home[data-level="2"] .stageSection{grid-template-columns:1fr}
+ #home .unitTabs{flex-direction:row;border-right:0;border-bottom:1px solid var(--pg-line)}
+ #home[data-level="2"] .unitTabs .unitSummary{flex:1;padding:8px}
+ #home .unitTabs .unitText small{display:none}
+ #home .courseUnit{grid-row:2;grid-column:1}
+}
+@media(max-width:760px){
+ #home .stageUnits{display:flex}
+ #home .stageUnit .unitTopics,#home .unitTabs .unitProgress{display:none}
+ #home .unitProof{flex-direction:column}
+ #home .unitTabs{padding:6px;gap:2px}
+ #home .unitTabs .unitText{text-align:center!important}
+ #home .unitTabs .unitText strong{font-size:14px}
+}
+
+/* 三级：分栏共用 */
+.dense{--side:80px}
+.dense .turnPrev{left:10px}.dense .turnNext{right:12px}
+.tutorial.dense .turn{width:58px;min-height:96px;padding:8px 2px}
+.tutorial.dense .stage[data-layout]{display:grid!important;gap:10px 12px;align-content:stretch;padding:2px 4px;scrollbar-gutter:auto}
+.dense .stage[data-layout]::before,.dense .stage[data-layout]::after{display:none}
+.tutorial.dense .stage[data-layout]>*,.tutorial.dense #lessonPage[data-layout]>.maincol>*{max-width:none;margin:0}
+.dense .stage[data-layout] .sheet:not(.offPage):not([hidden]){display:contents}
+.tutorial.dense .stage[data-layout] :is(.sheet .paper,.navFoot){margin:0;max-width:none;width:auto;min-width:0}
+/* 卡片等高时，内容在卡片里上下居中 */
+.dense .stage[data-layout] :is(.theory,.summary,#quiz,[data-sheet=score] .paper):not(.offPage){align-content:center}
+html.dense[data-room] #reading .summary{align-content:center}
+
+/* 讲解：理论通栏 → 左图右键 → 总结；谱例与总结并排，词典在右侧整列 */
+.dense .stage[data-layout=learn]{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(min-content,1fr) auto}
+.dense [data-layout=learn] :is(.theory,.showRow,.summary){grid-column:1/3}
+.dense [data-layout=learn] .theory{grid-row:1}.dense [data-layout=learn] .showRow{grid-row:2}.dense [data-layout=learn] .summary{grid-row:3}
+.dense [data-layout=learn]:has([data-sheet=score]:not(.offPage)) .summary{grid-column:1}
+.dense [data-layout=learn] [data-sheet=score] .paper{grid-row:3;grid-column:2;padding:8px 16px}
+.dense [data-layout=learn] #scorecard .notation{margin:4px auto;max-width:520px}
+.dense [data-layout=learn] #scorecard .notation svg{max-height:120px}
+.dense [data-layout=learn] [data-sheet=score] h2{font-size:16px;margin:0}
+.dense [data-layout=learn] #scorecard .row{margin:4px 0 0}
+.dense .stage[data-layout=learn]:has(#dictionary:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(330px,.72fr)}
+.dense [data-layout=learn] #dictionary:not([hidden]){grid-column:3;grid-row:1/4;height:0;min-height:100%;overflow:auto;padding:14px 16px;scrollbar-width:thin}
+.dense [data-layout=learn] .wordList{display:block}
+.dense [data-layout=learn] .wordList details:not([open]){padding:5px 0;border-top:1px solid var(--pg-line)}
+.dense [data-layout=learn] .wordList details[open]{padding:10px 12px;margin:6px 0}
+.dense .explain .theory>*,.dense .stage .explain .summary :is(p,.story,.example){max-width:62em}
+.dense .stage[data-layout] .theory .body{font-size:17px;line-height:1.75}
+.dense .stage[data-layout] .showRow:not(.offPage){display:flex;flex-direction:column}
+.dense .stage[data-layout] music-diagram.split{flex:1;width:100%;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr)}
+.dense .stage[data-layout] .figBox svg{flex:1 1 0;height:0;min-height:200px;max-height:none;width:100%}
+.dense .stage[data-layout] .figBox .animTop{flex:none}
+.dense .stage[data-layout] .ctlBox .playerBar{max-width:400px}
+
+/* 判断与练习：左边判断，右边动手 */
+.dense .stage[data-layout=work]{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);grid-template-rows:auto minmax(min-content,1fr) auto}
+.dense [data-layout=work] .theory{grid-column:1/-1;grid-row:1;padding-block:8px;background:var(--pg-soft);border-color:transparent}
+.dense [data-layout=work] .theory .lead{display:none}
+.dense .stage[data-layout=work] .theory .body{font-size:15.5px;line-height:1.7}
+.dense [data-layout=work] .homework:not(.offPage){display:flex;flex-direction:column;justify-content:center;gap:var(--work-gap,14px)}
+.dense [data-layout=work] .homework>*{flex:none}
+.dense [data-layout=work] #tools{display:flow-root}
+.dense [data-layout=work] #quiz{grid-column:1;grid-row:2;padding:16px 20px}
+.dense [data-layout=work] .homework{grid-column:2;grid-row:2}
+.dense [data-layout=work] .navFoot{grid-column:1/-1;grid-row:3;padding:9px 16px}
+.dense [data-layout=work] #quiz #choices{margin:10px 0}
+.dense [data-layout=work] :is(#quiz,.homework) .hint{max-width:none;margin:8px 0 0}
+.dense [data-layout=work] .homework h2{font-size:18px;line-height:1.65}
+.dense [data-layout=work] #tools .case{width:calc(50% - 20px)}
+
+/* 准备课：左讲解，右试一试 */
+.dense .stage[data-layout=prep]{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:auto minmax(min-content,1fr) auto auto auto}
+.dense [data-layout=prep] :is(.theory,.showRow,.summary){grid-column:1}
+.dense [data-layout=prep] .theory{grid-row:1}.dense [data-layout=prep] .showRow{grid-row:2}.dense [data-layout=prep] .summary{grid-row:3/6}
+.dense [data-layout=prep] .workbox{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;justify-content:center;padding:16px 22px}
+.dense [data-layout=prep] .workbox>*{width:100%}
+.dense [data-layout=prep] #teacher{grid-column:2;grid-row:3}
+.dense [data-layout=prep] .navFoot{grid-column:2;grid-row:4;padding:9px 14px}
+.dense [data-layout=prep] .footnote{grid-column:2;grid-row:5;margin:0}
+.dense .stage[data-layout=prep] music-diagram.split{grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr)}
+.dense [data-layout=prep] .ctlBox{padding:10px}
+
+/* 九节实践：两块并排 */
+.dense .stage[data-layout=mission]{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(min-content,1fr) auto}
+.dense #mission[data-layout] .banner{grid-column:1/-1;grid-row:1;padding:10px 24px}
+.dense #mission[data-layout] .missionBlock{grid-row:2;margin:0;align-content:center}
+.dense #mission[data-layout] .navFoot{grid-column:1/-1;grid-row:3;margin:0;padding:9px 16px}
+.dense #mission[data-layout] label:has(input[type=text]){min-width:0;width:calc(50% - 18px)}
+
+/* 练习册：听辨 | 理解；实作 | 核对 */
+.aheadBox{display:none}
+html.dense[data-room="练习册"] #lesson:is([data-layout=ear],[data-layout=apply]){grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+html.dense[data-room="练习册"] #lesson[data-layout] #practice:not([hidden]){display:flex;flex-direction:column;gap:8px;width:100%}
+html.dense[data-room="练习册"] #lesson[data-layout] #practice>section{flex:1;margin:0;padding:14px 18px;max-width:none}
+html.dense[data-room="练习册"] #lesson[data-layout=ear] #practice>section{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:10px 24px}
+.dense [data-layout=ear] #practice>section>.between{display:none}
+.dense [data-layout=ear] #listen,.dense [data-layout=ear] #listen[hidden]{display:flex!important;flex-direction:column;justify-content:center;grid-column:1;grid-row:1;min-width:0}
+.dense [data-layout=ear] #listen>*{flex:none}
+.dense [data-layout=ear] #think:not([hidden]),.dense [data-layout=ear] .aheadBox:has(+#think[hidden]){display:flex;flex-direction:column;justify-content:center;grid-column:2;grid-row:1;padding:16px 20px;border-radius:14px;background:var(--pg-soft);text-align:center}
+.dense [data-layout=ear] .aheadBox{color:var(--pg-dim);gap:6px}.dense .aheadBox p{margin:0}
+.dense [data-layout=ear] #think #options{display:flex;flex-direction:column;gap:10px;width:100%}
+.dense body[data-phase="2"] [data-layout=ear] :is(.listenTools,#breakdown,#diagram,.supplement:has(#prelude)){display:none}
+.dense [data-layout=ear] .feedbackDock{grid-column:1/-1;grid-row:2}
+html.dense[data-room="练习册"] #practice .feedbackDock #result{margin:0;max-width:none}
+html.dense[data-room="练习册"] #lesson[data-layout=apply] #apply:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 270px;grid-template-rows:1fr auto;gap:10px 18px;align-items:stretch}
+html.dense[data-room="练习册"] #lesson[data-layout=apply] #apply .taskMain{display:block!important;align-content:center;grid-column:1;grid-row:1/3;min-width:0}
+html.dense[data-room="练习册"] #lesson[data-layout=apply] #apply .taskSide{display:flex!important;grid-column:2;grid-row:1;margin:0;max-width:none;justify-content:center;padding:12px 14px;border-radius:12px;background:var(--pg-soft)}
+html.dense[data-room="练习册"] #lesson[data-layout=apply] #apply .finishTask{display:flex!important;grid-column:2;grid-row:2;margin:0;padding:12px;align-self:end;border-radius:12px;border:1px solid var(--pg-line)}
+html.dense[data-room="练习册"] #lesson[data-layout=apply] .finishTask label{font-size:15px}
+.dense [data-layout=apply] .taskSide>:is(.repeatRow,.supplement){display:flex!important}
+.dense [data-layout=apply] .taskSide>.supplement{display:block!important}
+.dense [data-layout=apply] .extensionLinks:has(a:not([hidden])){display:flex!important}
+html.dense[data-room="练习册"] #lesson[data-layout=apply] #practice>section{display:flex;flex-direction:column}
+html.dense[data-room="练习册"] #lesson[data-layout=apply] #practice>section>#apply{flex:1}
+html.dense[data-room="练习册"] #lesson[data-layout=apply] #practice>section>.between{display:none}
+html.dense[data-room="练习册"] #lesson[data-layout=apply] #practice>section>.navFoot{display:flex!important;padding-top:8px;margin-top:8px}
+html.dense[data-room="练习册"] #lesson[data-layout=apply] #practice>.lessonTools{display:none}
+.dense [data-layout=apply] #memo{min-height:110px;text-align:left}
+.dense [data-layout=ear] #task,.dense [data-layout=ear] #question{font-size:21px;line-height:1.6}
+.dense [data-layout=ear] .aheadBox strong{color:var(--pg-ink)}.dense .aheadBox p+strong{margin-top:22px}
+html.dense[data-room="练习册"] #lesson[data-layout=ear] #listen .answerRow button{min-width:170px;min-height:50px}
+.dense [data-layout=ear] #listen>*{margin-block:7px}
+#home .planTitle{display:block;text-align:center;font-size:15px;color:var(--pg-green);padding:4px 0 6px;border-bottom:1px solid var(--pg-line)}
+#home .planSteps{margin:10px 0;padding-left:2em;line-height:1.9;font-size:16px}
+#home .planNote{margin:0;padding:10px 14px;border-radius:10px;background:var(--pg-soft);font-size:14.5px;line-height:1.75}
+/* 高窗口里放大可操作的格子和琴键，不留白 */
+@media(min-height:860px){
+ .dense [data-layout=work] .beatTools button{min-height:62px}
+ .dense .stage[data-layout] .theory .body{font-size:18px}
+ .dense .stage[data-layout=work] .theory .body{font-size:16px}
+ .dense .stage[data-layout] .explain .summary{font-size:17px}
+}
+@media(min-width:1100px) and (min-height:760px){
+ .dense [data-layout=apply] .inline-task .it-piano{height:170px;max-width:760px}
+}
+#home .lessonName{padding-left:2.6em;text-indent:-2.6em}
+#home .lessonBrief{margin-left:0;text-indent:0}
+/* 第三类单元少，三节并排 */
+#home[data-level="2"] .allUnits{grid-template-columns:repeat(3,minmax(0,1fr))}
+#home .allUnits .unitTabs{display:none}
+#home .allUnits .courseUnit{grid-column:auto}
+#home .allUnits .courseUnit+.courseUnit{border-left:1px solid var(--pg-line)}
+#home .unitHead{text-align:center}#home .unitHead h2{margin:2px 0;font-size:20px}#home .unitHead p{margin:0;font-size:15px;color:var(--pg-dim)}
+#home .allUnits .unitProof{flex-direction:column;align-items:stretch}
+#home .allUnits .unitProof .row{justify-content:center}
+#home .allUnits .outline{columns:1}
+#home .allUnits .outline .lessonRow{padding:6px 8px}
+@media(max-width:999px){#home[data-level="2"] .allUnits{grid-template-columns:1fr}#home .allUnits .courseUnit{grid-row:auto}#home .allUnits .courseUnit+.courseUnit{border-left:0;border-top:1px solid var(--pg-line)}}
+.dense #mission[data-layout=mission] .missionBlock{font-size:17px}
+.dense #mission[data-layout=mission] .missionBlock>*{margin-block:14px}
+html.dense[data-room="练习册"] #lesson[data-layout=apply] .recap strong{display:block!important;margin-bottom:4px}
+/* 大窗口整体放大，不把小字号留在大片空白里 */
+:root{--z:1}
+@media(min-width:1700px) and (min-height:860px){:root{--z:1.14}}
+@media(min-width:2200px) and (min-height:1150px){:root{--z:1.4}}
+.tutorial.dense .stage{zoom:var(--z);inset:calc(58px/var(--z)) calc(var(--side)/var(--z)) calc(54px/var(--z))}
+@media(max-height:800px){.tutorial.dense .stage{inset:50px var(--side) 44px}}
+@media(min-width:1700px) and (min-height:860px){
+ #home.wide{zoom:var(--z);max-width:calc((100vw - 160px)/var(--z));min-height:calc((100dvh - 12px)/var(--z))}
+}
+@media(min-width:1000px) and (min-height:880px){#home .outline:not(.detailed) .lessonRow{min-height:36px}}
+#home .allUnits .planNote{display:none}
+@media(max-height:900px){#home .allUnits .unitLead{display:none}#home .allUnits .planSteps{font-size:15px;line-height:1.75;margin:6px 0}#home .allUnits .unitBody{gap:8px}}
+@media(min-width:1000px) and (max-height:1000px){
+ #home .allUnits .unitHead p{display:none}
+ #home .allUnits .topicGroup{padding-bottom:4px}
+ #home .allUnits .outline .lessonRow{padding:3px 8px;font-size:15px}
+ #home .allUnits .lessonBrief{font-size:13.5px;line-height:1.5}
+ #home .allUnits .unitProof{gap:6px;padding:8px 14px}
+ #home[data-level="2"] .banner{padding-block:10px}
+}
+#home.lean :is(.lessonBrief,.unitTopics,.planNote,.allUnits .unitLead){display:none}
+#home.tight .lessonRow{min-height:25px!important;padding-block:2px!important;font-size:14.5px!important}
+#home.tight .topicGroup{padding-bottom:5px}
+#home.tight .unitBody{padding:9px 14px!important;gap:7px!important}
+#home.tight .unitProof{padding:6px 14px}
+#home.tight .banner{padding-block:8px!important}
+#home.tight .stageHeading{padding:9px 18px!important}
+#home.tight .stageHeading .stageNumber{display:none}
+#home.tight .stageUnit{padding-block:5px}
+#home.tight.wide{padding-block:10px}
+#home.tight :is(#parts){margin:9px 0 0!important}#home.tight .library{margin-top:8px}
+#home.tight .unitTabs .unitText small{display:none}
+.dense #mission .clipPool{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dense #mission input[type=file]{width:100%;min-width:0}
+/* 两段正文并排，省出高度给图 */
+html.dense[data-room="练习册"] [data-layout=learn] .theory:not(.offPage){display:grid;grid-template-columns:1fr 1fr;gap:2px 36px}
+html.dense[data-room="练习册"] [data-layout=learn] .theory>:not(.body){grid-column:1/-1}
+html.dense[data-room="练习册"] [data-layout=learn] .theory .body{margin:2px 0;max-width:none}
+@media(max-height:760px){.dense .stage[data-layout] .theory .body{font-size:16px;line-height:1.65}.dense .stage[data-layout] .figBox svg{min-height:170px}}
+#home.tight .unitTabs .unitSummary{flex:0 1 auto!important;padding-block:9px!important}
+html.dense[data-room] #reading .summary:has(#contextBox:not([hidden])){grid-template-columns:1fr 1fr}
+html.dense[data-room] #reading .theory .body{font-size:16.5px}
+#home.tight .outline:not(.detailed){columns:178px;column-gap:12px}
+@media(max-height:780px){
+ .dense [data-layout=prep] .workbox{padding:8px 18px}
+ .dense [data-layout=prep] .workbox>:is(.instruction,.kicker,.scene,#actions,#help){margin-block:5px!important}
+ .dense [data-layout=prep] .workbox .scene svg{max-height:150px}
+ .dense [data-layout=prep] .workbox :is(.keys){zoom:.86}
+ .dense [data-layout=prep] .navFoot{padding:5px 12px!important}.dense [data-layout=prep] .navFoot .bridge span{font-size:13.5px}
+ .dense [data-layout=prep] .footnote{padding:0!important;min-height:0}.dense [data-layout=prep] .footnote button{min-height:30px;padding-block:2px}
+ .dense .stage[data-layout=prep]{gap:7px 12px}
+}
+@media(min-width:1100px) and (max-height:780px){
+ html.dense[data-room="练习册"] #lesson[data-layout] #practice>section{padding:8px 14px}
+ html.dense[data-room="练习册"] #lesson[data-layout=apply] #apply .taskSide{padding:8px 12px;gap:4px}
+ html.dense[data-room="练习册"] #lesson[data-layout=apply] #apply .taskSide>*{margin-block:2px!important;padding-block:4px!important}
+ html.dense[data-room="练习册"] #lesson[data-layout=apply] #apply .finishTask{padding:6px}
+ html.dense[data-room="练习册"] #lesson[data-layout=apply] #practice>section>.navFoot{margin-top:5px;padding-top:5px}
+ .dense [data-layout=ear] #listen>*{margin-block:4px}
+ html.dense[data-room="练习册"] #lesson[data-layout=ear] .lessonTools{margin:0}
+ html.dense[data-room="练习册"] #lesson[data-layout=ear] .lessonTools>*{margin:0;padding-block:4px}
+ .dense [data-layout=ear] #task,.dense [data-layout=ear] #question{font-size:19px;line-height:1.5}
+}
+.dense .inline-task .it-body>div:has(>.it-grid+small) .it-grid button{min-height:34px;padding:0;line-height:1.2}
+.dense .inline-task .it-body>div:has(>.it-grid+small) .it-grid{margin:0 0 3px}
+
+/* 004 本地合并：移动到理解题后，保留重听入口，收起已完成的听辨选项。 */
+html.dense[data-room="练习册"] body[data-phase="2"] #lesson[data-layout=ear] #listen .answerRow{display:none}
+@media(min-width:1100px) and (max-height:800px){
+ html.dense[data-room="练习册"] #lesson[data-layout=ear] #listen #score{min-height:0;margin-block:2px;padding-block:5px}
+ html.dense[data-room="练习册"] #lesson[data-layout=ear] #listen #score svg:has(rect){min-height:0;max-height:148px}
+ html.dense[data-room="练习册"] #lesson[data-layout=ear] #listen #score svg[aria-label^="高音谱表"]{min-height:0;max-height:94px}
+ html.dense[data-room="练习册"] #lesson[data-layout=ear] #listen .controls{margin:4px 0}
+ html.dense[data-room="练习册"] #lesson[data-layout=ear] #practice .lessonTools details{padding-block:5px}
+ html.dense[data-room="练习册"] #lesson[data-layout=ear] #practice .feedbackDock #result{margin-block:4px;padding-block:8px}
+ html.dense[data-room="练习册"] #lesson[data-layout=ear] #practice>section{row-gap:4px}
+}
+@media(min-width:1100px){
+ /* 编辑器、鼓格在左栏连续展示，右栏保留自评和跨课按钮。 */
+ html.dense[data-room="练习册"] #lesson[data-layout=apply] #practice>section:has(.inline-task :is(iframe,.drumBars)){
+  display:grid;grid-template-columns:minmax(0,1fr) 260px;grid-template-rows:1fr auto auto;gap:8px 14px
+ }
+ html.dense[data-room="练习册"] #lesson[data-layout=apply] #practice>section #apply:not([hidden]):has(.inline-task :is(iframe,.drumBars)){display:contents}
+ html.dense[data-room="练习册"] #lesson[data-layout=apply] #apply:has(.inline-task :is(iframe,.drumBars)) .taskMain{grid-row:1/4}
+ html.dense[data-room="练习册"] #lesson[data-layout=apply] #practice>section:has(.inline-task :is(iframe,.drumBars))>.navFoot{grid-column:2;grid-row:3;display:grid!important;grid-template-columns:auto minmax(0,1fr);gap:5px;align-items:center;justify-content:center;margin:0;padding:5px 0 0}
+ html.dense[data-room="练习册"] #lesson[data-layout=apply] #practice>section:has(.inline-task :is(iframe,.drumBars)) .navFoot .bridge{grid-column:1/-1;grid-row:1;font-size:13px;line-height:1.5;text-align:center}
+ html.dense[data-room="练习册"] #lesson[data-layout=apply] #practice>section:has(.inline-task :is(iframe,.drumBars)) .navFoot button{font-size:14px;padding:6px;min-width:0;overflow-wrap:anywhere}
+}
+@media(min-width:1100px) and (max-height:760px){
+ html.dense[data-room="练习册"] #lesson[data-layout=apply] #practice>section:has(.inline-task :is(iframe,.drumBars)){grid-template-columns:minmax(0,1fr) 232px;gap:5px 10px;padding:5px 8px}
+ html.dense[data-room="练习册"] #lesson[data-layout=apply] #apply .taskSide{padding:5px 9px;gap:2px}
+ html.dense[data-room="练习册"] #lesson[data-layout=apply] #practice .taskMain #assignment{margin:0 auto 4px;font-size:15px}
+ html.dense[data-room="练习册"] #lesson[data-layout=apply] #practice #memo{min-height:72px}
+}
+@media(min-width:1050px) and (max-height:760px){
+ #home.tight[data-level="2"] .stageSection:not(.allUnits){grid-template-columns:185px minmax(0,1fr)}
+ #home.tight .outline:not(.detailed){column-gap:9px;columns:172px}
+ #home.tight .outline .lessonName{padding-left:1.95em;text-indent:-1.95em}
+ #home.tight .outline .lessonRow{padding:2px 1px;gap:3px;line-height:1.35}
+ #home.tight .topicGroup>summary{padding-block:2px}
+ #home.tight .unitProof .unitLead{display:none}
+}
+
+/* 课内创作室的小窗口保留全部音格；工具条合行，更多编辑仍能展开。 */
+@media(min-width:700px){
+ html[data-inline][data-page="创作室"] #studio.lessonEdit{padding:3px!important;gap:2px 6px}
+ html[data-inline] #studio.lessonEdit #handoff:not([hidden]){margin:0;padding:3px 7px;font-size:14px;line-height:1.45}
+ html[data-inline] #studio.lessonEdit #handoff .row{gap:5px}
+ html[data-inline] #studio.lessonEdit #handoff #previous{max-width:25vw;min-width:120px;flex:1}
+ html[data-inline] #studio.lessonEdit #handoff small{font-size:12px}
+ html[data-inline] #studio.lessonEdit>section:has(#roll){margin:0!important;padding:3px!important;gap:2px 8px}
+ html[data-inline] #studio.lessonEdit>section>.row:not(:has(#play)){gap:4px}
+ html[data-inline] #studio.lessonEdit>section :is(button,select):not(#roll *){padding-inline:9px}
+ html[data-inline] #studio.lessonEdit>section>.between:has(#undo){flex:1 1 242px;width:auto;flex-wrap:nowrap;gap:5px}
+ html[data-inline] #studio.lessonEdit #bars{flex:1 1 140px;min-width:0;max-width:100%}
+ html[data-inline] #studio.lessonEdit>section>.between:has(#undo) .row{flex:none;gap:4px}
+ html[data-inline] #studio.lessonEdit #position{line-height:1.35}
+ html[data-inline] #studio.lessonEdit #labTask{padding:0!important}
+ html[data-inline] #studio.lessonEdit #labTask .row{gap:6px}
+ html[data-inline] #studio.lessonEdit #board #roll{gap:1px}
+ html[data-inline] #studio.lessonEdit #board #roll button{height:20px}
+ html[data-inline] #studio.lessonEdit #tags input{padding:4px 1px}
+}
+@media(min-width:1100px) and (max-height:780px){
+ html.dense[data-room="练习册"] #lesson[data-layout=apply] #practice #inlinePractice .inline-task:has(.it-body>iframe) .lessonCard{padding-block:0}
+ html.dense[data-room="练习册"] #lesson[data-layout=apply] #practice .lessonCard>summary{padding:3px 0;line-height:1.4}
+ html.dense[data-room="练习册"] #lesson[data-layout=apply] #practice #apply:has(.it-body>iframe) .taskSide{gap:0}
+ html.dense[data-room="练习册"] #lesson[data-layout=apply] #practice #apply:has(.it-body>iframe) .taskSide .supplement{margin:0}
+}
+
+@media(min-width:1100px) and (max-height:700px){
+ html.dense #lesson[data-layout=apply] #practice #assignment{max-width:none}
+ html.dense #lesson[data-layout=apply] .inline-task:has(.drumBars) .it-body{line-height:1.4}
+ html.dense #lesson[data-layout=apply] .inline-task:has(.drumBars) .it-label{margin-block:2px}
+ html.dense #lesson[data-layout=apply] .inline-task:has(.drumBars) audio{height:34px;margin:0;display:block}
+ html.dense #lesson[data-layout=apply] .inline-task:has(.drumBars) .it-status{margin-top:3px;padding-block:4px}
+ html.dense #lesson[data-layout=apply] #practice #inlinePractice .inline-task{margin-top:0}
+}
+
+@media(min-width:1100px) and (max-height:700px){
+ html.dense[data-room="练习册"] #lesson[data-layout=apply] #practice>section:has(.inline-task :is(iframe,.drumBars)) .navFoot button{padding:5px 2px;font-size:14px;text-wrap:balance}
+ html.dense[data-room="练习册"] #lesson[data-layout=apply] #practice #apply .taskSide{padding-block:3px}
+ html.dense[data-room="练习册"] #lesson[data-layout=apply] #practice #apply .taskSide>*{margin-block:0!important;padding-block:2px!important}
+ html.dense[data-room="练习册"] #lesson[data-layout=apply] #practice #apply .taskSide .recap #result{line-height:1.5;font-size:14px}
+}
+
+/* 练习页的题干、作答、反馈和拓展入口分别成组。 */
+html.tutorial .stage #quiz #question{margin:0 auto 16px;max-width:36em;text-align:center;line-height:1.6;text-wrap:balance}
+html.tutorial .stage #quiz #choices{margin:0 auto 14px;gap:12px}
+html.tutorial .stage #quiz #choices>button{padding:10px 16px;line-height:1.55;min-height:50px}
+html.tutorial .stage #quiz #feedback{margin:0;padding:10px 14px;line-height:1.6}
+html.tutorial .stage .homework>#task{margin:0 auto;max-width:38em;line-height:1.6;text-wrap:balance}
+html.tutorial .stage .homework #tools .case{display:inline-flex;flex-direction:column;gap:8px;line-height:1.5;font-weight:600}
+html.tutorial .stage .homework #tools .case input{margin:0;min-height:44px;padding:10px 14px;line-height:1.5;font-weight:400;font-size:15px;text-align:center}
+html.tutorial .stage .doneLabel{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 0;line-height:1.55}
+html.tutorial .stage .doneLabel input{margin:0;flex:none}
+html.tutorial .stage .homework>#retry{margin:0;padding:10px 0 0}
+html.tutorial .stage .homework>#check{margin:0;padding:10px 16px}
+.tutorial.dense .stage[data-layout=work]{--work-gap:16px;grid-template-rows:auto minmax(min-content,1fr) auto}
+.tutorial.dense .stage[data-layout=work] #quiz,
+.tutorial.dense .stage[data-layout=work] .homework{padding:20px 24px}
+.tutorial.dense .stage[data-layout=work] .homework #tools:has(>.case){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:16px;max-width:780px;width:100%;margin:0 auto}
+.tutorial.dense .stage[data-layout=work] .homework #tools>.case{margin:0;width:100%;min-width:0}
+.tutorial.dense .stage[data-layout=work] #tools:has(>.case)>:not(.case){grid-column:1/-1;margin:0 auto}
+.tutorial.dense .stage[data-layout=work] #tools:has(>.case)>.row{margin-bottom:4px}
+.tutorial.dense .stage[data-layout=work] #tools:has(>.case)>.textBtn{min-height:32px}
+.tutorial.dense .stage[data-layout=work] .navFoot{padding:10px 18px}
+@media(max-height:820px){
+ .tutorial.dense .stage[data-layout=work]{--work-gap:9px}
+ .tutorial.dense .stage[data-layout=work] #quiz,.tutorial.dense .stage[data-layout=work] .homework{padding:12px 18px}
+ html.tutorial .stage #quiz #question{margin-bottom:10px}
+ html.tutorial .stage #quiz #choices{margin-bottom:10px}
+ html.tutorial .stage #quiz #choices>button{min-height:44px;padding:7px 12px}
+ html.tutorial .stage #quiz #feedback,html.tutorial .stage .homework>#check{padding:7px 12px}
+ html.tutorial .stage .doneLabel{margin-top:8px}
+ .tutorial.dense .stage[data-layout=work] .homework #tools:has(>.case){gap:10px 14px}
+ html.tutorial .stage .homework #tools .case{gap:6px}
+ .tutorial.dense .stage[data-layout=work] .navFoot{padding:6px 14px}
+}
+@media(max-width:760px){
+ html.tutorial .stage .sheet .paper#quiz{padding:18px 14px}
+ html.tutorial .stage #quiz #choices{gap:9px}
+ html.tutorial .stage .homework #tools>.case{display:flex;margin:14px auto;width:100%}
+ html.tutorial .stage .homework>#task{margin-bottom:14px}
+ html.tutorial .stage .homework>#check{margin-block:12px}
+}
+
+html.tutorial .stage .homework #tools:has(>.case)>.row{display:flex;justify-content:center;align-items:center;gap:10px}
+html.tutorial .stage .homework #tools:has(>.case)>.row .textBtn{margin:0;padding:8px 13px;border:1px solid var(--pg-line);border-radius:10px;color:var(--pg-ink);min-height:42px}
+html.tutorial .stage .homework #tools>.case:last-of-type:nth-of-type(odd) {grid-column:1/-1}
+html.tutorial :is(.stage,.deepSurface) .syDeep .deepTop{padding:9px 12px;gap:10px}
+html.tutorial :is(.stage,.deepSurface) .syDeep .deepTop button{min-height:36px;padding:6px 14px;justify-content:center;text-align:center}
+html.tutorial :is(.stage,.deepSurface) .syDeep .grid article{padding:18px}
+html.tutorial :is(.stage,.deepSurface) .syDeep .grid article h3{margin:14px 0 6px}
+html.tutorial :is(.stage,.deepSurface) .syDeep .grid article h3:first-child{margin-top:0}
+html.tutorial :is(.stage,.deepSurface) .syDeep .grid article .controls{gap:8px;margin-block:12px}
+html.tutorial :is(.stage,.deepSurface) .syDeep .grid article .controls button:not(.sy-word){min-height:36px;padding:7px 12px}
+html.tutorial :is(.stage,.deepSurface) .syDeep .grid article textarea{padding:12px;margin-block:8px;text-align:left}
+html.tutorial :is(.stage,.deepSurface) .syDeep .grid article button.sy-word{width:auto;margin:0;padding:0;text-align:inherit}
+@media(max-width:760px){
+ html.tutorial :is(.stage,.deepSurface) .syDeep .grid article{padding:12px}
+ html.tutorial :is(.stage,.deepSurface) .syDeep .deepTop{padding:6px 0;gap:5px}
+ html.tutorial :is(.stage,.deepSurface) .syDeep .deepTop progress{display:none}
+ html.tutorial .stage .homework #tools:has(>.case)>.row{gap:6px}
+}
+
+/* 第 34 课等短视口，把精讲入口留在任务说明旁边，编辑器不被挤出画面。 */
+@media(min-width:1100px) and (max-height:740px){
+ html.dense #lesson[data-layout=apply] #apply .taskMain:has(.drumBars,.it-body>iframe)>.deepDock{margin:0 0 6px;gap:6px}
+ html.dense #lesson[data-layout=apply] #apply .taskMain:has(.drumBars,.it-body>iframe)>.deepDock button{padding:4px 9px;min-height:30px}
+ html.dense #lesson[data-layout=apply] #inlinePractice .inline-task:has(.drumBars) .it-controls{margin-block:3px}
+ html.dense #lesson[data-layout=apply] #inlinePractice .inline-task:has(.drumBars) .it-status{margin-top:3px;padding:4px 8px}
+}
+.tutorial.dense #lessonPage[data-layout=work] :is(#quiz,.homework){align-self:stretch;align-content:center}

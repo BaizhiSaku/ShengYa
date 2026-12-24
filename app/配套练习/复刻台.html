@@ -1,0 +1,136 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><style>html,body{scrollbar-width:none!important}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important}</style><meta name="viewport" content="width=device-width,initial-scale=1"><script defer src="导览.js"></script><title>声芽</title><script src="主题.js"></script><link rel="stylesheet" href="界面.css"><script defer src="界面.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#1a3439;font:16px/1.75 "Microsoft YaHei",sans-serif}main{max-width:1120px;margin:auto;padding:25px 4%}header,nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{justify-content:space-between;margin-bottom:25px}header b{font-size:22px}a{color:#17594f;text-underline-offset:5px}button,select{background:#e8eeec;color:inherit;padding:10px 15px;cursor:pointer;border:none;font:inherit;border-radius:12px}button:hover,button:focus-visible{outline:2px solid #51ab9a}nav button{flex:1;min-width:180px;text-align:left}button.sel,.go{background:#126355;color:white}section{background:white;border-radius:22px;padding:clamp(17px,3vw,32px);margin:18px 0}h1,h2,p{margin:8px 0 14px}h1{font-size:clamp(26px,4vw,38px);line-height:1.4}h2{font-size:21px}small{color:#50656a}#listen{background:#193547;color:white}#listen small{color:#c4ddd9}#listen button{color:#173547;background:#e3f4ef}#listen .go{background:#aaf3cc}#listen button.active{background:#ffca90}#rail{height:54px;background:#2d5160;border-radius:11px;position:relative;overflow:hidden;margin:20px 0}#rail i{position:absolute;width:3px;top:5px;height:44px;background:#7bb8ad}#rail em{position:absolute;display:block;top:0;left:0;background:#8effcb42;border-right:3px solid #c8ffac;height:100%}#grid{display:grid;gap:6px;margin:15px 0}#grid button{display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:8px 1px;min-width:0;height:120px;position:relative;background:#f0f3ef;font-size:14px}#grid button b{position:absolute;left:7%;width:86%;height:13px;background:#1c866d;border-radius:4px}#grid button.chosen{outline:2px solid #14765b}#grid button.on{background:#ffdeaa}#grid button.miss{outline:2px dashed #be6129}#grid button.ok{background:#d3f2db}#hint{padding:14px 18px;background:#f6f3e8;border-radius:11px;margin:16px 0;min-height:55px}#keys button{min-width:65px;background:#fff;border:1px solid #b9ccc6;border-bottom:5px solid #b9ccc6;font-weight:bold}#keys button:active{transform:translateY(3px)}#keys{margin:20px 0}details{margin:20px 0;border-top:1px solid #dde1da;padding-top:16px}summary{font-weight:bold;cursor:pointer}input{accent-color:#89dbbb;max-width:90px}#status{color:#ffdcad}#save{overflow-wrap:anywhere}footer{margin:12px 0 28px}button:disabled{opacity:.5}#guide{color:#48605c} @media(max-width:590px){nav button{min-width:100%;padding:7px 10px}#grid{gap:4px}#grid button{font-size:12px}#keys button{min-width:48px}button{padding:8px 10px}}
+</style><link rel="stylesheet" href="夜间.css"><link rel="stylesheet" href="排版.css"><link rel="stylesheet" href="声芽.css"><link rel="stylesheet" href="练习路径.css"><script defer src="练习路径.js"></script>
+<main><header><b>♫ 声芽　/　复刻台</b><div class="row"><a href="练习册.html">回到练习册</a><a href="三首歌.html">歌曲分析</a><a href="软件跟练.html">软件跟练</a></div></header>
+<nav id="tabs"></nav><section id="listen"><small id="label"></small><h1 id="title"></h1><p id="goal"></p>
+<div class="row"><button id="play" class="go">▶ 听参考</button><button id="slice">只听当前格</button><button id="stop">停止</button><select id="speed" aria-label="练习速度"><option value=".5">半速</option><option value=".75" selected>慢速 75%</option><option value="1">原速</option></select><label><input type="checkbox" id="loop">循环</label><label>课堂音量 <input type="range" min="0" max=".7" step=".01" value=".24" id="vol"></label></div>
+<div id="rail"></div><small id="caption"></small><div id="status" role="status"></div></section>
+<section><small id="level"></small><h2 id="q"></h2><p id="guide"></p><div id="grid"></div><div id="keys" class="row"></div><div class="row"><button id="mine" class="go">▶ 听我的版本</button><button id="check">检查这一步</button><button id="demo">听简化示范</button><button id="undo">撤销</button><button id="reset">清空重练</button></div>
+<div id="hint" role="status"></div><div class="row"><button id="help">给我线索</button><button id="reveal">显示这一格</button><button id="mode">切换到自由改编</button></div>
+<details><summary>这段怎么来的？怎样在 Cubase 里复现？</summary><p id="method"></p><p id="cubase"></p><a id="walk">打开操作卡 ↗</a></details>
+<div class="row"><button id="export">把我写的音符导出为 MIDI</button><button class="go" id="next">下一关 →</button></div><p id="save" role="status"></p><small>草稿自动保存在本机项目的学习目录中。导出只包含你格子里的音符，不包含参考音频。</small></section>
+<footer><small>简化练习只取一个声部或一组拍点，录音中的和弦、装饰和人声可能同时存在。跟练以课内示范为准，自选录音用于自由改编。可以在自由改编里写自己的答案。</small></footer></main>
+<script type="module">
+import {prepareTone, strikeRecording} from './engine/samples.js'
+
+import {pianoGroup,pianoKey} from './电脑琴键.js'
+
+import {bindRecording,libraryLevel} from './曲库音量.js'
+let unbindSource
+
+const $=id=>document.getElementById(id)
+import {parseSMF} from './engine/midi.js'
+const inputs=await Promise.all(['01 第一次四拍.mid','编曲素材/03 四小节分轨.mid'].map(async f=>parseSMF(await (await fetch(f)).arrayBuffer())))
+const first=inputs[0].events,low=inputs[1].events.filter(n=>n.track==='bass')
+const list=['跟拍','找旋律','找低音'].map((song,i)=>{
+ const ns=i===2&&low.length?low.slice(0,8):first
+ const ans=ns.map(n=>i?n.pitch:76)
+ return {tab:'0'+(i+1)+'　'+song,song,who:'课堂基础练习',at:0,bpm:i===2?inputs[1].bpm:inputs[0].bpm,unit:1,ans,opts:i?[...new Set([...ans,...first.map(x=>x.pitch)])].sort((a,b)=>a-b):[76],
+ q:['标出每次起音','依次找出音高','找出低声部的音'][i],goal:'按格听辨并核对',guide:'先听课内示范，再逐格填写。自选录音可切换至自由改编。',clue:'比较相邻两格，先判断是否相同。',method:'取自课内基础 MIDI 的音高，按格练习。',cubase:'将自己的练习导出后放入乐器轨。',caption:'每格一拍，点击可定位。',lesson:1}
+})
+let recording
+const picker=document.createElement('input')
+picker.type='file';picker.accept='audio/*';picker.setAttribute('aria-label','选择自己的录音')
+$('play').before(picker)
+import {audioPicker,source} from './素材服务.js'
+let draftKey='original',collection={}
+
+const label=n=>n===null?'？':!n?'空':idx===0?'敲':['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'][n%12]+(Math.floor(n/12)-1)
+let idx=0,c=list[0],pos=0,vals=[],free=false,hist=[],oct=0,token=0,ctx,oscs=[],drafts={},pending=Promise.resolve(),src=new Audio(),tries=0
+const pad=$('grid'),vol=()=>+$('vol').value,rate=()=>+$('speed').value,duration=()=>60*c.unit/c.bpm
+function save(){drafts[idx]={vals:[...vals],free,pos};if(draftKey==="original")Object.assign(collection,drafts);else collection[draftKey]=drafts;let body=JSON.stringify(collection);pending=pending.then(async()=>{const r=await fetch('/api/practice',{method:'POST',headers:{'Content-Type':'application/json'},body});if(!r.ok)throw Error()}).catch(()=>$('save').textContent='自动存档失败。请保留页面并检查本地服务。')}
+function mark(t){if(!document.getElementById("marker"))return;$('marker').style.width=Math.min(100,Math.max(0,t/vals.length*100))+'%';Array.from(pad.children).forEach((b,i)=>b.classList.toggle('on',i===Math.floor(t)))}
+function stop(){token++;src.pause();oscs.forEach(o=>{try{o.stop()}catch{}});oscs=[];mark(-1)}
+function playOriginal(single=false){
+ if(!recording||!free)return synth(single?[c.ans[pos]]:c.ans,single)
+ stop();const id=token,a=single?pos:0,b=single?a+1:vals.length
+ src.playbackRate=rate();src.preservesPitch=true;src.currentTime=c.at+a*duration();$('status').textContent=''
+ const tick=()=>{if(token!==id)return;let t=(src.currentTime-c.at)/duration();mark(t)
+ if(t>=b){if($('loop').checked)src.currentTime=c.at+a*duration();else{stop();return}}
+ requestAnimationFrame(tick)}
+ src.play().then(tick).catch(()=>{if(token===id)$('status').textContent='无法播放，请重新选择录音。仍可用简化示范练习。'})
+}
+document.addEventListener('musicstop',stop)
+function tone(n,t,len){
+ if(!n)return
+ oscs.push(strikeRecording(ctx,ctx.destination,idx===2?'bass':'piano',n+oct,t,len,vol()))
+}
+function groups(a){let g=[];a.forEach((n,i)=>{if(!n)return;if(idx===2&&i&&a[i-1]===n)g.at(-1).len++;else g.push({i,n,len:1})});return g}
+async function synth(a,single=false){
+ stop();const id=token
+ try{ctx??=new AudioContext();await Promise.all([ctx.resume(),prepareTone(idx===2?'bass':'piano')])}
+ catch{if(token===id)$('status').textContent='乐器录音载入失败，请重试。';return}
+ if(id!==token)return
+ let start=ctx.currentTime+.04,d=duration()/rate()
+ groups(a).forEach(({i,n,len})=>tone(n,start+i*d,single?.48:idx===0?.1:d*len))
+ if(single)return
+ const tick=()=>{if(id!==token)return;let t=(ctx.currentTime-start)/d;mark(t);if(t>=a.length){if($('loop').checked)synth(a);else stop();return}requestAnimationFrame(tick)};tick()
+}
+function grid(){
+ pad.style.gridTemplateColumns='repeat('+vals.length+',1fr)'
+ pad.replaceChildren(...vals.map((n,i)=>{let b=document.createElement('button');b.className=i===pos?'chosen':'';b.innerHTML='<small>'+(i+1)+'</small>'+(n?'<b style="bottom:'+(38+c.opts.indexOf(n)*7)+'px"></b>':'')+'<span>'+label(n)+'</span>'
+ b.onclick=()=>{stop();pos=i;if(!idx)enter(n?0:76);else{grid();$('hint').textContent='第 '+(i+1)+' 格。点「只听当前格」，再选一个音。'}};return b}))
+ $('mode').textContent=free?'回到跟练':'切换到自由改编';$('level').textContent=free?'自由改编 · 自己选择结尾':'跟练 · 可以反复尝试'
+ $('undo').disabled=!hist.length
+}
+function check(){
+ const bad=vals.findIndex((n,i)=>n!==c.ans[i])
+ if(free){$('hint').textContent='改编没有唯一答案。先听原版，再听你写的版本。能说出你改了哪一拍吗？';return}
+ if(bad<0){Array.from(pad.children).forEach(b=>b.className='ok');$('hint').textContent='这一层复刻成功！现在听参考和自己的版本，试着说出一个相同点，再到自由改编中只动最后一格。';return}
+ pos=bad;grid();pad.children[bad].classList.add('miss')
+ $('hint').textContent='第 '+(bad+1)+' 格：'+(vals[bad]===null?'还没有填。试着单听这一格。':!idx?(vals[bad]?'这里要留空，听听下一次敲击。':'这里有一个明显的声音。'):(vals[bad]>c.ans[bad]?'你选得偏高，往左试。':'你选得偏低，往右试。'))
+}
+function enter(n){
+ if(n===undefined||n===null)return
+ hist.push({vals:[...vals],pos});vals[pos]=n;synth([n],true)
+ if(free){pos=(pos+1)%vals.length;grid();check()}
+ else if(idx===0){grid();$('hint').textContent='已改第 '+(pos+1)+' 格。摆好后点「检查这一步」。'}
+ else if(n===c.ans[pos]){pos=vals.findIndex((x,j)=>x!==c.ans[j]);if(pos<0){pos=vals.length-1;grid();check()}else{grid();$('hint').textContent='找对了。现在听第 '+(pos+1)+' 格。'}}
+ else{grid();check()}
+ save()
+}
+
+function show(i){
+ stop();idx=i;c=list[i];unbindSource?.();src=new Audio();src.preload='none';if(recording)src.src=recording;unbindSource=bindRecording(src)
+ hist=[];oct=0;tries=0
+ const old=drafts[i];vals=old?.vals?.length===c.ans.length?[...old.vals]:c.ans.map(()=>i?null:0);pos=old?.pos||0;free=!!recording||!!old?.free
+ $('tabs').replaceChildren(...list.map((e,j)=>{const b=document.createElement('button');b.textContent=e.tab;b.className=j===i?'sel':'';b.onclick=()=>show(j);return b}))
+ for(const [el,k] of Object.entries({title:'song',guide:'guide',q:'q',goal:'goal',cubase:'cubase',caption:'caption',method:'method'}))$(el).textContent=c[k]
+ $('label').textContent=c.who+'　/　参考 '+c.at.toFixed(2)+' – '+(c.at+duration()*vals.length).toFixed(2)+' 秒'
+ $('rail').innerHTML=c.ans.map((_,j)=>'<i style="left:'+j/c.ans.length*100+'%"></i>').join('')+'<em id="marker"></em>'
+ $('walk').href='软件跟练.html#'+c.lesson+'-1';$('save').textContent=$('status').textContent='';$('hint').textContent='先听参考，再试第一格。没有倒计时。';$('keys').replaceChildren()
+ pianoGroup($('keys'))
+ if(idx)c.opts.forEach((n,k)=>{const b=document.createElement('button');b.textContent=label(n);b.onclick=()=>enter(n);pianoKey(b,n,c.opts[0]);$('keys').append(b)})
+ if(idx===2){let b=document.createElement('button');b.textContent='沿用上一格';b.onclick=()=>{if(pos&&vals[pos-1])enter(vals[pos-1]);else $('hint').textContent='请先选好上一格的音。'};$('keys').append(b)
+ let up=document.createElement('button');up.textContent='示范升高八度';up.onclick=()=>{stop();oct=oct?0:12;up.textContent=oct?'恢复低音':'示范升高八度'};$('keys').append(up)}
+ $('next').textContent=i===2?'重回第一关':'下一关 →';grid()
+}
+function exportMidi(){
+ const a=groups(vals);if(!a.length){$('save').textContent='先放至少一个音，再导出。';return}
+ const vlq=n=>{let b=[n&127];while(n>>=7)b.unshift((n&127)|128);return b}
+ const bpm=Math.round(60000000/c.bpm),tr=[0,255,81,3,bpm>>16,(bpm>>8)&255,bpm&255,0,255,88,4,4,2,24,8]
+ let tick=0;const step=480*c.unit
+ a.forEach(({i,n,len})=>{const dur=idx?len*step:60;tr.push(...vlq(i*step-tick),144,n,84,...vlq(dur),128,n,0);tick=i*step+dur})
+ tr.push(...vlq(vals.length*step-tick),255,47,0)
+ const bytes=[77,84,104,100,0,0,0,6,0,0,0,1,1,224,77,84,114,107,0,0,tr.length>>8,tr.length&255,...tr]
+ return fetch('/api/export',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:c.song+'-我的练习.mid',data:btoa(String.fromCharCode(...bytes))})}).then(r=>r.json()).then(d=>$('save').textContent=d.path||d.error).catch(()=>$('save').textContent='导出失败，请检查本地服务。')
+}
+$('play').onclick=()=>playOriginal();$('slice').onclick=()=>playOriginal(true);$('stop').onclick=stop
+$('speed').onchange=()=>{src.playbackRate=rate()}
+libraryLevel($('vol').closest('.row'))
+$('mine').onclick=()=>{if(!vals.some(Boolean))$('hint').textContent='还没有声音，试着先填一格。';else synth(vals)};$('demo').onclick=()=>synth(c.ans)
+$('help').onclick=()=>$('hint').textContent=c.clue
+$('reveal').onclick=()=>{$('hint').textContent='第 '+(pos+1)+' 格，示范是「'+label(c.ans[pos])+'」。请自己点一下。';synth([c.ans[pos]],true)}
+$('undo').onclick=()=>{stop();if(!hist.length)return;({vals,pos}=hist.pop());grid();save();$('hint').textContent='已撤回一步。'}
+$('mode').onclick=()=>{free=!free;stop();grid();save();$('hint').textContent=free?'可以自由改动，参考保持不变。':'已回到跟练。'}
+$('reset').onclick=()=>{stop();hist.push({vals:[...vals],pos});pos=0;vals=c.ans.map(()=>idx?null:0);grid();save();$('hint').textContent='重新听一次吧。可以撤销。'}
+$('check').onclick=check;$('export').onclick=exportMidi;$('next').onclick=()=>{show((idx+1)%3);scrollTo(0,0)}
+document.addEventListener('keydown',e=>{if(e.repeat||e.isComposing||e.defaultPrevented||e.ctrlKey||e.shiftKey||e.altKey||e.metaKey||e.composedPath().some(n=>n.isContentEditable||n.matches?.('input,select,textarea,#sy-toolbox'))||document.querySelector('#appMenu:popover-open'))return;if(idx&&/^[1-7]$/.test(e.key))$('keys').querySelectorAll('button[data-pc]')[+e.key-1]?.click();if(e.key==='Escape')stop()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+fetch('/api/practice').then(r=>r.json()).then(a=>{collection=a;drafts={0:a[0],1:a[1],2:a[2]};bindAssets();show(Math.min(2,Math.max(0,parseInt(location.hash.slice(1))-1||0)))}).catch(()=>$('status').textContent='请从项目目录里的启动器打开。')
+window.addEventListener('hashchange',()=>show(Math.min(2,Math.max(0,parseInt(location.hash.slice(1))-1||0))))
+function bindAssets(){audioPicker(picker,(item)=>{stop();recording=source(item.id);draftKey=item.id;drafts=collection[draftKey]||{};show(idx);free=true;grid();$('hint').textContent='自由改编 · 切回跟练可使用课内示范。'},msg=>$('status').textContent=msg)}
+</script></html>
+
+

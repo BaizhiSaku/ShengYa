@@ -1,0 +1,272 @@
+/* 四种练习共用操作层级。保留各页自己的播放器和判题区域。 */
+/* 顶栏保留实际高度。剩余空间平分给内容上下，长页面从顶部自然滚动。 */
+html[data-page][data-theme]:not([data-inline]) body:has(>main.guidedPractice){
+ display:flex;flex-direction:column;min-height:100dvh;box-sizing:border-box;padding-bottom:0
+}
+html[data-page][data-theme]:not([data-inline]) body:has(>main.guidedPractice)>.syHeader{flex:none}
+html[data-page][data-theme] body main.guidedPractice{
+ --space:clamp(16px,2.1vw,32px);--soft-line:color-mix(in srgb,var(--text) 15%,transparent);
+ display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-rows:max-content;align-items:start;align-content:start;
+ --practice-width:min(clamp(1200px,81.25vw,1560px),calc(100% - 2 * clamp(16px,3vw,48px)));
+ flex:none;box-sizing:border-box;max-width:none;min-height:0;height:auto;overflow:visible;
+ gap:16px;width:var(--practice-width);
+ margin:auto;padding:clamp(12px,1.6dvh,22px) 0;
+ & [hidden]{display:none!important}
+ & :is(section,article,aside,footer,div,details){min-width:0}
+ & :is(h1,h2,h3,p,aside,footer){margin:0;max-width:none;text-align:left}
+ & p{font-size:16px;line-height:1.75}
+ & .routeHead{display:flex;align-items:center;gap:18px;grid-column:1/-1;justify-content:space-between;flex-wrap:wrap}
+ & .routeTitle{font-size:22px;font-weight:700;line-height:1.4;color:var(--text);padding:7px 14px;border-radius:10px;background:var(--glass);border:1px solid var(--border)}
+ & #tabs{display:flex;flex:1 1 470px;max-width:clamp(820px,55vw,1050px);padding:5px;gap:5px;margin:0;position:static;width:auto;min-width:0;overflow-x:auto;scrollbar-width:thin}
+ & #tabs button{min-height:38px;flex:1 0 auto;white-space:nowrap;border-radius:8px;border:1px solid transparent;font-size:15px;padding:6px 12px}
+ & #tabs button[aria-pressed=true]{background:var(--green)!important;color:var(--on)!important}
+ & :is(button,a,select,summary):focus-visible{outline:2px solid var(--green);outline-offset:3px}
+ & :is(button,select,a.btn){padding:8px 14px;line-height:1.4;min-height:40px;border-radius:9px;font-size:15px;margin:0;max-width:100%}
+ & button:not(.walkJump,.on,.ok,.chosen,.miss,[aria-pressed=true],:disabled):hover{box-shadow:inset 0 0 0 1px var(--green)}
+ & :is(.row,.line,.routeHelp,.questionLine,.playHeading,.trackTitle,.secondaryTools,.routeBottom){display:flex;gap:9px;align-items:center;justify-content:flex-start;flex-wrap:wrap}
+ & >section,& #card{grid-column:auto;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:15px;min-height:0;max-height:none;height:auto;padding:var(--space);margin:0;border-radius:16px;text-align:left;overflow:visible;box-sizing:border-box}
+ & :is(#name,#title,#heading){font-size:clamp(22px,2vw,29px);line-height:1.4;margin:0;color:var(--text)}
+ & :is(#try,#q,#question){font-size:19px;font-weight:650;line-height:1.5;margin:0}
+ & :is(#goal,#intro,#instructions,#guide:not(details),#step){font-size:16px;line-height:1.75;margin:0;text-align:left}
+ & :is(#artist,#label,#count,#caption,#level,#clock,.padNote,.songHint,.selfNote){font-size:14px;line-height:1.55;color:var(--sub)}
+ & .routeStep{display:inline-flex;align-items:center;gap:9px;color:var(--green);font-weight:650;line-height:1.5;font-size:16px;white-space:nowrap}
+ & .routeNumber{display:inline-grid;place-items:center;width:25px;height:25px;background:var(--mist);border:1px solid color-mix(in srgb,var(--green) 38%,transparent);border-radius:50%;font:650 14px/1 system-ui}
+ & .trackTitle{align-items:baseline;gap:6px 14px}
+ & .playHeading{justify-content:space-between}
+ & :is(#choices,#versions,#ab){margin:0;gap:8px}
+ & #choices button{min-width:98px;padding:10px 18px}
+ & :is(#choices,#versions,#ab) button:is([aria-pressed=true],.selected){border-color:var(--green)!important;color:var(--on)!important;background:var(--green)!important}
+ & #play{background:var(--amber,#f2b95f)!important;color:#172438!important;border-color:transparent;min-width:108px}
+ & :is(#feedback,#status,#comment,#save,#hint){margin:0;border-radius:10px;font-size:15px;line-height:1.6;min-height:0}
+ & :is(#feedback,#status,#comment,#save):empty{display:none!important}
+ & :is(#feedback,#comment,#hint):not(:empty){padding:10px 14px;background:var(--mist);border-left:3px solid var(--green);color:var(--text)}
+ & details{margin:0;padding:0;border:0;text-align:left;background:transparent}
+ & summary{color:var(--green);cursor:pointer;font-size:15px;font-weight:600;padding:7px 0;line-height:1.55}
+ & details[open]>:not(summary){margin:6px 0 10px}
+ & .routeBottom{grid-column:1/-1;position:static;justify-content:space-between;align-items:center;min-height:0;gap:10px 20px;padding:12px 18px;margin:0;border-radius:12px;background:var(--paper);color:var(--text);width:100%;box-shadow:none}
+ & .routeBottom footer{position:static;padding:0;border:0;background:transparent;min-height:0;margin-left:auto}
+ & .routeBottom #next{margin-left:auto;white-space:nowrap;background:var(--mist)!important;color:var(--green)!important;border:1px solid var(--soft-line)}
+ & .routeBottom:has(#guide[open]) #next,&.stepReady #next{background:var(--green)!important;color:var(--on)!important}
+ & :is(.secondaryTools,.routeHelp){flex:1;gap:8px 24px}
+ & :is(.secondaryTools,.routeHelp) details[open]{flex:1 0 100%;max-width:100%}
+ & .volumeFold{margin-left:auto}
+ & .volumeFold[open]{flex:1 0 100%;max-width:100%}
+ & .volumeSliders{display:flex;align-items:center;flex-wrap:wrap;gap:10px;max-width:100%}
+ & .volumeSliders label{display:inline-flex;align-items:center;gap:8px;font-size:14px}
+ & .volumeSliders sy-library-volume{flex:1 1 240px;min-width:0;margin:0}
+ & .volumeSliders input[type=range]{max-width:150px}
+ & .volumeSliders sy-library-volume input[type=range]{max-width:100%}
+ & .routeFold aside{background:none;box-shadow:none;padding:0;border:0}
+}
+html[data-page=听觉实验室][data-theme] body main.guidedPractice{
+ & >section{gap:14px}
+ & .listenTitle{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;justify-content:space-between}
+ & section>article{display:flex;flex-direction:column;align-items:stretch;padding:16px 22px;gap:9px;margin:0;border-radius:12px}
+ & article .playHeading{order:-3}
+ & article .line{margin:0}
+ & article #time{margin-left:auto;font-variant-numeric:tabular-nums}
+ & .beatRoute{order:-2;display:flex;position:relative;align-items:center;justify-content:space-around;color:var(--green);height:60px}
+ & .beatRoute svg{width:100%;height:100%;position:absolute;inset:0;opacity:.55}
+ & .beatDot{position:relative;display:grid;place-items:center;color:var(--text);background:var(--paper);border:2px solid var(--line);border-radius:50%;width:46px;height:46px;font-size:18px;font-weight:700}
+ & .beatDot.active{color:var(--on);background:var(--green);border-color:var(--green)}
+ & section article #seek{width:100%;margin:0}
+ & #beat{font-size:14px}
+ & .questionLine{gap:12px 20px}
+ & .routeBottom{border-top:1px solid var(--soft-line);border-radius:0;padding:12px 0 0;background:none}
+ & #guide summary{font-size:15px}
+}
+html[data-theme][data-page=三首歌] body main.guidedPractice{
+ grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);
+ & >section{gap:14px;align-self:stretch}
+ & .panel{padding:16px;display:flex;flex-direction:column;gap:10px;border-radius:12px;margin:0;max-width:none}
+ & .panel>.row{margin:0;justify-content:flex-start;gap:7px}
+ & .panel #clock{margin-left:auto;font-variant-numeric:tabular-nums}
+ & .panel button{padding-inline:12px}
+ & .songHint{display:none}
+ & #wave{width:100%;height:98px;margin:5px 0;display:block}
+ & #answer{align-self:flex-start;background:none;color:var(--green);border:none;padding-inline:0}
+ & #facts{padding:15px;margin:0;background:var(--mist);color:var(--text);border-radius:10px}
+ & #facts #graphic{margin:10px 0}
+ & #facts #graphic span{max-width:100%}
+ & #pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:4px 0}
+ & #pad button{display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:12px;border-radius:10px;min-width:0;padding:12px 4px;height:clamp(112px,18dvh,175px);background:var(--mist);border:1px solid var(--soft-line);color:var(--text)}
+ & #pad button[aria-pressed=true]{background:var(--green);color:var(--on)}
+ & #pad button i{width:70%;background:currentColor}
+ & #pad button :is(small,b){color:inherit;font-size:14px}
+ & #pad button.on{outline:3px solid var(--gold);outline-offset:-3px}
+ & .songPractice details{border-top:1px solid var(--soft-line);padding-top:8px}
+}
+html[data-theme][data-page=复刻台] body main.guidedPractice{
+ grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;gap:clamp(10px,1.3dvh,16px);
+ & >section{grid-column:1;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-self:start;padding:18px var(--space);min-height:0;margin:0}
+ & #listen{background:var(--paper);color:var(--text);grid-template-columns:auto minmax(0,1fr);gap:10px 20px}
+ & #listen>:not(.trackTitle,.routeStep){grid-column:1/-1}
+ & #listen .trackTitle #title{font-size:20px}
+ & #listen .playStrip{margin:0;gap:10px}
+ & #listen #rail{height:18px;width:100%;margin:0;position:relative;inset:auto;overflow:hidden;border-radius:5px}
+ & #listen #rail i{height:100%;top:0}
+ & .positionRail{display:flex;gap:14px;align-items:center}
+ & #caption{flex:1 0 45%}
+ & :is(#keys,#grid){margin:0;gap:7px}
+ & #keys:empty{display:none}
+ & #grid button{min-height:94px;height:clamp(94px,13vh,132px);min-width:0;padding:8px 4px;border-radius:10px}
+ & #grid button.chosen{box-shadow:inset 0 0 0 2px var(--green)}
+ & #grid button.miss{outline:2px solid var(--amber);outline-offset:-3px}
+ & #grid button span{font-size:15px}
+ & .checkArea>.row{margin:0;gap:8px}
+ & .checkArea .row :is(#mine,#check){color:var(--green)!important;background:var(--mist)!important;border:1px solid var(--soft-line)}
+ & .checkArea #hint{margin:0}
+ & #save:not(:empty){color:var(--text)}
+}
+
+html[data-page=软件跟练][data-theme]:not([data-inline]) body main.guidedPractice.cardPage{
+ grid-template-columns:minmax(215px,24%) minmax(0,1fr);grid-template-rows:none;gap:12px 16px;min-height:0;max-width:none;width:var(--practice-width);padding-block:clamp(12px,1.6dvh,22px);
+ & .routeHead{justify-content:flex-start;gap:16px;grid-row:1}
+ & .routeHead nav{flex:1;display:flex;justify-content:space-between;position:static;gap:10px;width:auto;max-width:none;padding:0;border:0;background:none;box-shadow:none;margin:0}
+ & #menu{max-width:min(440px,100%);width:auto;min-height:44px}
+ & #pos{padding:7px 12px;background:var(--paper);color:var(--green);border-radius:8px}
+ & #bar{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+ & #away{grid-column:1/-1;margin:0;padding:12px 16px}
+ & .stepMeter{grid-column:1;grid-row:auto;display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:12px;background:var(--paper);border-radius:14px}
+ & .stepMeter button.walkJump{display:flex;align-items:baseline;text-align:left;width:100%;gap:10px;line-height:1.55;white-space:normal;border:1px solid transparent;background:none;color:var(--sub);padding:12px 8px}
+ & .walkJump b{font-size:15px;font-weight:500;text-wrap:balance}
+ & .walkJump i{display:grid;place-items:center;flex:0 0 28px;height:28px;border:1px solid var(--soft-line);border-radius:50%;font:600 14px/1 system-ui}
+ & .stepMeter .walkJump[aria-current=step]{background:var(--mist);color:var(--green)}
+ & .walkJump[aria-current=step] b{font-weight:700}
+ & .walkJump[aria-current=step] i{background:var(--green);color:var(--on)}
+ & #card{grid-column:2;grid-row:auto;display:flex;gap:14px;position:static;align-self:start;min-height:0;overflow:visible;padding:var(--space)}
+ & .walkTitle{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px}
+ & .walkTitle #tag{font-size:15px;color:var(--green);font-weight:600;grid-column:1}
+ & .walkTitle #heading{grid-column:1;margin:0}
+ & .deviceGuide{grid-column:2;grid-row:1/3;color:var(--green);width:120px}
+ & .deviceGuide svg{display:block;width:100%}
+ & #step{max-width:none;font-size:17px;line-height:1.8}
+ & #material{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,40%);gap:6px 18px;align-items:center;width:100%;margin:0;padding:14px 18px;border-radius:12px}
+ & #refLabel,& #ref{grid-column:1;text-align:left}
+ & #ref{display:grid;line-height:1.6;font-size:15px;overflow-wrap:anywhere}
+ & #audio{grid-column:2;grid-row:1/3;width:100%;min-width:0;max-width:none}
+ & #material small{grid-column:1/-1;font-size:14px;line-height:1.5}
+ & .walkCheck{border-left:3px solid var(--green);border-radius:9px;background:var(--mist);padding:14px 18px}
+ & #card #check{background:none!important;border:0;padding:0;margin:0;line-height:1.65;font-size:17px;text-align:left;color:var(--text)}
+ & #card .selfNote{margin:6px 0 0;line-height:1.55;text-align:left;font-size:14px}
+ & .helpRow{margin:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px}
+ & .helpRow details{flex:0 1 auto}
+ & .helpRow details[open]{flex:1 1 100%}
+ & .helpRow #manual{font-size:15px;margin-left:auto;order:1}
+ & #card #ending{margin:0;padding:12px;overflow-wrap:anywhere}
+ & #card footer{position:static!important;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;inset:auto!important;gap:10px;width:100%;height:auto;min-height:0;padding:14px 0 0;margin:0!important;border-top:1px solid var(--soft-line);box-shadow:none;background:none}
+ & #card footer #next{margin-left:auto}
+}
+@media(max-width:960px){
+ html[data-theme][data-page] body main.guidedPractice{
+   & .routeHead{gap:8px}
+   & .routeHead #tabs{max-width:none}
+   & .routeTitle{font-size:19px}
+   & .routeHead #tabs button{padding-inline:9px;font-size:14px}
+ }
+ html[data-theme][data-page=三首歌] body main.guidedPractice{grid-template-columns:minmax(0,1fr)}
+ html[data-page=软件跟练][data-theme]:not([data-inline]) body main.guidedPractice.cardPage{
+  display:flex!important;flex-direction:column;align-items:stretch;gap:10px;
+  & .stepMeter{flex-direction:row;align-items:center;padding:5px}
+  & .stepMeter button.walkJump{justify-content:center;align-items:center;min-width:0;min-height:38px;gap:0;padding:4px}
+  & .stepMeter .walkJump b{display:none}
+  & .deviceGuide{width:84px}
+  & #material{grid-template-columns:minmax(0,1fr)}
+  & #audio{grid-row:auto;grid-column:1}
+  & #card{gap:12px}
+ }
+}
+@media(max-width:780px){
+ html[data-theme][data-page] body main.guidedPractice{
+  & .routeHead{align-items:stretch}
+  & #tabs{flex:1 1 100%}
+  & .routeBottom{padding:12px}
+  & :is(.secondaryTools,.routeHelp){flex-basis:100%}
+  & .routeBottom #next{margin-left:auto}
+ }
+ html[data-theme][data-page=复刻台] body main.guidedPractice{
+  & #grid[data-cells="8"]{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  & #grid[data-cells="9"]{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  & .positionRail{display:grid}
+  & #listen{grid-template-columns:minmax(0,1fr)}
+ }
+}
+@media(max-width:550px){
+ html[data-theme][data-page] body main.guidedPractice{
+  & .routeHead nav{flex-wrap:wrap}
+  & #choices button{flex:1;min-width:72px;padding-inline:5px}
+  & .deviceGuide{display:none}
+  & .routeHead{flex-direction:column}
+  & #tabs{flex-basis:auto}
+ }
+}
+@media(min-width:961px) and (max-height:780px){
+ html[data-theme][data-page] body main.guidedPractice{
+  --space:18px;gap:10px;
+  & >section,& #card{gap:10px}
+  & .routeBottom{padding-block:9px}
+  & .routeHead #tabs button{min-height:36px}
+  & .checkArea,& #listen{padding-block:14px}
+ }
+}
+
+html[data-page=听觉实验室][data-theme] body main.guidedPractice{
+ & .beatRoute svg{position:static;height:100%;width:100%;color:var(--green);opacity:1;overflow:visible}
+ & .beatRoute{height:clamp(50px,8.4vh,84px);margin:2px auto;width:100%;max-width:960px}
+ & .beatRoute g{fill:var(--paper);stroke:var(--soft-line);stroke-width:2}
+ & .beatRoute g.target{stroke:var(--green)}
+ & .beatRoute text{font-size:20px;fill:var(--text);stroke:none;font-weight:600}
+ & .beatRoute g.active{fill:var(--green)}
+ & .beatRoute g.active text{fill:var(--on)}
+ & .beatRoute .readHead{stroke:var(--gold)}
+ & #versions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+ & #versions button{white-space:nowrap;width:auto;flex:none;min-height:36px;padding:6px 13px;background:var(--mist);color:var(--text)}
+ & #files a{background:var(--mist);color:var(--green);overflow-wrap:anywhere}
+ & summary[aria-disabled=true]{color:var(--sub);cursor:help}
+ & .routeBottom:has(details[open]) footer{flex-basis:100%;display:flex;justify-content:flex-end}
+ & .routeBottom .routeHelp:has(details[open]){flex-basis:100%}
+}
+html[data-page=三首歌][data-theme] body main.guidedPractice{
+ & #pad button{display:grid;grid-template-rows:max-content minmax(0,1fr) max-content;justify-items:center;justify-content:stretch;gap:3px;padding:8px 4px}
+ & #pad button i{width:100%;height:100%;min-height:0;display:grid;place-items:center;transform:none!important;opacity:1!important;background:none;color:var(--green)}
+ & #pad button[aria-pressed=true] i{color:var(--on)}
+ & #pad button i svg{width:100%;height:100%;max-height:88px;display:block}
+ & #answer{padding:5px 0;min-height:36px}
+ & .songPractice .row button{border:1px solid var(--border);color:var(--text);background:var(--mist)}
+ & .songPractice:not(.modified) #hear{color:var(--green)!important;background:transparent!important;border-color:var(--green)}
+ & .songPractice.modified #hear{color:var(--on)!important;background:var(--green)!important}
+ & .panel .volumeFold:not([open]){margin-left:auto}
+}
+html[data-page=复刻台][data-theme] body main.guidedPractice{
+ & #listen .firstGridHint{color:var(--sub);font-size:14px}
+ & #listen #speed,& #grid{background:var(--mist);color:var(--text)}
+ & #grid button.ok{color:var(--on);background:var(--green)}
+ & .secondaryTools:has(details[open]){flex-basis:100%}
+ & .checkArea button:not(:disabled){background:var(--mist);color:var(--text);border-color:var(--soft-line)}
+}
+html[data-page=软件跟练][data-theme] body main.cardPage{
+ & #card footer{position:static!important}
+ &.guidedPractice .stepMeter .walkJump{background:transparent!important;color:var(--sub)!important;border-color:transparent!important}
+ &.guidedPractice .stepMeter .walkJump[aria-current=step]{background:var(--mist)!important;color:var(--green)!important;border-color:var(--soft-line)!important}
+ &.guidedPractice #card #next{background:var(--mist)!important;color:var(--green)!important;border:1px solid var(--green)}
+ &.guidedPractice.stepReady #card #next{background:var(--green)!important;color:var(--on)!important}
+ &.guidedPractice #material.needed #refLabel:before{content:'①  '}
+ &.guidedPractice #card:has(#material.needed) #check:before{content:'②  ';color:var(--green)}
+ &.guidedPractice #audio::-webkit-media-controls-play-button{background-color:#f2b95f;border-radius:50%}
+}
+@media(max-width:550px){
+ html[data-page=听觉实验室][data-theme] body main.guidedPractice .beatRoute text{font-size:26px}
+ html[data-page=三首歌][data-theme] body main.guidedPractice #pad button{padding-inline:0;gap:4px}
+}
+
+
+@media(max-width:760px){
+ html[data-page][data-theme]:not([data-inline]) body>main.guidedPractice{--practice-width:calc(100% - 32px);padding-block:12px;gap:12px}
+}
+
+@media(min-width:961px){
+ html[data-page=软件跟练][data-theme]:not([data-inline]) body main.guidedPractice.cardPage .stepMeter{
+  display:grid;grid-auto-rows:1fr;align-items:center;gap:8px;
+  & button.walkJump{align-items:center;padding-block:16px}
+ }
+}

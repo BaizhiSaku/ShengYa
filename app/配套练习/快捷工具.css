@@ -1,0 +1,17 @@
+/* 由翻页按钮与当前页签之间的实测宽度决定是否显示文字。 */
+.syQuick{display:none}
+html.syCourse.tutorial .syQuick:is([data-size=wide],[data-size=icons]){
+ display:flex;justify-content:space-between;align-items:center;position:fixed;bottom:0;
+ height:var(--footH);z-index:13;pointer-events:none;user-select:none
+}
+.syQuick>div{display:flex;align-items:center;gap:2px;pointer-events:auto}
+html.syCourse .syQuick button{
+ display:inline-flex;justify-content:center;align-items:center;gap:6px;width:76px;min-width:0;
+ height:40px;min-height:0;border:0;border-radius:8px;padding:0;box-shadow:none;
+ color:var(--sub);background:transparent;font:600 14px var(--font);cursor:pointer
+}
+html.syCourse .syQuick button:is(:hover,[aria-pressed=true]){background:var(--mist);color:var(--green)}
+.syQuick svg{width:18px;height:18px;flex:none}
+html.syCourse .syQuick[data-size=icons] button{width:36px}
+.syQuick[data-size=icons] span{display:none}
+@media print{.syQuick{display:none!important}}

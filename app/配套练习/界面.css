@@ -1,0 +1,305 @@
+/* 声芽 · 工作台与分课图解 */
+:root[data-room]{--pine:#115f50;--forest:#113638;--leaf:#c2f0d9;--mist:#edf4ee;--edge:#d6e3db;--sun:#ffd185;--quiet:#46645f;--accent:var(--pine)}
+:root[data-room] body{font-family:"Microsoft YaHei UI","Microsoft YaHei",sans-serif;background:#f3f6f2;color:#173536}
+:root[data-room] :focus-visible{outline:3px solid #d68419;outline-offset:3px}
+:root[data-room] :is(button,a,select,input){touch-action:manipulation}
+:root[data-room] :is(button,a){transition:background-color .16s ease,box-shadow .16s ease}
+:root[data-room] button:active:not(:disabled){filter:brightness(.93)}
+:root[data-room] .top{box-shadow:0 2px 8px #19383105}
+:root[data-room] .top nav .current{box-shadow:none;border-radius:8px;color:var(--pine);background:#e3f3e9;padding:6px 11px}
+:root[data-room] .brand i{background:var(--forest);color:var(--sun)}
+:root[data-room] .rail button:is(.active,.sel){box-shadow:inset 3px 0 var(--pine);border-radius:4px 10px 10px 4px}
+:root[data-room] .workbox{border-color:#c9dcd2;box-shadow:0 8px 20px #203b3310}
+:root[data-room] .paper .body{text-wrap:pretty}
+:root[data-room] music-diagram{background:#102f31}
+:root[data-room] music-diagram svg{background:#183e3e}
+music-diagram .notationMode{border:1px solid #5c9088;min-height:32px;font-size:13px;background:transparent;color:#aff0d5;padding:4px 10px;border-radius:8px}
+music-diagram .notationMode:is(:hover,[aria-pressed=true]){background:var(--leaf);color:var(--forest)}
+body[data-unit="2"],body[data-unit="5"]{--accent:#235b88}
+body[data-unit="3"],body[data-unit="6"]{--accent:#6a4f91}
+body[data-unit="4"],body[data-unit="7"]{--accent:#924a22}
+#lesson #tag,#lesson #reading .kicker{color:var(--accent)}
+#lesson #reading .workbox{border-top:3px solid var(--accent)}
+#lesson .scene .keys{box-shadow:0 4px 0 #d5e2dd,0 8px 16px #142d3110}
+#lesson .scene .keys button.lit{transform:translateY(2px);box-shadow:inset 0 -4px #de933b}
+[data-step="4"] #slots{padding:22px 15px;background:var(--forest);border-radius:15px;gap:10px}
+[data-step="4"] #slots button{font-size:27px;border:1px solid #446f68;background:#254c4b;color:#effefa;border-radius:50%;aspect-ratio:1;padding:0;max-width:90px;justify-self:center;width:100%}
+[data-step="4"] #slots button small{color:inherit;font-size:12px}
+[data-step="4"] #slots button.lit{background:var(--sun);color:#18342f;box-shadow:0 0 0 4px #ecbf6838}
+[data-step="6"] #stage p{padding:24px 5px;border-radius:16px;background:var(--forest);color:var(--leaf);font-size:clamp(14px,1.32vw,22px);font-weight:bold}
+[data-step="6"] #stage b{color:var(--sun)}
+[data-step="7"] #slots button{font-size:21px;border-style:dashed}
+#navlinks .banner{position:relative;background:#102f31;overflow:hidden;padding-right:43%}
+#navlinks .scoreArt{position:absolute;width:41%;top:50%;right:3%;transform:translateY(-50%)}
+#navlinks .banner .btn{background:var(--sun);margin-top:12px}
+#navlinks .tileGrid>a{position:relative;padding-left:80px}
+#navlinks .tileGrid>a:hover{border-color:#90bba7;box-shadow:0 5px 14px #153e3410}
+.mapIcon{position:absolute;left:18px;top:18px;width:46px;height:46px;padding:10px;background:#dcf1e6;color:#13604e;border-radius:13px}
+.tileGrid a:nth-child(3n+2) .mapIcon{background:#ffedcf;color:#874718}
+.tileGrid a:nth-child(3n) .mapIcon{background:#e4edf9;color:#305c84}
+/* 辅助页面的导航与选择状态 */
+:root[data-room] header:not(.top){padding:12px 0 16px;margin:0 0 20px;border-bottom:1px solid #cddcd3;gap:12px;font-size:15px}
+:root[data-room] header:not(.top)>b{font-size:20px;margin-right:auto;letter-spacing:.02em;color:var(--forest)}
+:root[data-room] header:not(.top) a{font-size:14px;text-decoration:none;color:var(--pine);font-weight:600}
+:root[data-room] header:not(.top) a:hover{text-decoration:underline}
+:root[data-room] #tabs{display:flex;gap:6px;background:#e4ede6;padding:5px;border-radius:14px}
+:root[data-room] #tabs button{border-radius:10px;background:none;color:#34514e;font-size:15px;min-height:42px;text-align:center;flex:auto;padding:7px 13px}
+:root[data-room] #tabs button:is(.sel,.selected,[aria-pressed=true]){background:white;color:var(--pine);box-shadow:0 2px 5px #142b2019;font-weight:bold}
+:root[data-room] #tabs button:hover{background:#ffffffb0}
+:root[data-room] main>section:not(#listen){border:1px solid var(--edge);box-shadow:0 6px 22px #102e2707;border-radius:18px}
+:root[data-room] :is(#listen,.panel,section>article:has(#seek)) #play{background:var(--sun);color:#16373a;font-weight:700}
+:root[data-room] :is(#choices,#versions)>button{border:1px solid #c9ded5;min-height:46px}
+:root[data-room] #choices{justify-content:flex-start}
+:root[data-room] :is(#feedback,#hint):not(:empty){border-left:4px solid var(--pine);border-radius:8px;padding:12px 16px}
+:root[data-room="复刻台"] #listen{background:var(--forest)}
+[data-room="复刻台"] #grid{padding:10px;background:#e6efe9;border-radius:14px}
+[data-room="复刻台"] #keys button{border-bottom:4px solid #abc5c0}
+[data-room="三首歌"] .panel{background:#152f37}
+[data-room="听觉实验室"] #versions button{flex:1}
+[data-room="听觉实验室"] article{background:#123436}
+[data-room="听觉实验室"] #bars{background:repeating-linear-gradient(to right,transparent 0 calc(12.5% - 1px),#ffffff18 calc(12.5% - 1px) 12.5%);border-block:1px solid #ffffff30}
+[data-room="软件跟练"] #bar{position:absolute;clip-path:inset(100%);width:1px;height:1px}
+.stepMeter{display:flex;gap:6px;margin:12px 0}
+.stepMeter span{flex:1;text-align:center;border-radius:8px;background:#dfe9e2;color:#45615b;font:600 14px/32px 'Segoe UI',sans-serif}
+.stepMeter .current{background:var(--pine);color:white}
+.stepMeter .done{background:#bce4cf;color:#174e44}
+[data-tool="vocal"]{--pine:#644686}
+[data-room="软件跟练"] article{border:1px solid var(--edge);border-top:5px solid var(--pine)}
+[data-room="软件跟练"] :is(#tag,#pos){font-size:14px;font-weight:bold;color:var(--pine)}
+[data-room="软件跟练"] #next{background:var(--pine)}
+[data-room="软件跟练"] aside{background:#e3ede6;padding:16px 20px;border-radius:16px;font-size:15px}
+[data-room="软件跟练"] #check{border-left:4px solid var(--pine)}
+/* 编辑台 */
+:root[data-room="创作室"] body>header{padding:10px 4%;margin:auto}
+#studio .studioNav{display:flex;gap:5px;flex-wrap:wrap;margin:14px 0 0}
+#studio .studioNav button{font-size:14px;font-weight:600;background:#e0ece4;border:0;color:var(--pine)}
+#studio .studioNav button:hover{background:#c9e7d6}
+#studio section:first-of-type{overflow:hidden;padding-top:0}
+#studio section:first-of-type>.between:first-child,#studio section:first-of-type>.row:has(#play){margin:0 -22px;background:var(--forest);padding:10px 22px;color:white}
+#studio section:first-of-type>.between:first-child{padding-top:16px}
+#studio section:first-of-type>.between:first-child :is(input,select),#studio section:first-of-type>.row:has(#play) button{background:#285052;color:white;border:1px solid #557b75}
+#studio section:first-of-type>.row:has(#play) #play{color:var(--forest);background:var(--sun);font-weight:bold}
+#studio #timing{margin-top:0}
+#studio #board{background:#dce8e2;padding-top:0}
+
+
+#studio #roll button.cell:hover{outline:2px solid #b66b13;outline-offset:-2px}
+#studio #roll button:focus-visible{outline-offset:-2px}
+@media(min-width:1080px){
+ [data-room="复刻台"] main{max-width:1480px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);column-gap:18px;align-items:start}
+ [data-room="复刻台"] main>:is(nav,header,footer){grid-column:1/-1}
+ [data-room="复刻台"] #listen{position:sticky;top:16px}
+ [data-room="复刻台"] main section{padding:24px;min-width:0}
+ [data-room="软件跟练"] main{width:min(100%,1200px);display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);column-gap:22px;align-items:start}
+ [data-room="软件跟练"] main>:is(header,nav,.stepMeter){grid-column:1/-1}
+ [data-room="软件跟练"] aside{margin-top:18px}
+ [data-room="软件跟练"] #manual{grid-column:2}
+}
+@media(max-width:780px){
+ #navlinks .banner{padding:22px}.scoreArt{display:none}
+ :root[data-room] #tabs{flex-wrap:nowrap;overflow:auto}
+ :root[data-room] #tabs button{min-width:max-content}
+ #studio .row,#studio .between{min-width:0;max-width:100%}
+ #studio section:first-of-type>.between:first-child,#studio section:first-of-type>.row:has(#play){margin:0;padding:12px;max-width:100%}
+ #studio #shelf{max-width:100%}
+ :root[data-room] main :is(button,input,select){max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){:root[data-room] *{transition:none!important;animation:none!important}}
+
+html[data-room="创作室"] body>header{padding:10px 4%;margin:auto}
+html[data-room="创作室"] #roll button:nth-child(-n+9){background:#254d49;color:#e3f8ec;font-weight:600}
+html[data-room="创作室"] #roll button:nth-child(-n+9):nth-child(odd):not(:first-child){background:#d6e7dc;color:#2b5350}
+html[data-room="复刻台"] #listen select{color:#153638;background:#eff7f5}
+html[data-room="复刻台"] #listen select option{color:#153638}
+html[data-room="创作室"] #studio section:first-of-type>.between:first-child{margin-top:-18px}
+@media(max-width:899px){html[data-room="创作室"] #studio section:first-of-type>.between:first-child{margin-top:0}}
+
+
+/* 课程图示在窄窗口保留音名大小，局部横向滚动。 */
+[data-room="练习册"] :is(#focusDiagram,#prePicture,#score){overflow-x:auto;overscroll-behavior-inline:contain}
+[data-room="练习册"] #score svg:has(rect){min-width:550px;max-height:none;display:block}
+[data-room="练习册"] #score svg[aria-label^="高音谱表"]{min-width:550px;max-height:none}
+[data-room="练习册"] #score svg:only-of-type:not(:has(rect)){min-height:0;max-height:110px;display:block}
+[data-room="练习册"] #score:has(svg:only-of-type:not(:has(rect))){min-height:0}
+[data-room="软件跟练"] aside small{color:#405b54}
+[data-room="研习"] .phases a.btn{transition:none}
+
+/* 学习流程，导航只占一层，主要操作贴近任务 */
+html[data-room] .frame{max-width:1510px;gap:clamp(22px,2.7vw,44px);grid-template-columns:216px minmax(0,1fr);padding-top:22px}
+html[data-room] .frame:not(.withRail){grid-template-columns:minmax(0,1fr);max-width:1210px}
+html[data-room] .frame:not(.withRail)>.rail{display:none}
+html[data-room] .frame>.maincol{min-width:0}
+html[data-room] .directory{display:none}
+html[data-room] .rail{padding:2px 4px 10px 0}
+html[data-room] #chapters details button{padding-inline:9px;line-height:1.45;min-height:36px}
+html[data-room] .top .lessonReturn,html[data-room] .lessonReturn{display:inline-flex;align-items:center;color:#155647;font-size:15px;font-weight:700;min-height:40px;background:#e1efe8;border-radius:9px;padding:6px 13px}
+html[data-room] header+.lessonReturn{margin:10px 3.5% 0}
+html[data-room] .navFoot{position:static;box-shadow:none}
+html[data-room] .heading{margin:6px 0 18px}
+html[data-room] .heading h1{font-size:clamp(25px,2.1vw,34px);margin:4px 0}
+html[data-room] .lead{font-size:16px;line-height:1.65;max-width:50em}
+html[data-room] details.supplement{margin-top:10px;min-width:0}
+html[data-room] details.supplement summary{font-size:15px;font-weight:600;color:#216453}
+html[data-room="练习册"] #estimate,html[data-room="练习册"] #stageTitle,html[data-room="练习册"] #progressText{display:none}
+html[data-room="练习册"] #readAgain{font-size:14px;min-height:30px;padding:2px 0;color:#185e50}
+html[data-phase="0"] #readAgain{display:none}
+html[data-room="练习册"] .courseStages{display:flex;align-items:center;padding:0;margin:0 0 16px;gap:0;list-style:none}
+.courseStages li{display:flex;align-items:center;font-size:14px;font-weight:600;color:#536860;white-space:nowrap}
+.courseStages li:not(:last-child)::after{content:"";width:clamp(18px,4vw,65px);height:1px;background:#c4d2cb;margin:0 14px}
+.courseStages span{display:inline-grid;place-items:center;border:1px solid #b9cdc1;width:25px;height:25px;font:600 13px 'Segoe UI',sans-serif;border-radius:50%;margin-right:7px}
+.courseStages .here{color:#0b5949;font-weight:800}
+.courseStages .here span{color:#fff;background:#126453;border-color:#126453}
+.courseStages .past span{background:#dbefe5;color:#124f40;border-color:transparent}
+html[data-room="练习册"] #practice>section{padding:clamp(18px,2.2vw,30px);border:1px solid #d7e2da;background:#fff;border-radius:18px}
+html[data-room="练习册"] #practice>section>.between:first-child{display:none}
+html[data-room="练习册"] #practice :is(#task,#question,.taskMain>h2){margin:0 0 12px;line-height:1.5;font-size:clamp(19px,1.5vw,23px);max-width:42em}
+html[data-room="练习册"] #listen .supplement{border:none;margin:0;padding:0 0 12px}
+html[data-room="练习册"] #prelude{margin:8px 0 0}
+html[data-room="练习册"] #listen .controls{gap:10px;margin:6px 0 15px}
+html[data-room="练习册"] #listen .controls :is(#a,#b){min-width:116px;min-height:46px}
+html[data-room="练习册"] #listen .controls label{padding:6px}
+html[data-room="练习册"] #listen:has(#diagram[hidden]) :is(#score,#caption){display:none}
+html[data-room="练习册"] #listen .answerRow{margin:0 0 12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:580px}
+html[data-room="练习册"] #listen .answerRow button{min-height:44px;margin:0}
+html[data-room="练习册"] #listen .answerRow button:disabled{background:#f3f6f4;opacity:1;color:#52645c}
+html[data-room="练习册"] #listen .listenTools{display:flex;gap:18px;flex-wrap:wrap}
+html[data-room="练习册"] #listen .listenTools button{color:#236650;background:none;font-weight:600;font-size:14px;margin:0;padding:4px 1px;border:0;border-radius:4px;min-height:36px}
+html[data-room="练习册"] #listen .listenTools button:hover{text-decoration:underline}
+html[data-room="练习册"] #options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+html[data-room="练习册"] #options button{display:flex;align-items:center;padding:16px;text-align:left;justify-content:flex-start;font-weight:500;margin:0;width:100%;color:#1a413c;background:#f2f7f4}
+html[data-room="练习册"] #options button:hover{background:#e1f2e8;border-color:#348875}
+html[data-room="练习册"] #options button::before{font-size:14px;font-weight:700;color:#0b5949}
+html[data-room="练习册"] #options button:first-child::before{content:"A"}
+html[data-room="练习册"] #options button:last-child::before{content:"B"}
+html[data-room="练习册"] #practice #apply{display:grid;grid-template-columns:minmax(0,1fr) clamp(225px,23%,280px);grid-template-areas:"main side" "done side";gap:4px 26px;align-items:start;grid-template-rows:auto 1fr}
+html[data-room="练习册"] #practice #apply[hidden]{display:none}
+.taskMain{grid-area:main;min-width:0}
+.taskMain #assignment{line-height:1.75;max-width:43em;font-size:17px;color:#173536;margin:0 0 16px}
+.taskSide{grid-area:side;border-left:1px solid #d9e6dc;padding:0 0 0 22px;min-width:0;position:static;max-height:none;overflow:visible}
+html[data-room="练习册"] .recap strong{display:block;font-size:14px;color:#1d6856}
+html[data-room="练习册"] #practice .recap #result{padding:0;margin:5px 0 8px;color:#3a534e;background:none;border:0;font-size:15px;line-height:1.75}
+html[data-room="练习册"] .taskSide .repeatRow{gap:4px;align-items:start;flex-direction:column}
+html[data-room="练习册"] .taskSide :is(#again,#create,#related){background:transparent;color:#185e50;border:0;min-height:33px;padding:3px 0;font-size:14px;justify-content:start;font-weight:600}
+html[data-room="练习册"] .taskSide :is(#again,#create,#related):hover{text-decoration:underline}
+html[data-room="练习册"] .taskSide .extensionLinks{display:flex;flex-direction:column;align-items:start;gap:4px;border-top:1px solid #d9e6dc;padding-top:13px;margin:0}
+.extensionLinks>span{color:#536760;font-size:14px}
+html[data-room="练习册"] #memo{min-height:100px;font-size:15px}
+.finishTask{grid-area:done;display:flex;align-items:center;flex-wrap:wrap}
+html[data-room="练习册"] #practice .finishTask label{font-size:15px;cursor:pointer;padding:10px 0;display:flex;gap:8px;align-items:center;line-height:1.55}
+.finishTask input{flex:none}
+html[data-room="练习册"] #practice>section>.navFoot{margin-top:17px;padding:16px 0 0}
+html[data-phase="3"]:not(.practiceDone) #practice #next{background:white;color:#155d4c;border-color:#9cbcaf}
+html[data-room="练习册"] #practice>section>.navFoot #next:disabled{background:#e8efe9;opacity:1;color:#52645c}
+html[data-room="练习册"] .lessonTools{display:flex;gap:14px;margin:12px 0;align-items:start;flex-wrap:wrap}
+html[data-room="练习册"] #practice .lessonTools details{background:none;margin:0;flex:1;min-width:min(100%,280px);border:0;border-top:1px solid #dae3db;border-radius:0;padding:12px 2px}
+html[data-room="练习册"] #practice .lessonTools details[open]{flex:2}
+html[data-room="练习册"] #practice .lessonTools summary{font-size:14px;color:#32564e}
+html[data-room="练习册"] #practice .feedbackDock #result{margin:12px 0}
+html[data-room="练习册"] .feedbackDock:empty{display:none}
+html[data-room="练习册"] #practice>section .bridge{font-size:14px}
+html[data-room="练习册"] #practice>section #prev{background:none;border:0;color:#3f5954}
+
+html[data-room] #navlinks .mapGroupHeading{font-size:19px;margin:28px 0 0}
+html[data-room] #navlinks .tileGrid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;margin-top:12px}
+html[data-room] #navlinks .tileGrid:nth-last-of-type(-n+2){grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-room] #navlinks .tileGrid a{padding:20px 16px 18px 68px}
+#navlinks .mapIcon{left:14px;top:17px;width:42px;height:42px}
+#navlinks .tileGrid a:not(:has(.mapIcon)){padding-left:22px}
+#navlinks .tileGrid b{display:block;font-size:16px;line-height:1.55}
+#navlinks .tileGrid small{line-height:1.65}
+html[data-room="从零开始"] #lesson .spread{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+html[data-room="从零开始"] #lesson #actions{margin-top:16px}
+html[data-room="从零开始"] #lesson .workbox{border-top:3px solid var(--pine)}
+html[data-room="从零开始"] #lesson .navFoot{padding:14px 18px}
+html[data-room="从零开始"] #lesson .footnote{padding:4px 0}
+html[data-room="文化"] #stories{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
+html[data-room="文化"] #quiz label,html[data-room="研习"] #criteria label{display:block;line-height:1.65;padding:7px 4px}
+html[data-room="文化"] #quiz .supplement label{padding:5px 0}
+html[data-room="文化"] #check{margin-top:12px}
+html[data-room="研习"] #units{margin:8px 0 16px;gap:5px;display:flex;overflow:auto;flex-wrap:nowrap}
+html[data-room="研习"] #units a{flex:none;white-space:nowrap}
+html[data-room="研习"] #projects #transfer{color:var(--dim);font-size:15px}
+html[data-room="研习"] #projects #do{margin:10px 0 15px}
+html[data-room="研习"] #projects .workbox>h3{margin-top:22px;border-top:1px solid var(--edge);padding-top:17px}
+html[data-room="研习"] #projects .readingExtras{margin-top:16px}
+html[data-room="研习"] .supplement label{display:block;margin:8px 0}
+html[data-room="书架"] .shelfSearch{width:100%;padding:12px 15px;font-size:16px;border:1px solid #b8cfc1;border-radius:10px;background:white;color:#193e37}
+.shelfCount{font-size:14px;color:#425b50}
+html[data-room="书架"] #refs article{padding:22px}
+html[data-room="书架"] #refs article h2{font-size:19px}
+html[data-room="书架"] #refs a{padding:6px 0;line-height:1.5}
+html[data-room="创作室"] #studio .editorLabel{font-size:16px;margin:14px 0 6px}
+html[data-room="创作室"] #studio .studioNav{padding:0;margin:8px 0 0;gap:6px}
+html[data-room="创作室"] #studio .supplement>section{padding-top:14px}
+html[data-room="创作室"] #studio .supplement{border:1px solid #d5e0d8;padding:12px 18px;border-radius:12px;background:white}
+html[data-room="创作室"] #studio .supplement summary{font-size:16px}
+html[data-room="软件跟练"] #step{margin-top:4px;font-size:18px}
+.refTitle,.partName,.answerTitle,.listenPrompt>span{font-size:14px;color:var(--pine);font-weight:700}
+.refTitle{display:block;margin-top:16px}
+html[data-room="软件跟练"] #check{margin:12px 0}
+html[data-room="复刻台"] #listen .partName{color:#a6e4cd}
+html[data-room="复刻台"] .partName{margin-bottom:6px}
+html[data-room="复刻台"] #keys{margin:8px 0 16px}
+html[data-room="复刻台"] #listen h1{font-size:28px}
+html[data-room] .listenPrompt{margin:16px 0 12px}
+html[data-room] .listenPrompt #question{font-size:19px;margin:2px 0;line-height:1.6}
+html[data-room] .answerTitle{margin:16px 0 8px}
+html[data-room] .listenPrompt+article,html[data-room] .listenPrompt+.panel{margin:12px 0 16px}
+@media(max-width:1099px){
+ html[data-room] .frame,html[data-room] .frame.withRail{display:block;padding:14px 3%}
+ html[data-room] .directory{display:inline-flex;min-height:34px;padding:4px 11px;margin:0 0 10px;font-size:14px;color:#195a49}
+ html[data-room] .frame.withRail>.rail{position:static;max-height:40vh;background:white;border:1px solid var(--edge);border-radius:12px;margin:0 0 14px;padding:12px;overflow:auto}
+ html[data-room] .frame.withRail>.rail #stepList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ html[data-room] .frame.withRail>.rail #stepList button{min-width:0;white-space:normal}
+ html[data-room] .frame .top{flex-wrap:wrap}
+}
+@media(max-width:860px){
+ html[data-room] #navlinks .tileGrid,html[data-room] #navlinks .tileGrid:nth-last-of-type(-n+2){grid-template-columns:1fr 1fr}
+ html[data-room="练习册"] #practice #apply{grid-template-columns:1fr;grid-template-areas:"main" "done" "side";gap:12px}
+ html[data-room="练习册"] .taskSide{border:0;border-top:1px solid var(--edge);padding:14px 0 0;max-height:none;margin:0}
+ html[data-room="练习册"] #practice .taskSide .repeatRow{flex-direction:row;gap:12px;align-items:center}
+ html[data-room="练习册"] .taskSide .extensionLinks{flex-direction:row;align-items:center;gap:10px}
+ html[data-room="练习册"] #practice>section>.navFoot{position:sticky;z-index:3;bottom:0;background:#fff;padding:10px 0;border-top:1px solid var(--edge);margin-top:8px}
+ html[data-room="练习册"] #practice>section>.navFoot .bridge{display:none}
+ html[data-room="练习册"] #practice>section>.navFoot button{font-size:14px;min-height:42px;padding:8px}
+ html[data-room] #lesson .spread,html[data-room="文化"] #stories{grid-template-columns:1fr}
+ html[data-room="从零开始"] #lesson .spread .workbox{order:-1}
+ html[data-room="文化"] #stories .workbox{order:-1}
+ html[data-room="研习"] #projects .workbox{order:-1}
+ html[data-room] #navlinks .banner{padding-right:22px}
+ html[data-room] #navlinks .scoreArt{display:none}
+ html[data-room] #lesson .heading h1{font-size:25px}
+ html[data-room] .lead{font-size:15px}
+ body{scroll-padding-bottom:78px}
+}
+@media(max-width:610px){
+ html[data-room] #navlinks .tileGrid,html[data-room] #navlinks .tileGrid:nth-last-of-type(-n+2),html[data-room="练习册"] #options{grid-template-columns:1fr}
+ html[data-room="练习册"] #practice>section{padding:16px 13px}
+ html[data-room="练习册"] #listen .controls :is(#a,#b){min-width:76px;flex:1}
+ html[data-room="练习册"] #listen .controls{gap:5px}
+ .courseStages{justify-content:space-between}
+ .courseStages li{font-size:13px}
+ .courseStages li:not(:last-child)::after{margin:0 6px;width:clamp(4px,4vw,22px)}
+ .courseStages span{width:21px;height:21px;margin-right:4px;font-size:12px}
+ html[data-room="研习"] .phases a{min-width:100%;justify-content:flex-start}
+ html[data-room] .frame.withRail>.rail #stepList{grid-template-columns:1fr}
+ html[data-room] .frame.withRail>.rail details[open] button{width:100%}
+}
+
+html[data-room="练习册"] #lesson #practice #apply .taskSide .it-extra:before{content:"延伸练习";font-weight:600;color:#42584f;font-size:14px}
+html[data-room="练习册"] #lesson #practice #apply .extensionLinks{align-items:flex-start;gap:3px}
+html[data-room="练习册"] #lesson #practice #apply .extensionLinks a{display:block}
+html[data-room="练习册"] body[data-phase="3"]:not(.practiceDone) #lesson #practice .navFoot #next{background:#fff;color:#155d4c;border:1px solid #99b8aa}
+html[data-room="练习册"] #lesson .heading{scroll-margin-top:18px}
+html[data-room="练习册"] #lesson #practice #apply .taskMain>h2{margin-bottom:5px}
+html[data-room="练习册"] #lesson #practice .taskSide .repeatRow{margin-bottom:10px}
+html[data-room="练习册"] #lesson #practice #apply .taskSide .supplement{margin:7px 0}
+html[data-room="练习册"] #lesson #practice .finishTask label{padding:4px 0}
+html[data-room="练习册"] #lesson #practice .taskSide .repeatRow #reviewWhen{font-size:13px;line-height:1.6}
+html[data-room="练习册"] #lesson #practice .courseStages{font-size:14px}
+html[data-room="练习册"] #lesson #practice .answerRow button:not(:disabled){background:#ecf5ef;color:#185c4a;border:1px solid #aacbbb}
+html[data-room="练习册"] #lesson #practice .answerRow button:not(:disabled):hover{background:#d3eee1}
+html[data-room="练习册"] #lesson #practice .listenTools button{margin:0}
+html[data-room="练习册"] #lesson #practice #options button::before{content:none}
+html[data-room="创作室"] body>header:not(.top){padding-inline:4%;margin:0 auto}
+html[data-room] #navlinks .tileGrid a:not(:has(.mapIcon)){padding-left:22px}

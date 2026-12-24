@@ -1,0 +1,10 @@
+#install{width:min(390px,92vw);color:#f4f8ff;background:#15263b;border:1px solid #395269;border-radius:20px;padding:22px;max-height:90dvh;overflow:auto;box-shadow:0 20px 60px #030b1c88;user-select:text}
+#install::backdrop{background:#020a18ab}#install h2{margin:0 0 8px;font-size:21px}
+#install p{font-size:14px;line-height:1.65;color:#c4d4e4;margin-bottom:12px}
+#install form{display:flex;gap:10px;margin-bottom:12px}
+#install input{min-width:0;width:100%;padding:10px;border:1px solid #688598;border-radius:10px;background:#102030;color:#fff;letter-spacing:4px;font-size:18px}
+#install button{font-size:14px;padding:10px 15px;min-height:42px;white-space:nowrap;justify-content:center}
+#install #submitCode{background:#a7edd7;color:#102030}#install #backKeys{width:100%}
+#install #offlineState{color:#a7edd7;font-size:13px}
+body.appMode .brand,body.appMode #status{cursor:pointer}
+body.appMode .brand:focus-visible{outline:2px solid #a7edd7}

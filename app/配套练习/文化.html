@@ -1,0 +1,130 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><style>html,body{scrollbar-width:none!important}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important}</style><meta name="viewport" content="width=device-width,initial-scale=1"><script defer src="导览.js"></script><title>声芽</title><script src="主题.js"></script><link rel="stylesheet" href="界面.css"><script defer src="界面.js"></script><link rel="stylesheet" href="课堂.css"><script src="阅读.js"></script><script src="动画.js"></script>
+<header class="top"><a class="brand" href="学程.html"><i>♫</i>声芽</a><nav><a href="学程.html">学习地图</a><a href="学程.html#part1">一 · 基础</a><a href="学程.html#part2">二 · 进阶</a><a href="学程.html#part3">三 · 实践</a><a href="文化.html">文化笔记</a></nav><label>音量 <input type="range" id="vol" value=".26" min="0" max=".7" step=".01"></label></header>
+<main class="frame"><aside class="rail"><h3>音乐文化</h3><div id="stepList"></div><a class="sidelink" href="书架.html">教材和开源参考 ↗</a></aside>
+<div class="maincol"><div class="heading"><div class="eyebrow" id="tag"></div><h1 id="name"></h1><p id="aim" class="lead"></p></div>
+<div id="stories" class="spread"><article class="paper"><div class="kicker">从哪里来</div><p id="historyText" class="body"></p><h3>听今天的歌时</h3><p id="today" class="body"></p><div class="example" id="related"></div><div id="src" class="source"></div></article>
+<article class="paper workbox"><div class="kicker">边听边想</div><p id="cue"></p><music-diagram></music-diagram><small>这里是为解释概念编写的短例，不能据此给整种音乐下定义。</small></article></div>
+<div class="spread" id="quiz" hidden><article class="paper"><h2>同一旋律，换一种演法</h2><p>先听同一条旋律的两种编配，试着指出保留下来的部分。然后把这个方法用于你喜欢的虚拟歌手作品。没有充分证据的地方可以留空。</p><music-diagram kind="layers"></music-diagram><a href="三首歌.html#3" class="extraLinks">对比两个低音片段 →</a><div class="rule"></div><h3>七个不同的问题</h3><div id="lenses"></div></article>
+<article class="paper workbox"><div class="kicker">分类练习</div><h2>“使用虚拟歌手合成演唱”能说明什么？</h2><p>只根据这一条信息，选出能直接推断的内容。可多选。</p><div id="choices"></div><button class="go" id="check">核对理由</button><div class="hint" id="feedback" role="status">试着区分「谁发声」「声音怎样产生」和「听起来是什么风格」。</div><div class="rule"></div><h3>我的听歌笔记</h3><p>给一首歌写标签。每个标签尽量配一句能听见的证据，比如「副歌里有持续的失真吉他」。</p><input type="text" id="song" placeholder="歌名或版本" maxlength="90"><div id="fields"></div><small id="saved"></small><div class="source" id="classRefs"></div></article></div>
+<div class="navFoot"><a class="btn" id="prior">上一则</a><div class="bridge" id="bridge"></div><a class="btn go" id="next"></a></div></div></main>
+<style>#choices label,#fields label{display:block;margin-bottom:10px}#choices label{font-size:16px;padding:8px 10px;background:var(--soft);border-radius:9px}#fields{margin-top:12px}#lenses p{font-size:15px}h3{margin-top:15px}.source{margin-top:12px}#related a{font-weight:bold}</style><link rel="stylesheet" href="夜间.css"><link rel="stylesheet" href="排版.css"><link rel="stylesheet" href="声芽.css">
+<script>
+const $=k=>document.getElementById(k)
+const stories=[
+ [
+  "唱名的由来",
+  "认识固定唱名 Do Re Mi",
+  "看懂图中 C4、D4、E4 分别对应固定唱名 Do、Re、Mi，能把音名和唱名对应起来。",
+  "11 世纪，阿雷佐的圭多用一首拉丁赞歌帮助学生找音。相邻乐句从不同高度开始，开头的音节提供了可以唱出来的参照。早期常用 Ut、Re、Mi、Fa、Sol、La。后来唱名经历变化，才有了你熟悉的 Do 和七个音的叫法。",
+  "在编曲和沟通旋律时，使用统一唱名可以方便哼唱记录，也能减少对音高位置的误解。",
+  "看着图中的 C4、D4、E4，一边看一边按顺序轻声哼出 Do、Re、Mi，重复两遍。",
+  "roll",
+  "history piano",
+  3
+ ],
+ [
+  "进行曲与圆舞曲",
+  "两拍与三拍的重音对照",
+  "分辨进行曲常见的两拍分组和圆舞曲常见的三拍分组，了解仅凭拍号不能完全确定体裁。",
+  "19 世纪的欧洲社交舞场流行圆舞曲。常见的三拍律动便于舞者数出一轮动作。一些进行曲则要协调队列步伐，常有清晰的二拍感。具体作品有许多变体，不能仅凭拍号断言曲种。",
+  "编曲时安排强弱重音可以塑造不同的律动方向，结合伴奏写法和速度才能更好区分体裁。",
+  "跟着节奏拍手，先按“强、弱”数一二感受两拍分组，再按“强、弱、弱”数一二三感受三拍分组。",
+  "meter",
+  "dance beat",
+  8
+ ],
+ [
+  "五声与七声",
+  "对比 C 宫五声与 C 大调七声",
+  "听出 C 宫五声音阶和 C 大调七声音阶的区别，知道七声是在五声基础上补入了 Fa 和 Si。",
+  "中国音乐传统中有宫、商、角、徵、羽这组音级名称。为方便在钢琴上比较，若暂取 C 为宫，可用 C、D、E、G、A 来弹出一种五声音阶。这里的徵读作 zhǐ。",
+  "写旋律时，减少 Fa 和 Si 可以让线条更集中平稳，加入这两个音则会增加半音倾向和音高变化。",
+  "先哼一遍 C 宫五声的 Do、Re、Mi、Sol、La，再把 Fa 和 Si 补进去哼一遍 C 大调七声做对比。",
+  "five",
+  "five chinese",
+  14
+ ],
+ [
+  "高声部与低声部",
+  "分辨并跟哼两条声部线条",
+  "能够在两层声音中区分高声部与低声部，并对比独立低音线条与低处和弦伴奏的差别。",
+  "欧洲合唱与器乐写作中，作曲者很早就探索了怎样让几条旋律同时进行。模仿复调常让一条先出发，另一条稍晚用相似的轮廓接话。不同声部同时响起时，也会形成和声。",
+  "编曲安排层次时，清楚分离高低声部的音区和走向，能避免低音线条与和弦伴奏混在一起。",
+  "先单独哼出高声部的旋律，再专门哼低声部的线条，最后听一听换成低处和弦伴奏后的不同。",
+  "texture",
+  "texture chord",
+  19
+ ],
+ [
+  "摇摆节奏",
+  "均分节奏与长短交替",
+  "留意摇摆节奏里每拍第二个音出现的位置，分辨均分八分音符与常见前长后短交替的差别。",
+  "布鲁斯和爵士都深深扎根于非裔美国人的音乐实践。19 世纪末至 20 世纪初，在美国南部的不同社群中，演唱传统、乐队和即兴演奏彼此影响。它们相互关联，又有各自的历史和多样的风格。",
+  "编曲时微调每拍后半个音的位置可以改变律动感，但不能仅凭前长后短就判定曲风一定是爵士。",
+  "边数拍子边听对比，重点留意每一拍里的第二个音，是落在正中间还是往后推迟了一些。",
+  "swing",
+  "jazz blues",
+  9
+ ],
+ [
+  "录音与剪辑",
+  "认识分组强弱的变化",
+  "通过观察分组强弱的图示，理解不同击打力度带来的起伏差别，建立基本的动态听辨意识。",
+  "20 世纪 40 年代，法国的皮埃尔·舍费尔开始用录下来的日常声音进行剪辑与组合。这种实践常被称为具体音乐。录音使人可以把一个声音从原来的场合取出来，反复听，重新排列。",
+  "在音频剪辑与混音中，调节局部音量的强弱和对齐分组起伏，能让录下来的素材听起来更规整。",
+  "看着图里的强弱分组，用桌面或铅笔等同一物体轻轻敲击，试着敲出重音和弱音的交替变化。",
+  "meter",
+  "sampling vst",
+  26
+ ],
+ [
+  "虚拟歌手设计",
+  "用缩短尾音留出换气",
+  "在八个音组成的两句示意里，听出第一句末音缩短半拍后，两句之间多出的停顿空隙。",
+  "Yamaha 在 2003 年推出 VOCALOID 技术。2007 年，Crypton 发布了以角色形象呈现的歌声合成软件。网络上的歌曲、插画与视频让同一个声音形象成为很多作者共同使用的创作媒介。",
+  "编排虚拟歌手人声轨时，常通过略微收短句尾音符的时值来留出气口，避免两句连得过紧。",
+  "对比示意里的两种音长，数着拍子留意第一句最后一个音是不是提前半拍结束，感受句间空隙。",
+  "breath",
+  "vocal 自选歌手",
+  35
+ ],
+ [
+  "多轨录音",
+  "单独处理各条乐器轨道",
+  "理解多轨录音把不同乐器分开记录的作用，学会在两层合奏中专注跟听并哼出低音声部。",
+  "20 世纪的叠录与多轨录音实验，让音乐人能分次录制不同声部。Les Paul 的录音实验和多轨磁带机是其中的重要例子。能够分别保留声部，就可以在演奏后继续安排它们的比例。",
+  "分轨保存让编曲师可以单独静音、调节音量或修改某一轨，而不影响其他已经做好的声部。",
+  "在两层声音一起响时专注哼出低音线条，等低音轨去掉后，试着凭记忆自己把低音哼回来。",
+  "layers",
+  "multi mix",
+  43
+ ]
+]
+const lenses=[['功能','用来跳舞、行进、讲故事，还是欣赏聆听？'],['地域与文化','语言、音乐传统、传播社群有哪些线索？'],['时代','查作品发行时间，和它模仿的年代分开记。'],['体裁与结构','是歌曲、舞曲还是其他形式？段落如何重复？'],['风格','哪些节奏、音色或演奏方式支持你的判断？'],['编制','谁在唱？你能分辨出哪些乐器或声部？'],['声音技术','录音、采样、歌声合成，哪些有资料能确认？']]
+$('lenses').innerHTML=lenses.map(([k,v])=>'<p><b>'+k+'</b>　'+v+'</p>').join('')
+$('fields').innerHTML=lenses.map(([k,v],i)=>'<label>'+k+'<input type="text" maxlength="400" placeholder="可先留空" id="field'+i+'"></label>').join('')
+$('choices').innerHTML=['有虚拟歌手这一人声角色','一定是电子舞曲','涉及歌声合成技术','一定有电吉他'].map((n,j)=>'<label><input type="checkbox" value="'+j+'"> '+n+'</label>').join('')
+$('check').onclick=()=>{const ok=Array.from(document.querySelectorAll('#choices :checked')).map(n=>n.value).join()==='0,2';$('feedback').className='hint'+(ok?' ok':'');$('feedback').textContent=(ok?'判断得对。':'再分一分。')+'虚拟歌手告诉我们人声角色和歌声合成技术。舞曲要从律动、结构和用途判断，吉他需要听到或查编制。'}
+$('classRefs').innerHTML=readingLinks('classify genres 自选歌手')
+const ids=['song',...lenses.map((_,i)=>'field'+i)]
+let tail=Promise.resolve()
+fetch('/api/culture').then(r=>r.json()).then(d=>{ids.forEach(k=>{$(k).value=d[k]||'';$(k).oninput=()=>{const body=JSON.stringify(Object.fromEntries(ids.map(n=>[n,$(n).value])));$('saved').textContent='保存中';tail=tail.then(async()=>{if(!(await fetch('/api/culture',{method:'POST',headers:{'Content-Type':'application/json'},body})).ok)throw Error();$('saved').textContent='已保存在本机'}).catch(()=>$('saved').textContent='没有保存，请检查本机服务。')}})})
+function show(){
+ document.dispatchEvent(new Event('musicstop'))
+ const i=Math.max(0,Math.min(8,(parseInt(location.hash.slice(1))||1)-1)),quiz=i===8
+ $('stepList').innerHTML=stories.map(a=>a[0]).concat('音乐怎样分类').map((x,k)=>'<button class="'+(k===i?'active':'')+'"><i>'+(k+1)+'</i>'+x+'</button>').join('')
+ Array.from($('stepList').children).forEach((b,k)=>b.onclick=()=>location.hash=k+1)
+ $('stories').hidden=quiz;$('quiz').hidden=!quiz;$('tag').textContent=quiz?'音乐分类 · 七个观察角度':'音乐史旁读　/　0'+(i+1)
+ if(!quiz){const a=stories[i];['name','aim','historyText','today','cue'].forEach((k,j)=>$(k).textContent=a[j+1])
+ $('src').innerHTML=readingLinks(a[7]);$('related').innerHTML='<a href="练习册.html#'+a[8]+'">回到对应课程 →</a>'
+ document.querySelector('music-diagram').set(a[6])
+ }else{$('name').textContent='一首歌可以属于多少类？';$('aim').textContent='歌手、曲风、乐器和技术回答的是不同问题。先把能确认的和需要查证的分开。'}
+ $('prior').hidden=i===0
+ $('prior').href=i?'#'+i:'学程.html';$('prior').textContent=i?'← 上一则':'← 学习地图'
+ $('next').href=quiz?'研习.html':'#'+(i+2);$('next').textContent=quiz?'把观察用到作品里 →':i===7?'试试歌曲分类 →':stories[i+1][0]+' →'
+ $('bridge').textContent=quiz?'选另一首歌，用相同的问题再听一次。':'可以随时回基础课，不需要按年代背诵。';scrollTo(0,0)
+}
+window.onhashchange=show;show()
+</script></html>
+
+

@@ -1,0 +1,458 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{color-scheme:dark;color-scheme:only dark;--mint:#8ce0c5;--line:#ffffff24;--muted:#b7c8d9;--gold:#ffd084;--pad:clamp(12px,2.5vw,38px);font:16px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#f2f6fc;background:#0c1522}
+body,h1,p{margin:0}
+body{overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+[hidden]{display:none!important}
+main{height:100vh;height:100dvh;min-height:290px;display:flex;flex-direction:column;gap:clamp(9px,1.8vh,22px);padding:env(safe-area-inset-top) max(env(safe-area-inset-right),var(--pad)) max(env(safe-area-inset-bottom),12px) max(env(safe-area-inset-left),var(--pad));background:radial-gradient(ellipse at 9% 0,#24474f88,transparent 57%),linear-gradient(155deg,#182942,#0e1929 65%,#152639)}
+header,.brand,button,.controls,.lesson,.legend,.legend span,.navigator,footer,#status{display:flex;align-items:center}
+header{min-height:clamp(56px,9vh,80px);border-bottom:1px solid var(--line);gap:18px}
+.symbols{position:absolute;width:0;height:0}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.brand{font-weight:750;font-size:23px;gap:9px;letter-spacing:.04em}
+.brand svg{width:35px;height:35px;color:var(--mint);padding:4px;border:1px solid #8ce0c55c;background:#1b4949;border-radius:50%}
+#status{font-size:13px;gap:7px;color:var(--muted);min-width:0;overflow-wrap:anywhere}
+#status:before,.legend span:before,.lamp{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:var(--gold)}
+#status.online:before{background:var(--mint);box-shadow:0 0 9px #79ffd955}
+.controls{gap:8px;margin-left:auto;flex:none}
+button{cursor:pointer;justify-content:center;gap:7px;font:inherit;font-size:15px;font-weight:600;color:#deebf5;border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 15px;background:#ffffff08;touch-action:manipulation}
+button[aria-pressed=true]{color:var(--mint);border-color:#8ce0c563;background:#71d7bc16}
+button:disabled{opacity:.52;cursor:default}
+button:not(.key):active:not(:disabled){background:#ffffff28}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#audio[aria-pressed=false]{background:var(--mint);color:#11352f}
+.lesson{justify-content:space-between;gap:14px;min-height:clamp(60px,11vh,122px)}
+.text{min-width:0}
+h1{font-size:clamp(21px,2.65vw,34px);line-height:1.32;font-weight:700}
+p{margin-top:5px;color:var(--muted);font-size:clamp(14px,1.6vw,19px)}
+h1,p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.legend{gap:16px;flex:none;font-size:14px;color:#dce6f0}
+.legend span{gap:6px}
+.study{--mark:#c1b0ff}.left{--mark:#79bfff}.right{--mark:#ffa99b}.demo{--mark:var(--gold)}.mine{--mark:var(--mint)}
+.legend span:before{background:var(--mark);width:10px;height:10px}
+.navigator{gap:9px}
+#plus,#minus{width:46px;font:24px/1 system-ui;padding:0}
+#overview{position:relative;flex:1;height:48px;touch-action:none;cursor:grab}
+#overview:active{cursor:grabbing}
+#mini,#window{position:absolute;inset:4px 0;border-radius:5px}
+#mini{overflow:hidden;background:#101927}
+#mini i{position:absolute;top:0;height:100%;width:calc(100% / 52);background:#92a5b5;border-right:1px solid #213348}
+#mini .black{background:#131f31;height:60%;z-index:1;border:0;width:calc(61% / 52)}
+#mini .marked{background:var(--mark)}
+#mini .demoOn{background:var(--gold)}
+#mini .ownOn{background:var(--mint)}
+#window{inset:1px auto;z-index:2;border:2px solid var(--mint);background:#83f1d025;box-shadow:0 0 0 1px #0c312b,0 1px 6px #102e2a98;pointer-events:none}
+#window:before,#window:after{content:"";position:absolute;width:4px;height:17px;top:50%;transform:translateY(-50%);background:var(--mint);border-radius:4px;box-shadow:0 0 2px #133}
+#window:before{left:-3px}#window:after{right:-3px}
+#bed{position:relative;isolation:isolate;flex:1;min-height:100px;max-height:min(63vh,52vw);margin:auto 0;overflow:hidden;touch-action:none;background:#0b111b;border-radius:12px;border:4px solid #0c1522;border-top:6px solid #36393f;box-shadow:0 0 0 1px #ffffff2e,0 14px 30px #0005}
+#bed,#overview{color-scheme:only light}
+#pianoFace,#miniFace{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;filter:none!important;mix-blend-mode:normal}
+.legend canvas{width:10px;height:10px}
+.legend .swatch:before{display:none}
+#board{position:absolute;inset:0 auto 0 0;width:100%}
+.key{-webkit-appearance:none;appearance:none;position:absolute;top:0;height:100%;min-height:0;overflow:hidden;color:#344151;border:1px solid #373738;border-top:0;border-radius:0 0 6px 6px;padding:0;touch-action:none;background:#fff linear-gradient(#cecece,#fafafa 7%,#fff 70%,#f5f5f5);box-shadow:inset 0 -6px #bdbdbd,inset 0 -8px #fff9,inset 2px 0 3px #fff8,inset -2px 0 5px #0002}
+.key.black{height:61%;z-index:2;color:white;border:1px solid #080d13;border-top:0;background:linear-gradient(90deg,#080d16,#303844 12%,#141923 37%,#1a202a 83%,#060a0d);box-shadow:inset 0 -9px 1px #080c10,inset 0 -11px #4a515a,1px 5px 6px #0008}
+.key:focus-visible{outline-offset:-4px}
+.key small,.key b{position:absolute;white-space:nowrap;pointer-events:none}
+.key small{bottom:7%;font-size:clamp(11px,1.65vw,18px);font-weight:600}
+.key.black small{bottom:14%;font-size:clamp(9px,1.2vw,14px)}
+.key b{bottom:23%;width:min(46%,23px);aspect-ratio:1;border-radius:50%;background:var(--mark);box-shadow:inset 0 0 0 1px #18213b38,0 2px 3px #13182229;display:none}
+.black b{bottom:34%;width:min(58%,18px)}
+.key.marked b{display:block}
+.key.demoOn,.key.ownOn{color:#132738;background:linear-gradient(#0002,transparent 30%),var(--lit,var(--mint));box-shadow:inset 0 -5px #0003,inset 0 2px 8px #0004}
+.key.demoOn{--lit:var(--gold)}.key.ownOn{--lit:var(--mint)}
+.key.black:is(.demoOn,.ownOn){border:2px solid #181d22;box-shadow:inset 0 -7px #0004,0 3px 4px #0005}
+.key.ownOn.demoOn{border-bottom:6px solid var(--gold)}
+footer{gap:14px;min-height:48px;justify-content:space-between}
+#range{font-variant-numeric:tabular-nums;color:var(--muted);font-size:15px;white-space:nowrap}
+.messages{text-align:center;font-size:15px;min-width:0;color:var(--muted);overflow-wrap:anywhere}
+#feedback.good,#playing{color:var(--mint);font-weight:650}
+#feedback.retry{color:var(--gold)}
+#pedal{touch-action:none;min-width:116px}
+.lamp{background:#ffffff38}
+#pedal[aria-pressed=true] .lamp{background:var(--mint);box-shadow:0 0 10px #8ce0c588}
+@media(max-width:670px) and (orientation:portrait){
+ main{gap:12px}
+ header{flex-wrap:wrap;padding:10px 0;gap:8px 12px}
+ .controls{width:100%;gap:7px}
+ .controls button{flex:auto;padding:0 8px}
+ .lesson{align-items:flex-start;flex-direction:column;gap:10px;min-height:0}
+ .legend{gap:12px;font-size:13px}
+ #bed{max-height:49vh;margin:0}
+ #center span,#range{display:none}
+ #center,#plus,#minus{width:40px;padding:0}
+ .navigator{gap:5px}
+ .messages{text-align:left;font-size:13px}
+ #pedal{min-width:94px;padding:0 8px}
+}
+@media(max-height:560px){
+ main{gap:5px;padding-bottom:max(4px,env(safe-area-inset-bottom))}
+ header{min-height:44px;gap:10px}
+ .brand{font-size:18px;gap:5px}.brand svg{width:28px;height:28px}
+ .controls{gap:5px}button{min-height:36px;font-size:14px;padding:0 10px;border-radius:9px}
+ .lesson{min-height:0;gap:8px}.legend{font-size:12px;gap:9px}
+ .text{display:flex;align-items:baseline;gap:10px}
+ h1,p{display:block;white-space:nowrap;text-overflow:ellipsis;margin:0}
+ h1{font-size:17px;flex-shrink:0;max-width:58vw}p{font-size:13px}
+ #overview{height:36px}#plus,#minus{width:40px}#bed{margin:0;max-height:none}
+ footer{min-height:38px}.messages,#range{font-size:13px}
+ .key small{bottom:10px}.key.black small{bottom:12px}
+ .black b{bottom:42%}
+}
+@media(max-width:620px) and (max-height:560px){
+ .brand{font-size:0}#audio svg,#center span{display:none}
+ .controls button{padding:0 7px}#status{font-size:12px}
+ .legend{gap:5px}.legend span{gap:3px}#range{display:none}
+}
+@media(max-height:370px){main{gap:3px}header{min-height:39px}.key b{bottom:26%}.black b{bottom:46%}}
+
+@media(min-width:671px) and (orientation:portrait){
+ #bed{margin:0;max-height:58vh}
+ .lesson{min-height:14vh}
+}
+@media(max-width:670px) and (orientation:portrait) and (min-height:690px){
+ main{gap:clamp(12px,2.2vh,22px)}
+ .lesson{min-height:13vh;justify-content:center}
+ #bed{max-height:54vh}
+}
+@media(max-height:560px){
+ .text{flex:1;overflow:hidden}
+ .text h1{flex:0 1 auto;min-width:0}
+ .text p{flex:1;min-width:0}
+}
+@media(max-width:390px){
+ .controls button{font-size:13px}
+}
+
+/* 控件用雾蓝，薄荷色留给实际触键。 */
+#status.online:before{background:#c6e0ff;box-shadow:0 0 8px #c6e0ff45}
+#window{border-color:#fff;background:#ffffff15;box-shadow:0 0 0 1px #102337,0 1px 6px #0007}
+#window:before,#window:after{width:6px;height:21px;background:white}
+#mini .demoOn{box-shadow:inset 0 -7px var(--gold)}
+#mini .marked.demoOn{background:var(--mark)}
+#mini .ownOn{background:var(--mint)}
+#mini .marked.ownOn{box-shadow:inset 0 -8px var(--mint)}
+#mini .marked.ownOn.demoOn{box-shadow:inset 0 -5px var(--gold),inset 0 -10px var(--mint)}
+.controls button[aria-pressed=true],#pedal[aria-pressed=true]{color:#e4f2ff;background:#9acaff1a;border-color:#b2d7fd75}
+#hints:disabled{opacity:1;color:#ffe0a4;border-color:#ffd68e4a;background:#c7953915}
+#audio[aria-pressed=false]{background:#d8e9ff;color:#14253a}
+#audio[aria-pressed=true]{width:46px;min-width:44px;padding:0;flex:none}
+#audio[aria-pressed=true] span{display:none}
+#audio[aria-pressed=true] svg{display:block}
+.key.marked b{display:grid;place-items:center;color:#152236;width:min(82%,28px);font-weight:750;line-height:1;border:2px solid #fff;box-shadow:0 1px 4px #182b4355}
+.black.marked b{width:min(96%,23px);border-width:1px}
+.key.study b{width:min(48%,19px)}
+.key.black.study b{width:min(64%,16px)}
+#pedal{min-width:116px;min-height:52px;padding:0 10px}
+#pedal[aria-pressed=true] .lamp{background:#fff;box-shadow:0 0 10px #edf7ff88}
+#fit{font-size:13px;padding:0 9px;flex:none}
+#playing{color:var(--mint)}
+@media(min-width:671px) and (orientation:portrait){
+ main{gap:16px}
+ .lesson{min-height:88px}
+ #bed{max-height:none}
+ footer{min-height:68px}
+}
+@media(max-width:670px) and (orientation:portrait){
+ main{gap:clamp(9px,1.8vh,16px)}
+ .lesson{min-height:0;gap:8px}
+ #bed{max-height:none}
+ footer{gap:8px}
+ #pedal{min-height:56px;min-width:112px}
+ .messages{flex:1}
+ #playing{line-height:1.35}
+ .key.marked b{bottom:20%}
+ .black.marked b{bottom:33%}
+}
+@media(max-height:560px) and (orientation:landscape){
+ main{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:44px 40px minmax(100px,1fr) 52px;gap:4px 12px}
+ header,.lesson,footer{display:contents}
+ .brand{grid-area:1/1;gap:5px;font-size:0}
+ .brand svg{width:30px;height:30px}
+ #status{grid-area:1/1;font-size:0;align-self:center;margin-left:26px;margin-top:18px;gap:0}
+ #status:before{border:2px solid #122539;width:9px;height:9px}
+ .text{grid-area:1/2;display:block}
+ h1{font-size:16px;max-width:none}
+ .text p{font-size:12px;line-height:1.3}
+ .controls{grid-area:1/3}
+ .controls button{min-height:40px}
+ .navigator{grid-area:2/1/3/4;gap:7px}
+ #overview{height:40px}
+ #bed{grid-area:3/1/4/4;height:100%;width:100%;max-height:none}
+ #range{display:none}
+ .legend{grid-area:4/1/5/3;align-self:start;margin-top:3px;font-size:12px}
+ .messages{grid-area:4/1/5/3;align-self:end;text-align:left;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin-bottom:4px}
+ #feedback,#playing{overflow:hidden;text-overflow:ellipsis}
+ #pedal{grid-area:4/3;justify-self:end;min-height:50px;min-width:114px}
+ #fit{display:none}
+ .key.marked b{bottom:21%}
+ .black.marked b{bottom:38%}
+}
+@media(max-height:370px) and (orientation:landscape){
+ main{grid-template-rows:40px 36px minmax(95px,1fr) 46px}
+ #pedal{min-height:44px}
+ .key.marked b{width:min(65%,22px);bottom:22%}
+ .black.marked b{width:min(95%,18px);bottom:36%}
+ .key small{font-size:12px!important;bottom:8px}
+ .black small{font-size:10px!important;bottom:10px}
+}
+
+
+/* 演奏模式。双排的触控坐标与两幅画布共用同一个琴框。 */
+.controls{white-space:nowrap}
+#freeMode{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:0;padding:3px;flex:none;background:#08152385;border-color:var(--line);color:#bacad8}
+#freeMode span{display:grid;place-items:center;padding:0 12px;border-radius:8px}
+#freeMode[aria-pressed=false] span:first-child,#freeMode[aria-pressed=true] span:last-child,
+#doubleMode[aria-pressed=true]{background:#d8e9ff;color:#14253a;border-color:transparent}
+body:not(.freeMode) #doubleMode,.freeMode #hints,.freeMode #fit,.doubleMode .navigator,
+body:not(.doubleMode) #pianoLower{display:none}
+.freeMode .legend{display:none}
+.freeMode #bed{max-height:none;margin:0}
+.freeMode .lesson{min-height:0}
+.doubleMode #board{inset:0;width:100%!important;height:100%;left:0!important}
+.doubleMode #pianoFace,.doubleMode #pianoLower{position:absolute;inset:0 0 auto;width:100%;height:50%;pointer-events:none;z-index:4;filter:none!important;mix-blend-mode:normal}
+.doubleMode #pianoLower{top:50%}
+.doubleMode #bed::after{content:"";position:absolute;inset:50% 0 auto;height:4px;transform:translateY(-50%);background:#172536;box-shadow:0 1px 3px #0006;pointer-events:none;z-index:5}
+@media(max-width:850px){
+ .controls{gap:5px}
+ .controls button{padding-inline:10px}
+ #freeMode span{padding-inline:9px}
+ #doubleMode{gap:5px}
+}
+@media(max-width:720px){
+ #doubleMode svg{display:none}
+ .controls button{padding-inline:8px}
+ #freeMode span{padding-inline:7px}
+}
+@media(max-width:420px){
+ .controls button{padding-inline:5px;font-size:13px}
+ #freeMode span{padding-inline:6px}
+ #audio[aria-pressed=false] svg{display:none}
+}
+@media(max-height:560px) and (orientation:landscape){
+ .freeMode .messages{align-self:center;margin:0}
+ .doubleMode main{grid-template-rows:44px minmax(100px,1fr) 52px}
+ .doubleMode #bed{grid-row:2}
+ .doubleMode .messages,.doubleMode #pedal{grid-row:3}
+ .controls button{padding-inline:8px}
+ #freeMode span{padding-inline:8px}
+}
+@media(max-height:370px) and (orientation:landscape){
+ .doubleMode main{grid-template-rows:40px minmax(95px,1fr) 46px}
+}
+@media(max-width:570px) and (orientation:landscape){
+ main{column-gap:7px}
+ .controls{gap:4px}
+ .controls button{padding-inline:6px;font-size:13px}
+ #freeMode span{padding-inline:6px}
+}
+
+
+/* 跟弹：音符轨道与琴面共享主网格，画布绘制分辨率不参与布局。 */
+body:not(.fallMode) :is(#fallPanel,#fallCanvas),
+.fallMode :is(.lesson,.navigator,#hints,#doubleMode,#fit,#pianoLower),
+.fallMode #bed::after{display:none}
+.fallMode #freeMode[aria-pressed] span{color:#bacad8;background:none}
+#fallMode[aria-pressed=true]{color:#14253a;background:#d8e9ff}
+.fallMode main{
+ --rim:4px;--control:44px;--space:8px;
+ display:grid;grid-template-columns:minmax(0,1fr);
+ grid-template-rows:auto auto minmax(0,1.42fr) minmax(0,1fr) auto;gap:0
+}
+.fallMode header,.fallMode footer{display:flex;min-width:0}
+.fallMode header{grid-row:1;min-height:60px}
+.fallMode footer{grid-row:5;padding-top:9px}
+.fallMode .messages{margin:0;flex:1;min-width:0;align-self:center}
+.fallMode #feedback,.fallMode #playing{display:block;white-space:normal;line-height:1.35;overflow-wrap:anywhere}
+@media(max-width:820px){
+ .fallMode .messages{white-space:normal;overflow:visible;font-size:13px}
+ .fallMode footer{gap:7px}
+}
+@media(max-width:400px){
+ .fallMode .messages{font-size:12px}
+ .fallMode #pedal{min-width:86px;padding-inline:7px;gap:4px}
+}
+#fallPanel{grid-row:2;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"source options transport" "progress progress progress";gap:3px 16px;padding:10px 0 4px}
+#fallPanel>div{display:flex;align-items:center;min-width:0;gap:var(--space)}
+.fallSource{grid-area:source}
+.fallOptions{grid-area:options}
+.fallTransport{grid-area:transport}
+.fallProgress{grid-area:progress}
+#fallPanel button,#fallPanel select,.fallFile{
+ height:var(--control);min-height:var(--control);min-width:0;
+ border-radius:10px;line-height:1.25;font-family:inherit;font-size:15px;font-weight:600;
+ color:#e4edf7;border:1px solid var(--line);background-color:#1b3046;
+ white-space:nowrap;cursor:pointer;touch-action:manipulation
+}
+#fallPanel select{padding:0 7px;overflow:hidden;text-overflow:ellipsis;color-scheme:dark;max-width:100%}
+#fallPanel button,.fallFile{padding:0 14px}
+#fallPanel #fallSong{flex:1;width:0;font-weight:650;background-color:#0e1e32}
+.fallFile{display:flex;align-items:center;justify-content:center;gap:5px;position:relative;overflow:hidden}
+.fallFile svg{width:17px}
+#fallImport{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.fallFile:focus-within{outline:2px solid var(--gold);outline-offset:1px}
+#fallPanel #fallPlay{background:#99e1cc;color:#102d2b;min-width:78px;border-color:transparent}
+#fallPanel #fallLoop[aria-pressed=true]{background:#d8e9ff;color:#152538}
+#fallPanel button:active:not(:disabled),.fallFile:active{filter:brightness(1.18)}
+.fallHands,.fallHands span{display:flex;align-items:center;gap:6px}
+.fallHands{gap:14px;font-size:13px;color:#d5e2f0;white-space:nowrap;margin-right:6px}
+.fallHands span::before{content:"";width:10px;height:10px;border-radius:3px;background:#79bfff}
+.fallHands span+span::before{background:#ffb76d}
+#fallSeek{flex:1;width:0;min-width:32px;height:34px;margin:0;accent-color:#a7d0fa;touch-action:pan-y;cursor:pointer}
+#fallInfo{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:62px;max-width:40%;text-align:right;overflow:hidden;text-overflow:ellipsis}
+.fallMode #fallCanvas{
+ grid-area:3/1;display:block;align-self:stretch;justify-self:center;min-width:0;min-height:0;
+ width:calc(100% - 2 * var(--rim));height:100%;border:0;padding:0;contain:strict;
+ background:#0a1624;border-radius:10px 10px 0 0;box-shadow:0 0 0 var(--rim) #0c1522;
+ filter:none!important;touch-action:none
+}
+.fallMode #bed{
+ grid-area:4/1;width:100%;height:100%;min-width:0;min-height:0;max-height:none;
+ margin:0;border-width:0 var(--rim) var(--rim);border-radius:0 0 10px 10px;box-shadow:0 6px 14px #0003
+}
+.fallMode #pianoFace{height:100%}
+@media(max-width:960px){
+ .fallMode main{--space:5px}
+ #fallPanel{column-gap:9px}
+ #fallPanel button,.fallFile{padding:0 10px}
+ #fallPanel select{padding:0 3px}
+ #fallPanel button,#fallPanel select,.fallFile{font-size:14px}
+ #fallPanel #fallPlay{min-width:60px}
+}
+@media(max-width:760px){
+ #fallPanel{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"source options" "progress transport";row-gap:6px;padding:6px 0 9px}
+ .fallHands{display:none}
+}
+@media(max-width:530px){
+ #fallPanel{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"source source" "options transport" "progress progress";gap:4px}
+ #fallPanel .fallOptions select{flex:1;width:0;font-size:13px;padding:0}
+ #fallPanel #fallPlay{min-width:0}
+ #fallPanel button{font-size:13px;padding:0 7px}
+ .fallHands{display:flex;gap:8px;margin:0;font-size:12px}
+ #fallInfo{font-size:12px;min-width:48px}
+ .fallMode main{--space:4px;--control:40px;--rim:3px}
+ .fallMode header{padding:5px 0;gap:5px}
+ .fallMode .controls{width:auto}
+ .fallMode .brand{font-size:0;gap:0}
+ .fallMode .brand svg{width:30px;height:30px}
+ .fallMode #status{font-size:0;gap:0}
+ .fallMode #audio svg{display:block}
+ .fallMode #audio span{display:none}
+ .fallMode #audio{width:42px;flex:none}
+}
+@media(max-width:380px){
+ .controls{gap:3px}
+ .controls button{font-size:12px}
+ .controls #audio{width:40px;flex:none;padding-inline:0}
+ .controls #audio span{display:none}
+ .controls #audio svg{display:block}
+ #fallPanel button{padding:0 5px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ .fallMode main{--control:36px;--space:4px;--rim:3px;grid-template-rows:auto auto minmax(0,1.18fr) minmax(0,1fr) auto}
+ .fallMode header{min-height:42px;gap:8px}
+ .fallMode #status{font-size:12px;gap:6px;margin:0}
+ .fallMode footer{min-height:39px;padding-top:3px}
+ .fallMode #pedal{min-height:36px}
+ .fallMode #fallPanel{padding:3px 0 5px;gap:1px 7px;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"source options transport" "progress progress progress"}
+ #fallPanel button,#fallPanel select,.fallFile{font-size:13px}
+ #fallPanel button,.fallFile{padding:0 8px}
+ #fallSeek{height:25px}
+ .fallHands{display:flex;font-size:12px}
+ #fallInfo{font-size:12px}
+}
+@media(max-height:560px) and (orientation:landscape) and (max-width:700px){
+ .fallFile svg{display:none}
+ #fallPanel button,.fallFile{padding:0 6px}
+ #fallPanel #fallPlay{min-width:0}
+ .fallMode #status{font-size:0;gap:0}
+}
+@media(max-height:560px) and (orientation:landscape) and (max-width:570px){
+ .fallMode #fallPanel{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"source options" "progress transport";gap:3px 6px}
+ .fallMode #fallPanel .fallOptions select{flex:auto;width:auto}
+ .fallHands{display:none}
+}
+
+
+/* Native select arrows take too much label width on small phones. */
+@media(max-width:530px){
+ #fallPanel .fallOptions select{
+  -webkit-appearance:none;appearance:none;text-align:center;text-align-last:center;
+  padding:0 11px 0 1px;background-image:linear-gradient(45deg,transparent 50%,#b8d2ed 50%),linear-gradient(135deg,#b8d2ed 50%,transparent 50%);
+  background-repeat:no-repeat;background-position:calc(100% - 7px) 52%,calc(100% - 4px) 52%;background-size:3px 3px
+ }
+ #fallPanel .fallOptions #fallSpeed{flex-grow:1.2;font-variant-numeric:tabular-nums}
+}
+@media(max-width:370px){
+ #fallPanel .fallOptions select{font-size:12px}
+ #fallPanel #fallInfo{max-width:37%}
+}
+#fallPanel #fallGuide{padding-inline:10px;color:#a6f0dd}
+#phraseGuide{box-sizing:border-box;width:min(480px,94vw);max-height:92dvh;overflow:auto;border-radius:18px;padding:22px;background:#16263b;color:#f6fbff;border:1px solid #455a71;box-shadow:0 12px 50px #0006}
+#phraseGuide::backdrop{background:#050f1dbb}
+#phraseGuide .sourceLine{font-size:13px;color:#a5dfd7;line-height:1.6}
+#phraseGuide h2{font-size:22px;margin:6px 0 14px}
+#phraseGuide p{display:block;overflow:visible;font-size:16px;line-height:1.75;margin:14px 0}
+#phraseGuide #phraseHelp{color:#c2d3e2;font-size:14px}
+#phraseNav,.guideActions{display:flex;gap:6px}
+#phraseGuide button{flex:1;justify-content:center;min-height:42px;font-size:14px;padding:5px;white-space:nowrap}
+#phraseNav button[aria-pressed=true]{background:#c4ddff;color:#112134}
+#phraseGuide #phraseTry{background:#97e2c7;color:#112134}
+#phraseKeys{display:flex;gap:5px;flex-wrap:wrap}
+#phraseKeys span{min-width:31px;text-align:center;border-radius:5px;background:#f1f6fa;color:#1a3045;padding:7px 5px;font-size:14px;font-weight:600;border-bottom:3px solid #afc4d0}
+#phraseKeys span.sharp{background:#080e1b;color:#fff;border-bottom-color:#607a93}
+#phraseKeys b{width:100%;height:0}
+@media(max-width:760px){#fallPanel #fallGuide{padding-inline:5px}#phraseGuide{padding:14px}}
+@media(max-height:480px){#phraseGuide{padding:11px 18px}#phraseGuide p{margin:7px 0;font-size:14px}#phraseGuide h2{font-size:17px;margin:3px 0 6px}#phraseGuide button{min-height:34px}}
+#fallPanel #fallOriginal{font-size:13px;padding-inline:8px}
+#fallPanel #fallOriginal[aria-pressed=true]{color:#102e31;background:#a5dfd1}
+#fallInfo.timeCode{min-width:90px;max-width:none}
+@media(max-width:600px){#fallInfo.timeCode{font-size:11px;min-width:76px}.fallProgress:has(.timeCode) .fallHands{display:none}}
+body:not(.fallMode) #fallAdjust{display:none}
+#fallCanvas{position:relative;overflow:hidden;isolation:isolate;contain:strict}
+#fallCanvas canvas{display:block;position:absolute;top:0;left:0;width:100%;height:calc(100% - 4px);will-change:transform;pointer-events:none}
+#fallCanvas::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:#91ecd3}
+#fallCanvas span{position:absolute;z-index:1;top:0;left:50%;transform:translateX(-50%);padding:5px 12px;background:#102237ee;border-radius:10px;font-size:14px}
+#fallPanel #fallTune{height:29px;min-height:26px;padding:0 8px;font-size:12px}
+#fallPanel #fallTune[aria-expanded=true]{background:#97dfd0;color:#132840}
+/* 调节条与琴键共用原有网格高度。打开时缩短落音区，保留底线、键盘与播放控件位置。 */
+.fallMode main{--tuneH:60px}
+.fallMode #fallAdjust:not([hidden])+#fallCanvas{align-self:end;height:calc(100% - var(--tuneH))}
+#fallAdjust{grid-area:3/1;align-self:start;min-height:0;min-width:0;height:calc(var(--tuneH) - 7px);padding:5px 10px;display:flex;align-items:center;gap:14px;background:#12293c;border:1px solid #486678;border-radius:10px;color:#f2f7ff;font-size:13px}
+#fallAdjust small{flex:1;line-height:1.4;font-size:12px;color:#ccdaed}
+#fallStats{font-weight:600;font-variant-numeric:tabular-nums;color:#9ce8d9;min-width:0;white-space:nowrap}
+.adjustRow{display:flex;align-items:center;gap:7px;margin-left:auto}
+.adjustRow button{padding:3px 12px;font-size:14px;min-height:36px;white-space:nowrap}
+#fallDelay{min-width:58px;text-align:center;font-variant-numeric:tabular-nums}
+#fallHand:disabled{opacity:1;background-image:none;color:#ccdaed;cursor:default;appearance:none;text-align:center}
+@media(max-width:820px),(max-height:560px){
+ .fallMode main{--tuneH:48px}
+ #fallAdjust{padding:1px 8px;gap:5px}
+ #fallAdjust small{display:none}
+ .adjustRow button{min-height:34px;padding:2px 8px;font-size:13px}
+ .adjustRow{gap:5px}
+}
+@media(max-width:520px){
+ .fallMode main{--tuneH:74px}
+ #fallAdjust{flex-direction:column;justify-content:center;gap:3px}
+ .adjustRow{margin:0;justify-content:center;width:100%}
+ .adjustRow button{flex:1}
+}
+@media(max-width:480px){.fallMode .fallHands{display:none}}
+@media(max-height:380px) and (orientation:landscape){
+ .fallMode main{--tuneH:39px}
+ #fallAdjust{font-size:11px}
+ .adjustRow button{height:28px;min-height:28px;font-size:12px}
+}
+#fallPianoGuide{max-height:90dvh;width:min(490px,94vw);overflow:auto;background:#14263b;color:#f3f7ff;border:1px solid #516578;border-radius:18px;box-shadow:0 16px 80px #0008;padding:clamp(14px,3vw,24px)}
+#fallPianoGuide::backdrop{background:#061225bc}
+#fallPianoArtist{font-size:14px;color:#91ddcd}
+#fallPianoGuide h2{white-space:normal;overflow-wrap:anywhere;font-size:21px;margin:6px 0}
+#fallPianoGuide p{display:block;overflow:visible;white-space:normal;overflow-wrap:anywhere;line-height:1.7;font-size:16px;margin:12px 0}
+#fallPianoGuide p.accompanyTip{font-size:14px;color:#bfccdc}
+#fallPianoActions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#fallPianoGuide button{justify-content:center;min-height:46px;padding:5px 3px;font-size:15px}
+#fallPianoActions button:nth-child(2),#fallPianoActions button:nth-child(4){background:#ffc399;color:#18212b}
+#fallPianoActions button:nth-child(3),#fallPianoActions button:nth-child(5){background:#acd6ff;color:#14263b}
+#fallPianoClose{width:100%}
+@media(max-height:460px){#fallPianoGuide{padding:12px 16px}#fallPianoGuide p{margin:5px 0;font-size:14px}#fallPianoGuide button{min-height:37px}}
+#fallPianoGuide #fallReference{width:100%;color:#a5ebd3;margin:0 0 10px;background:#1c3944}

@@ -1,0 +1,214 @@
+/* 课内音型试听及编辑操作 */
+#lessonPage .syChart:has(>.cueBar){display:flex!important;flex-direction:column;justify-content:center;align-items:stretch;gap:clamp(7px,1.5dvh,14px);overflow:visible}
+#lessonPage .cueBar{color:var(--text);min-width:0;max-width:100%;font-size:14px;line-height:1.4}
+#lessonPage .cueBar :is(.cueChoices,.cueEar,.cueSolo){display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#lessonPage .cueBar .cueName{color:var(--sub);font-size:14px;font-weight:600}
+html.syCourse #lessonPage .cueBar button.cueAction{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:38px;min-width:0;padding:7px 13px;background:var(--mist)!important;color:var(--green)!important;border:1px solid var(--line);border-radius:9px;font-weight:600;line-height:1.35;font-size:14px;overflow:hidden}
+html.syCourse #lessonPage .cueBar button.cueAction:hover{border-color:var(--green)}
+html.syCourse #lessonPage .cueBar button.cueAction[aria-pressed=true]{color:var(--on)!important;background:var(--green)!important}
+#lessonPage .cueAction.cuePlaying:after{content:"";height:3px;position:absolute;left:0;bottom:0;background:#faba55;width:var(--heard,0)}
+#lessonPage .cueDiagram{position:relative;display:block;width:42px;height:18px;pointer-events:none;color:inherit}
+#lessonPage .cueDiagram i{position:absolute;height:4px;border:0;box-shadow:inset -1px 0 0 var(--mist);border-radius:2px;background:currentColor}
+#lessonPage .pdHead .cueBar{flex:1}
+#lessonPage .pdHead .cueBar .cueChoices,#lessonPage .pdHead .cueBar .cueSolo{justify-content:flex-end}
+#lessonPage .pdHead:has(.cueBar) >span:not([data-playing]),#lessonPage .pdHead .cueBar .cueDiagram,#lessonPage .pdHead .cueBar .cueName{display:none}
+html.syCourse #lessonPage .pdHead .cueBar .cueAction{padding:5px 9px;font-size:13px;min-height:32px}
+#lessonPage :is(.cueSpot,.coached){outline:2px solid var(--green);outline-offset:-2px}
+#lessonPage .cueSpot[data-hit]{outline:none;filter:drop-shadow(0 0 3px #e5a746)}
+html.syCourse #lessonPage :is(.keyStudy,.pgExample) button[data-pitch].cueSound{background:#ffc363!important;color:#322208!important}
+html.syCourse #lessonPage .pianoLab .hearHand[aria-pressed=true]{outline:2px solid #bc741e;outline-offset:2px}
+#lessonPage .pianoLab[data-solo=left] .syPalm.right,#lessonPage .pianoLab[data-solo=right] .syPalm.left{opacity:.55}
+#lessonPage .pianoLab .changeHands[hidden]{display:none!important}
+html.syCourse #lessonPage .gdStudio[data-family=rhythm] .gdSteps .gdStep{display:grid;grid-template-rows:20px 31px 20px;justify-content:center;align-content:center;align-items:center;justify-items:center;gap:1px;min-height:90px;padding:8px 2px}
+#lessonPage .gdStudio[data-family=rhythm] .gdSteps .gdStep :is(small,strong){line-height:1.2;margin:0}
+#lessonPage .gdStudio[data-family=rhythm] .gdBody{grid-template-columns:minmax(0,1fr) auto}
+#lessonPage .gdStudio[data-family=rhythm] .gdSteps{grid-column:1/-1}
+#lessonPage .gdStudio[data-family=rhythm] .gdExplain{grid-column:1/-1}
+#lessonPage .gdStudio[data-family=rhythm]{grid-template-columns:minmax(0,1fr) auto}
+#lessonPage .gdStudio[data-family=rhythm]>.gdRow:first-child{grid-column:1/-1}
+#lessonPage .gdStudio[data-family=rhythm] .gdBody{display:contents}
+#lessonPage .gdStudio[data-family=rhythm] .gdTapTools{grid-row:4;grid-column:2}
+#lessonPage .gdStudio[data-family=rhythm] .gdPlayback{grid-row:4;grid-column:1}
+@media(min-width:961px) and (max-height:800px){
+ #lessonPage .syChart:has(.cueBar){gap:6px}
+ html.syCourse #lessonPage .cueBar button.cueAction{min-height:31px;padding:5px 10px}
+ html.syCourse #lessonPage .gdStudio[data-family=rhythm] .gdSteps .gdStep{grid-template-rows:21px 28px 19px;min-height:82px;padding-block:4px}
+}
+@container(max-width:510px){
+ #lessonPage .gdStudio[data-family=rhythm] .gdTapTools{grid-row:5;grid-column:1/-1}
+ #lessonPage .gdStudio[data-family=rhythm] .gdPlayback{grid-row:4;grid-column:1/-1}
+}
+
+
+@media(min-width:961px) and (max-height:780px){
+ html.syCourse #lessonPage .figBox:has(.cueBar) .syFigInfo:has(.lineInfo[data-event=idle]){display:none}
+ html.syCourse #lessonPage .syChart:has(.cueBar) .syEnsemble[data-family=drums] .syCells button.syPlayPart{padding-block:2px;min-height:36px}
+ html.syCourse #lessonPage .syChart:has(.cueBar) .syEnsemble[data-family=drums] .syCells button small{margin-top:0}
+ html.syCourse #lessonPage .syChart:has(.cueBar) .syEnsemble[data-family=drums] .syCells{row-gap:3px}
+ html.syCourse #lessonPage .syChart:has(.cueBar) .gdStaff .courseLens{padding-block:1px;gap:4px}
+}
+
+#lessonPage .cueBar[data-owner^=NV04] .cueSolo .cueAction{padding-inline:9px}
+@media(min-width:961px){
+ html.syCourse #lessonPage .figBox:has(.cueBar) .pgActions{display:none}
+}
+
+
+/* 带延音的组只画一个落键，暖色指针单独表示时间。 */
+html.syCourse #lessonPage .gdStudio .gdInternal,html.syCourse #lessonPage .gdSingle .syModes,html.syCourse #lessonPage .gdStop[hidden]{display:none!important}
+html.syCourse #lessonPage .gdStudio[data-family=rhythm]{grid-template-columns:minmax(0,1fr);row-gap:clamp(12px,2.1dvh,23px)}
+html.syCourse #lessonPage .gdStudio[data-family=rhythm] .gdTapTools{grid-column:1/-1;grid-row:auto}
+html.syCourse #lessonPage .gdStudio[data-family=rhythm] .gdSteps,#lessonPage .pgExample[data-view=rhythm] .pgBeats{gap:6px;align-items:stretch}
+#lessonPage .tapCell{--hold:color-mix(in srgb,var(--green) 14%,var(--paper));--signal:#ffbe60;--hit:#7bd8ba;--on-hit:#123a32}
+html[data-theme=light] #lessonPage .tapCell{--hold:#e0f0e9;--signal:#a95207;--hit:#166c63;--on-hit:#ffffff}
+html.syCourse #lessonPage :is(.gdStudio,.pgExample) button.tapCell:is(.gdStep,.pgStep){
+ display:grid;grid-template-rows:1fr 1.15fr 1fr;align-items:center;align-content:center;justify-items:center;
+ min-height:clamp(90px,12dvh,126px);position:relative;isolation:isolate;padding:7px 3px;gap:2px;
+ border:1px solid var(--line);border-radius:12px;background:var(--hold)!important;color:var(--green)!important;
+ box-shadow:none;line-height:1.2;outline:none
+}
+html.syCourse #lessonPage :is(.gdStudio,.pgExample) button.tapCell[data-beat-role=start]{background:var(--hit)!important;color:var(--on-hit)!important;border-color:transparent}
+html.syCourse #lessonPage :is(.gdStudio,.pgExample) button.tapCell[data-beat-role=rest]{background:transparent!important;color:var(--sub)!important;border:1px dashed var(--sub)}
+html.syCourse #lessonPage :is(.gdStudio,.pgExample) button.tapCell[data-beat-role=hold]{border-color:transparent;border-start-start-radius:3px;border-end-start-radius:3px}
+html.syCourse #lessonPage :is(.gdStudio,.pgExample) button.tapCell.intoHold{border-start-end-radius:3px;border-end-end-radius:3px}
+html.syCourse #lessonPage :is(.gdStudio,.pgExample) button.tapCell[data-beat-role=hold]:before{content:"";position:absolute;height:5px;color:var(--green);background:currentColor;opacity:.6;left:-7px;top:calc(50% - 2px);width:calc(50% - 13px);border-radius:4px}
+html.syCourse #lessonPage :is(.gdStudio,.pgExample) button.tapCell[data-beat-role=hold].intoHold{background:linear-gradient(currentColor 0 0) no-repeat right center / max(0px,calc(50% - 20px)) 3px,var(--hold)!important}
+html.syCourse #lessonPage :is(.gdStudio,.pgExample) button.tapCell:is(.gdPlaying,.pgNow):after{content:"";position:absolute;inset:-5px 2px auto;height:11px;color:var(--signal);background:currentColor;clip-path:polygon(0 0,100% 0,100% 3px,calc(50% + 6px) 3px,50% 100%,calc(50% - 6px) 3px,0 3px)}
+html.syCourse #lessonPage :is(.gdStudio,.pgExample) button.tapCell small{font:500 14px/1.15 var(--font);color:inherit!important;opacity:.9}
+html.syCourse #lessonPage :is(.gdStudio,.pgExample) button.tapCell small:first-child{font:700 clamp(16px,2.8cqw,21px)/1 'Segoe UI',var(--font);font-variant-numeric:tabular-nums}
+html.syCourse #lessonPage :is(.gdStudio,.pgExample) button.tapCell :is(strong,b){font-size:clamp(16px,2.7cqw,21px);font-weight:650;line-height:1.2;overflow-wrap:anywhere;color:inherit}
+html.syCourse #lessonPage :is(.gdStudio,.pgExample) button.tapCell:is(:hover,:focus-visible){outline:2px solid var(--gold);outline-offset:1px}
+html.syCourse #lessonPage .tapMark{position:absolute;right:7px;top:7px;display:flex;align-items:center;justify-content:center;line-height:1;width:20px;height:20px;font-size:16px;font-style:normal;font-weight:800;color:var(--signal)}
+html.syCourse #lessonPage .tapCell[data-result=match] .tapMark{border-radius:50%;font-size:14px;background:var(--on-hit);color:var(--hit)}
+html.syCourse #lessonPage .tapCell[data-result=extra] .tapMark{font-size:23px}
+html.syCourse #lessonPage .tapCell[data-result=miss]{outline:2px dashed var(--signal)!important;outline-offset:-5px}
+html.syCourse #lessonPage .tapPanel{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;position:relative}
+html.syCourse #lessonPage .tapPanel button.tapKey{display:flex;align-items:center;justify-content:center;gap:10px;min-width:184px;min-height:52px;padding:8px 20px;border-radius:13px;letter-spacing:.04em;background:var(--green)!important;color:var(--on)!important;font-size:17px;font-weight:700;border-color:transparent}
+html.syCourse #lessonPage .tapPanel button.tapKey:before{content:"";width:12px;height:12px;border-radius:100%;border:2px solid currentColor;box-shadow:inset 0 0 0 2px var(--green);background:currentColor}
+html.syCourse #lessonPage .tapPanel[data-state=play] button.tapKey{background:#ffbe60!important;color:#30200d!important;box-shadow:0 4px 0 #95551f}
+html.syCourse #lessonPage .tapPanel[data-state=play] button.tapKey:before{box-shadow:inset 0 0 0 2px #ffbe60}
+html.syCourse #lessonPage .tapPanel button.tapHelp{height:26px;width:26px;min-height:26px;padding:0;border-radius:50%;display:grid;place-items:center;line-height:1;color:var(--sub)!important;background:none!important;border-color:var(--line)}
+#lessonPage .tapHint{font-size:14px;color:var(--sub)}
+#lessonPage .gdStudio[data-family=rhythm] .gdExplain,#lessonPage .pgExample .gdExplain{text-align:center;font-size:15px;font-weight:500;line-height:1.55;color:var(--text);min-height:24px}
+#lessonPage .gdStudio[data-family=rhythm] .gdStatus{font-size:14px}
+#lessonPage .figBox:has(.gdOpen) .syFigInfo{display:none}
+html.syCourse #lessonPage .syChart.gdOpen:has(.gdStudio[data-family=rhythm]){gap:clamp(12px,2.4vh,26px)}
+html.syCourse #lessonPage .syTransport:has(.gdStop:not([hidden])){gap:7px}
+html.syCourse #lessonPage .syTransport .gdStop{order:2}
+html.syCourse #lessonPage .syTransport:has(.gdStop) select{order:3}
+html.syCourse #lessonPage .pianoLab .ivories button[data-hand=right]:is(.keyHit,.pcHit){background:linear-gradient(#468f79,#8ddbbe 12%,#c6f3e2 88%,#ffba51 88%)!important;color:#153a30!important}
+html.syCourse #lessonPage .pianoLab .ivories button[data-hand=left]:is(.keyHit,.pcHit){background:linear-gradient(#5084b4,#9dccf9 12%,#d8ebff 88%,#ffba51 88%)!important;color:#153659!important}
+html.syCourse #lessonPage .pianoLab .ivories button.keyHit{box-shadow:inset 0 -6px 0 #ffbb51!important;outline:0}
+html.syCourse #lessonPage .pdHead:has(.cueBar) .cueChoices{display:flex;gap:0}
+html.syCourse #lessonPage .pdHead .cueChoices button.cueAction{border-radius:0;border-inline-width:1px;padding-inline:11px}
+html.syCourse #lessonPage .pdHead .cueChoices button.cueAction:first-of-type{border-radius:8px 0 0 8px}
+html.syCourse #lessonPage .pdHead .cueChoices button.cueAction:last-child{border-radius:0 8px 8px 0;margin-left:-1px}
+@media(min-width:961px) and (max-height:795px){
+ html.syCourse #lessonPage .gdStudio[data-family=rhythm]{row-gap:10px}
+ html.syCourse #lessonPage :is(.gdStudio,.pgExample) button.tapCell:is(.gdStep,.pgStep){min-height:73px;padding-block:4px;gap:0}
+ html.syCourse #lessonPage .tapPanel button.tapKey{min-height:44px;font-size:16px}
+ html.syCourse #lessonPage .syChart.gdOpen:has(.gdStudio[data-family=rhythm]){gap:10px}
+}
+@container(max-width:490px){
+ #lessonPage .tapHint{font-size:12px}
+ html.syCourse #lessonPage .tapPanel button.tapKey{min-width:150px}
+ html.syCourse #lessonPage .tapMark{top:3px;right:3px;font-size:13px;width:15px;height:15px}
+}
+
+
+/* 鼓件分行，整列试听，轨名独听。 */
+html.syCourse #lessonPage .syEnsemble .syCells.kitGrid{display:grid;grid-template-columns:54px repeat(var(--beats),minmax(0,1fr));gap:5px;min-width:0}
+html.syCourse #lessonPage .kitGrid .kitLegend,html.syCourse #lessonPage .syEnsemble .syCells.kitGrid>button.syPlayPart{display:grid;grid-auto-rows:24px;align-items:center;justify-items:center;align-content:center;gap:2px;padding:4px 1px;min-height:0}
+html.syCourse #lessonPage .syEnsemble .kitGrid .kitLegend>button.syPlayPart{border:0;font-size:14px;background:transparent!important;color:var(--green)!important;min-height:0;padding:2px 1px;box-shadow:none}
+html.syCourse #lessonPage .syEnsemble .kitGrid .kitLegend>button:hover{text-decoration:underline}
+html.syCourse #lessonPage .syEnsemble .syCells.kitGrid small{font-size:14px;margin:0;font-weight:600;text-align:center}
+html.syCourse #lessonPage .syEnsemble .kitGrid>button:nth-child(2n){background:var(--mist)!important}
+html.syCourse #lessonPage .syEnsemble .kitGrid>button.syNow{background:#ffc35a!important;color:#402809!important}
+#lessonPage .kitDot{display:block;width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor;opacity:.22}
+#lessonPage .kitDot[data-active=true]{background:currentColor;opacity:1}
+html.syCourse #lessonPage .syChart:has(.kitGrid) .syInstrument svg.syScene{max-height:clamp(158px,24dvh,316px)}
+html.syCourse #lessonPage .keyStudy .ivories button.cueSelected{outline:3px solid var(--green);outline-offset:-4px}
+html.syCourse #lessonPage .keyStudy .ivories button.cueSelected.ebony{outline-color:#f5b95b}
+html.syCourse #lessonPage .pianoLab .ivories button[data-hand=right]:is(.keyHit,.pcHit){background:linear-gradient(#468f79,#8ddbbe 12%,#c6f3e2 calc(100% - 7px),#ffba51 calc(100% - 7px))!important}
+html.syCourse #lessonPage .pianoLab .ivories button[data-hand=left]:is(.keyHit,.pcHit){background:linear-gradient(#5084b4,#9dccf9 12%,#d8ebff calc(100% - 7px),#ffba51 calc(100% - 7px))!important}
+html.syCourse #lessonPage .pgExample .pgBeats .tapCell[data-beat-role=start]{background:var(--hit)!important;color:var(--on-hit)!important}
+html.syCourse #lessonPage .tapPanel{display:grid;grid-template-columns:1fr auto 1fr;justify-items:center;gap:12px}
+html.syCourse #lessonPage .tapPanel button.tapKey{grid-column:2;grid-row:1}
+#lessonPage .tapPanel .tapHint{grid-column:3;grid-row:1;justify-self:start;margin-left:4px}
+html.syCourse #lessonPage .tapPanel button.tapHelp{grid-column:3;grid-row:1;justify-self:start;margin-left:106px}
+@media(max-height:820px) and (min-width:961px){
+ html.syCourse #lessonPage .syEnsemble[data-family=drums]:has(.kitGrid){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:8px}
+ html.syCourse #lessonPage .syEnsemble[data-family=drums]:has(.kitGrid) .syPartHead{grid-column:1/-1}
+ html.syCourse #lessonPage .syEnsemble[data-family=drums]:has(.kitGrid) .syPlayTools{grid-template-columns:minmax(0,1fr);gap:6px}
+ html.syCourse #lessonPage .syEnsemble[data-family=drums]:has(.kitGrid) .syPlayTools>.syPlayPart{min-height:30px}
+ html.syCourse #lessonPage .syEnsemble .syCells.kitGrid{gap:3px}
+ html.syCourse #lessonPage .syEnsemble .syCells.kitGrid :is(.kitLegend,.syPlayPart){grid-auto-rows:21px}
+ html.syCourse #lessonPage .figBox:has(.syChart>.cueBar):has(.syEnsemble) .syFigInfo{display:none}
+}
+@container(max-width:555px){
+ html.syCourse #lessonPage .tapPanel{display:flex;justify-content:center;gap:6px}
+ html.syCourse #lessonPage .tapPanel button.tapHelp{margin:0}
+ html.syCourse #lessonPage .syEnsemble .syCells.kitGrid{gap:3px;grid-template-columns:42px repeat(var(--beats),minmax(0,1fr))}
+ #lessonPage .kitDot{width:8px;height:8px}
+}
+
+
+html.syCourse.tutorial #lessonPage .syChart .syEnsemble[data-family=drums]:has(.kitGrid) .syInstrument svg.syScene{max-height:clamp(156px,23.5dvh,315px)}
+html.syCourse #lessonPage .syEnsemble[data-family=drums] .syCells.kitGrid{grid-template-columns:52px repeat(var(--beats),minmax(0,1fr))}
+html.syCourse #lessonPage .syEnsemble .syCells.kitGrid button[data-cue-start="4"]{box-shadow:-3px 0 var(--green)}
+@media(min-width:961px) and (max-height:820px){
+ html.syCourse.tutorial #lessonPage .syChart .syEnsemble[data-family=drums]:has(.kitGrid) .syInstrument svg.syScene{max-height:clamp(134px,27dvh,215px)}
+ html.syCourse #lessonPage .syEnsemble[data-family=drums] .syCells.kitGrid{grid-template-columns:44px repeat(var(--beats),minmax(0,1fr));gap:2px}
+ html.syCourse #lessonPage .syEnsemble .syCells.kitGrid button small{font-size:13px}
+ html.syCourse #lessonPage .syEnsemble .syCells.kitGrid:has([data-cue-start="4"]) .kitCount{font-size:11px}
+}
+@media(min-width:961px) and (min-height:821px) and (max-height:900px){
+ html.syCourse.tutorial #lessonPage .syChart .syEnsemble[data-family=drums]:has(.kitGrid) .syInstrument svg.syScene{max-height:20dvh}
+}
+@container(max-width:510px){
+ html.syCourse #lessonPage .syEnsemble[data-family=drums] .syCells.kitGrid:has([data-cue-start="4"]){grid-template-columns:42px repeat(var(--beats),minmax(23px,1fr));overflow-x:auto;scrollbar-width:thin}
+ html.syCourse #lessonPage .syEnsemble[data-family=drums] .syCells.kitGrid .kitLegend{position:sticky;left:0;z-index:2;background:var(--paper);border-radius:8px}
+}
+
+
+@media(min-width:961px) and (min-height:800px){
+ html.syCourse #lessonPage .syChart:has(.cueBar) .pianoLab.keyStudy .ivories{height:clamp(136px,16.8dvh,242px)}
+ html.syCourse #lessonPage .syChart:has(.cueBar) .pianoLab.keyStudy{gap:9px}
+ html.syCourse #lessonPage .syChart .pgArrangement:has(.pgWords){--pitchH:clamp(18px,2.5dvh,32px)!important}
+ html.syCourse #lessonPage .syChart .pgExample .pgArrangement:has(.pgWords) .pgBed{max-height:none}
+}
+html.syCourse #lessonPage .pgVariants.pgRedundant{display:none}
+@media(min-width:961px) and (max-height:900px){
+ html.syCourse #lessonPage .syChart .syEnsemble[data-family=drums]:has(.kitGrid) .syInstrument svg.syScene{max-height:clamp(138px,23.5dvh,205px)}
+}
+
+/* 041 案例双入口共用当前版本。仅已绑定的案例显示字母标记。 */
+html.syCourse #lessonPage .cueChoices:has([data-case-variant]){gap:8px;justify-content:center}
+html.syCourse #lessonPage .cueBar .cueChoices button[data-case-variant]{
+ min-height:38px;gap:7px;padding:6px 10px;line-height:1.35;font-size:14px;max-width:100%;
+ white-space:normal;overflow-wrap:anywhere;border-color:var(--line)
+}
+html.syCourse #lessonPage .cueChoices [data-case-variant]::before{
+ content:attr(data-case-variant);display:inline-grid;place-items:center;min-width:21px;
+ height:21px;flex:none;font-weight:750;line-height:1;border-radius:6px;
+ background:color-mix(in srgb,currentColor 12%,transparent)
+}
+html.syCourse #lessonPage .cueBar .cueChoices button[data-case-variant][aria-pressed=true]{
+ border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)
+}
+html.syCourse #lessonPage .cueChoices [data-case-variant][aria-pressed=true]::before{background:var(--on);color:var(--green)}
+html.syCourse #lessonPage .cueBar .cueChoices button[data-case-variant]:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+html.syCourse #lessonPage .pgExample[data-view=rhythm] .pgBeats .tapCell{position:relative;isolation:isolate}
+html.syCourse #lessonPage .pgExample[data-view=rhythm] .pgBeats .tapCell[data-beat-role=hold]::before{pointer-events:none;max-width:calc(50% - 13px)}
+html.syCourse #lessonPage .pgExample[data-instrument=T44][data-kind=case] .pgForm{
+ margin-inline:calc(clamp(54px,12cqw,93px) + 17px) 9px;gap:0
+}
+html.syCourse #lessonPage .pgExample[data-instrument=T44][data-kind=case] .pgArrangement{padding-inline:8px}
+html.syCourse #lessonPage .pgExample[data-instrument=T44][data-kind=case] .pgLane{grid-template-columns:clamp(54px,12cqw,93px) minmax(0,1fr);column-gap:8px}
+@container(max-width:510px){
+ html.syCourse #lessonPage .cueChoices [data-case-variant] .cueDiagram{display:none}
+ html.syCourse #lessonPage .cueBar .cueChoices button[data-case-variant]{padding:5px 7px;gap:5px}
+}
+@media(max-height:660px){
+ html.syCourse #lessonPage .cueBar .cueChoices button[data-case-variant]{min-height:34px;padding-block:4px}
+}

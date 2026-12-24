@@ -1,0 +1,49 @@
+.inline-task{--jade:#176450;--warm:#f8c369;background:#f1f6f2;border:1px solid #d2e2da;border-radius:16px;padding:18px;margin:14px 0;min-width:0}
+.inline-task .it-controls,.inline-task .it-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.inline-task .it-head{justify-content:space-between;margin-bottom:10px}
+.inline-task .it-head h3{font-size:17px;margin:0}
+.inline-task .it-head small{font-size:13px;color:#46685d}
+.inline-task .it-controls{margin:10px 0}
+.inline-task button{padding:8px 13px;min-height:42px;line-height:1.45}
+.inline-task button[aria-pressed=true],.inline-task button.main{background:var(--jade);color:white}
+.inline-task .it-status{padding:10px 13px;border-left:3px solid #62977f;background:white;border-radius:8px;color:#204537;margin-top:13px;font-size:15px;line-height:1.7}
+.inline-task .it-status.warn{border-color:#c68029;background:#fff6df;color:#70400c}
+.inline-task .it-piano{max-width:620px;position:relative;height:154px;background:#173938;padding:0;border:5px solid #173938;border-radius:12px;margin:10px auto 14px}
+.inline-task .it-piano button{position:absolute;top:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:0;padding:0 0 6px;height:100%;color:#143937;background:#fff;border:1px solid #bdcdc5;border-bottom:6px solid #c2d2c9;border-radius:3px 3px 7px 7px;font-size:15px}
+.inline-task .it-piano .black{height:56%;background:#173638;color:white;z-index:2;border:1px solid #122f2a;font-size:12px}
+.inline-task .it-piano button small{color:#587369;font-size:12px}
+.inline-task .it-piano button:is(:active,.sounding){background:#ffcd77;color:#12362c;border-color:#ce9334}
+.inline-task .it-grid{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:6px;margin:8px 0;position:relative}
+.inline-task .it-grid button{display:grid;min-width:0;gap:1px;justify-items:center;align-content:center;padding:7px 1px;border:1px solid #c8d9cf;background:white;font-size:15px}
+.inline-task .it-grid button small{font-size:13px;font-weight:400}
+.inline-task .it-grid button.selected:not(.filled):not(.sounding){color:#154635}.inline-task .it-grid button.selected{box-shadow:inset 0 0 0 2px var(--jade)}
+.inline-task .it-grid button.filled{background:#d4eadd;color:#154635}
+.inline-task .it-grid button.sounding,.inline-task .sounding{background:#ffd18a;color:#223633;box-shadow:inset 0 0 0 2px #bf7416}
+.inline-task .it-grid button.emph{border-bottom:3px solid #248571}
+.inline-task .it-label{font-size:14px;color:#425e55;margin:7px 0}
+.inline-task .it-sliders{display:grid;gap:8px;margin-top:10px}
+.inline-task .it-sliders label{display:grid;grid-template-columns:minmax(80px,auto) 1fr 54px;align-items:center;gap:12px}
+.inline-task .it-sliders input[type=range]{width:100%;max-width:none}
+.inline-task .it-sliders output{text-align:right}
+.inline-task iframe{border:0;width:100%;display:block;min-height:260px;background:#fff;border-radius:12px;margin:10px 0}
+.inline-task details{margin-top:14px;padding-top:10px}
+.inline-task audio{max-width:100%;height:42px;width:100%}
+.inline-task .it-side{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.inline-task .it-side button{padding:5px 10px;min-height:36px}
+#apply .it-extra{margin:12px 0}
+#apply .it-extra a{font-size:14px;color:#1b624e;background:none;border-bottom:1px solid #9dc3ad;border-radius:0;padding:2px}
+#apply .it-extra a[hidden]{display:none!important}
+#apply .it-extra a:not([hidden])+#create{margin-left:10px}
+@media(max-width:640px){.inline-task{padding:11px;margin-inline:0}.inline-task .it-grid{gap:3px}.inline-task .it-grid button,.inline-task .it-grid button small{font-size:12px}.inline-task .it-piano{height:136px}.inline-task .it-piano button{font-size:13px}.inline-task .it-piano .black{font-size:10px}.inline-task .it-head h3{font-size:16px}.inline-task button{font-size:14px;padding:7px 10px}.inline-task .it-grid.long{grid-template-columns:repeat(4,1fr)}}
+
+.inline-task .it-read{min-width:0;text-align:center;padding:10px 0;background:white;border-radius:10px;font-size:14px}.inline-task .it-read.sounding{background:#ffd18a}.inline-task .it-read small{display:block;font-size:12px}.inline-task .it-read strong{overflow-wrap:anywhere}
+#inlinePractice{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#apply>#assignment{line-height:1.8}
+#apply .it-extra:before{content:"选做";font-size:13px;color:#526c63;margin-right:5px}
+#apply .it-extra{display:flex;gap:8px;flex-wrap:wrap}
+.inline-task .it-piano .black:hover{background:#345e52}
+.inline-task .it-piano button:not(.black):hover{background:#fff1cd}
+.inline-task .it-piano button:focus-visible{outline-offset:-3px}
+.inline-task button.sounding{background:#ffd18a!important;color:#213d37!important}
+.inline-task .it-grid button.filled:first-child{border-color:#85b89b}
+

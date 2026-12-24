@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>声芽</title><script src="主题.js"></script><script defer src="导览.js"></script><link rel="stylesheet" href="界面.css"><link rel="stylesheet" href="声芽.css"><link rel="stylesheet" href="夜间.css">
+<style>
+html,body{margin:0;height:100%;overflow:hidden}body{display:flex;flex-direction:column}
+#practiceBar{flex:none;display:flex;align-items:center;gap:12px;padding:7px 2vw;background:#142a3d;color:#e3effa;font:14px/1.5 system-ui}
+#practiceBar strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+#practiceBar button{background:#c2f6de;border:none;color:#14382f;border-radius:9px;padding:7px 12px;cursor:pointer}
+#practiceBar a{color:#ccf4e6}#keys{width:100%;border:0;flex:1;min-height:0}#notice{font-size:13px;max-width:44%}
+</style></head><body>
+<div id="practiceBar"><a href="我的素材库.html" target="_blank">我的素材库</a><strong id="track">正在读取参考谱…</strong><span role="status" id="notice"></span><button id="send" disabled title="只发送音符、时值和速度，不含音频与文件名">发送到已连接的琴键</button></div>
+<iframe id="keys" title="钢琴跟弹"></iframe>
+<script type="module">
+import {request} from './素材服务.js'
+const key=new URLSearchParams(location.search).get('take'),frame=document.querySelector('#keys'),send=document.querySelector('#send')
+const say=s=>document.querySelector('#notice').textContent=s
+try{
+ const take=await request('practice?key='+encodeURIComponent(key))
+ const label=document.querySelector('#track')
+ label.title=label.textContent=take.label+' · '+take.rows.length+' 个音'
+ frame.onload=()=>{
+  try{
+   frame.contentWindow.playLibraryScore(take)
+   send.disabled=false
+   say('A–K 弹白键 · Z / X 换八度')
+  }catch{say('琴键载入失败，请从素材库重试。')}
+ }
+ frame.src='/lab/琴台/index.html?inline=1'
+ send.onclick=async()=>{
+  send.disabled=true
+  try{await request('send-score',{key});say('已发出音符与速度，不含音频和文件名。')}
+  catch(e){say(e.message)}finally{send.disabled=false}
+ }
+ document.addEventListener('musicstop',()=>frame.contentWindow.stopLibraryScore?.())
+ window.addEventListener('keydown',e=>{if(e.target===document.body&&!e.ctrlKey&&!e.altKey&&!e.metaKey)frame.contentWindow.libraryKey?.(e)})
+ window.addEventListener('keyup',e=>frame.contentWindow.libraryKey?.(e))
+}catch(e){document.querySelector('#track').textContent=e.message;say('请从素材库重新打开。')}
+</script></body></html>
+

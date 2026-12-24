@@ -1,0 +1,151 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><style>html,body{scrollbar-width:none!important}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important}</style><meta name="viewport" content="width=device-width,initial-scale=1"><script defer src="导览.js"></script><title>声芽</title><script src="主题.js"></script><link rel="stylesheet" href="界面.css"><script defer src="界面.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1c3037;background:#f6f5ef;font:16px/1.75 "Microsoft YaHei",sans-serif}main{width:min(1130px,94%);margin:auto;padding:24px 0 55px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{margin-bottom:30px}header b{font-size:23px;letter-spacing:.06em}a{color:inherit;text-underline-offset:4px;font-size:14px}nav button{flex:1;text-align:left;min-width:180px}button{border:none;border-radius:13px;font:inherit;cursor:pointer;color:inherit;background:#e6e9e5;padding:10px 16px}button:hover{box-shadow:inset 0 0 0 2px #579385}button.selected,.primary{background:#154f48;color:white}section{margin:18px 0;background:white;border-radius:24px;padding:clamp(18px,3vw,34px)}h1{font-size:clamp(27px,3vw,42px);line-height:1.25;letter-spacing:-.03em;margin:10px 0}h2{font-size:21px;margin:0 0 14px}p{max-width:47em;margin:10px 0}small{font-size:14px;color:#516669}.hero{display:grid;grid-template-columns:1fr minmax(210px,31%);gap:16px;align-items:center}.hero svg{width:100%;border-radius:18px;display:block}.panel{border-radius:18px;background:#172f3c;color:white;padding:20px 24px;margin:22px 0}.panel small{color:#c1d4da}.panel button{background:#304956;color:white}.panel .selected{background:#cbf1a6;color:#193c39}.panel .play{background:#fff;color:#183846;min-width:125px}input{accent-color:#9ed59e;max-width:110px;vertical-align:middle}#wave{width:100%;height:100px;display:block;margin:12px 0;cursor:pointer}#choices,.left{justify-content:flex-start}#feedback{padding-top:10px;color:#864621}#facts{border-left:4px solid #448476;padding-left:18px;margin:20px 0}#graphic{display:flex;gap:9px;align-items:stretch;margin:16px 0}#graphic>div{flex:1;background:#f3f4ed;border-radius:14px;padding:14px}#graphic span{display:block;height:12px;background:#308476;border-radius:8px;margin:8px 0}#graphic>div+div span{background:#cf8057}.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}.pad button{min-height:92px;position:relative;display:flex;align-items:center;flex-direction:column;justify-content:space-around;background:#edf1e9}.pad button.on{outline:3px solid #308476}.pad i{display:block;width:80%;height:12px;border-radius:4px;background:#358677}.pad button small{font-size:12px}#status{color:#ffd29c}#transfer{margin:18px 0}details{border-top:1px solid #ddd;padding-top:16px;margin-top:18px}summary{cursor:pointer;font-weight:bold}footer{padding:8px 0}#answer{margin-top:18px}button:focus-visible{outline:3px solid #de8448}@media(max-width:670px){.hero{grid-template-columns:1fr}.hero svg{max-height:145px;width:auto;max-width:100%}nav button{min-width:100%;padding:7px 12px}.panel{padding:14px}.pad button{padding:7px}#graphic>div{padding:8px;font-size:14px}}
+</style><link rel="stylesheet" href="夜间.css"><link rel="stylesheet" href="排版.css"><link rel="stylesheet" href="声芽.css"><link rel="stylesheet" href="练习路径.css"><script defer src="练习路径.js"></script>
+<main><header><b>♫ 声芽　<span style="font-weight:400">耳朵侦探社</span></b><div class="row"><a href="练习册.html">回到练习册</a><a href="软件跟练.html">软件跟练</a><a href="复刻台.html">复刻台</a></div></header>
+<nav id="tabs"></nav><section><div class="hero"><div><small id="label"></small><h1 id="title"></h1><b id="artist"></b><p id="intro"></p></div><div id="art"></div></div>
+<div class="panel"><div class="row"><div class="row" id="ab"></div><small id="clock"></small></div><canvas aria-label="这八秒的实际声音强弱图，点击可跳转" id="wave"></canvas><div class="row"><button class="play" id="play">▶ 听片段</button><button id="restart">从头听</button><label><input id="loop" type="checkbox"> 循环</label><label>课堂音量 <input type="range" id="vol" min="0" max=".8" step=".01" value=".22"></label></div><small>竖线表示对应时间内的峰值概况。横向从左往右是时间。两段共用刻度。</small><div role="status" id="status"></div></div>
+<h2 id="question"></h2><div id="choices" class="row"></div><div id="feedback" aria-live="polite"></div><button id="answer">我想看图解 ↓</button>
+<div id="facts" hidden><b id="reveal"></b><div id="graphic"></div><p id="explain"></p><small id="note"></small></div></section>
+<section><small>轮到你了　/　原创练习，独立于原曲</small><h2 id="try"></h2><p id="instructions"></p><div id="pad" class="pad"></div><div class="row left"><button class="primary" id="hear">▶ 听我的四拍</button><button id="original">听原始版</button><button id="reset">还原</button></div><p id="comment" role="status"></p>
+<details><summary>到真实软件里再做一次</summary><p id="transfer"></p><a id="link">打开分步跟练 →</a></details></section>
+<footer class="row"><small>本机只读播放 · 先听 A 段，切换时保持音量不变。</small><button id="next" class="primary">下一组 →</button></footer></main>
+<script type="module">
+import {prepareTone, strikeRecording} from './engine/samples.js'
+
+import {bindRecording,libraryLevel} from './曲库音量.js'
+
+const $=id=>document.getElementById(id)
+const courses=['强弱与留白','人声与伴奏','低音位置'].map((title,i)=>({
+ tab:'0'+(i+1)+'　'+title,title,artist:'本机音频',label:'耳朵侦探社',intro:'从素材库选择录音。可分别调整 A、B 起点，短录音会对半分。',
+ clips:[[0,0],[0,8]],q:['较轻的声音一定是休止吗？','暂时静音人声，最容易听清什么？','怎样确定低音何时进入？'][i],
+ options:[['不一定','一定'],['伴奏细节','歌词发音'],['对照起音与拍点','只看总音量']][i],right:0,
+ hint:'再比较一次两段的声音层次。',reveal:title,why:['休止需要这一声部停下，轻声仍有振动。','减去主唱后可以更清楚地辨认伴奏。','找到低音刚出现的瞬间，对照拍点。'][i],
+ note:'图中条长表示两段各自的平均波峰高度，不能单凭波形判断乐器。',bars:[['A',0],['B',0]],
+ try:['改变轻重','为主线留空','加上低音'][i],do:'点击拍格，再比较修改前后。',transfer:'在自己的工程里选取两段同样长的材料做对照。',lesson:1
+}))
+
+const art=[
+'<g stroke="#f6bb83" stroke-width="2.6">'+Array.from({length:22},(_,i)=>'<path transform="rotate('+i*360/22+' 125 76)" d="M125 46 Q121 27 125 '+(i%2?10:19)+'" />').join('')+'</g><circle cx="125" cy="76" r="8" fill="#ffeac1"/><path d="M0 145Q85 115 170 140T320 129V190H0Z" fill="#285466"/><path stroke="#efaf83" stroke-width="3" d="M98 148h55m-44 10h31m-24 10h14"/>',
+'<g fill="#ffd58c"><rect x="56" y="24" width="55" height="89" rx="27"/><path fill="none" stroke="#ffd58c" stroke-width="7" d="M42 78a42 42 0 0 0 84 0M84 120v36m-27 0h54"/></g>'+Array.from({length:14},(_,j)=>'<rect rx="3" x="'+(153+j*10)+'" y="'+(92-35*Math.abs(Math.sin(j*.6)))+'" height="'+(7+70*Math.abs(Math.sin(j*.6)))+'" width="6" fill="#a8dfcf"/>').join(''),
+'<path d="M28 142H290M28 111H290M28 80H290M28 49H290" stroke="#47626b"/>'+[72,52,32,72].map((y,i)=>'<rect x="'+(35+i*64)+'" y="'+y+'" width="57" height="14" rx="5" fill="#9ce1cc"/>').join('')+'<rect x="35" y="133" width="120" height="14" rx="5" fill="#ffc994"/><rect x="163" y="133" width="120" height="14" rx="5" fill="#ffc994"/>']
+
+let data,idx=0,v=0,t=0,playing=false,run=0,ctx,notes=[],timer,flags=[],last=0
+const tracks=new Map([[0,new Audio()]])
+bindRecording(tracks.get(0))
+function audio(id){return tracks.get(id)}
+const picker=document.createElement('input')
+picker.type='file';picker.accept='audio/*';picker.setAttribute('aria-label','选择本机音频')
+$('wave').before(picker)
+import {audioPicker,source} from './素材服务.js'
+let span=8,whole=[],duration=0
+const bounds=document.createElement('div');bounds.className='row';bounds.hidden=true
+const positions=['A','B'].map((name,i)=>{
+ const label=document.createElement('label'),field=document.createElement('input')
+ field.type='number';field.min=0;field.step=.1;field.style.width='90px';field.setAttribute('aria-label',name+' 段起点')
+ label.append(name+' 段起点 ',field,' 秒');bounds.append(label)
+ field.onchange=()=>{const prior=v;pause();t=0;field.value=Math.min(Math.max(0,+field.value||0),duration-span).toFixed(2);updateSegments();show(idx);change(prior)}
+ return field
+})
+$('wave').before(bounds)
+function updateSegments(){
+ const times=positions.map(f=>Math.min(duration-span,Math.max(0,+f.value)))
+ const segments=times.map(start=>Array.from({length:160},(_,i)=>{
+  const a=Math.floor((start+span*i/160)*whole.length/duration),b=Math.ceil((start+span*(i+1)/160)*whole.length/duration)
+  return Math.max(0,...whole.slice(a,b))
+ }))
+ data[0].wave=segments.flat()
+ const means=segments.map(xs=>xs.reduce((s,a)=>s+a,0)/160)
+ for(const course of courses){
+  course.clips=times.map(n=>[0,n])
+  course.bars=means.map((m,i)=>[i?'B':'A',100*m/Math.max(.00001,...means)])
+ }
+}
+function bindAssets(){
+ audioPicker(picker,(item,analysis)=>{
+  if(!analysis.wave?.length||!(analysis.duration>0))throw Error('录音没有可用的波形。')
+  pause();stopPad()
+  const a=audio(0);a.preload='metadata';a.src=source(item.id)
+  a.onerror=()=>{$('status').textContent='无法播放该文件，请在工作台检查录音格式。'}
+  duration=analysis.duration;whole=analysis.wave;span=Math.min(8,duration/2)
+  positions.forEach((f,i)=>{f.max=duration-span;f.value=(i*span).toFixed(3)})
+  bounds.hidden=false;updateSegments();show(idx)
+ },msg=>$('status').textContent=msg)
+}
+
+function clip(){return courses[idx].clips[v]}
+
+function btns(id,labels,fn,chosen=-1){$(id).replaceChildren(...labels.map((l,j)=>{let b=document.createElement('button');b.textContent=l;b.onclick=()=>fn(j);b.className=j===chosen?'selected':'';return b}))}
+function fmt(n){return Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0')}
+new MutationObserver(()=>{if(data)draw()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})
+function draw(){
+const light=document.documentElement.dataset.theme==='light'
+const el=$('wave'),w=el.width=el.offsetWidth*2,h=el.height=200,g=el.getContext('2d'),[id,st]=clip()
+let scale=Math.max(.000001,...data[0].wave)
+for(let i=0;i<160;i++){let a=data[id].wave[v*160+i]/scale*92;g.fillStyle=i*span/160<t?(light?'#ae530c':'#fbc083'):(light?'#216f62':'#9cdccc');g.fillRect(i*w/160,99-a,Math.max(1,w/160*.68),2*a+2)}
+g.fillStyle=light?'#1c3440':'#fff';g.fillRect(t/span*w,0,3,200)
+$('clock').textContent=fmt(st)+' – '+fmt(st+span)+'　'+t.toFixed(1)+' / '+span.toFixed(2)+' 秒'
+}
+function pause(){run++;playing=false;tracks.forEach(a=>a.pause());$('play').textContent='▶ 听片段'}
+function tick(token){
+ if(token!==run||!playing)return
+ const [id,start]=clip(),a=audio(id)
+ t=Math.max(0,Math.min(span,a.currentTime-start))
+ if(t>=span||a.ended){pause();t=0;if($('loop').checked)play()}
+ draw();if(playing&&token===run)requestAnimationFrame(()=>tick(token))
+}
+async function play(){
+ stopPad();pause();let token=run;const [id,st]=clip(),a=audio(id)
+ if(!a.src){$('status').textContent='请先选择素材库中的录音或导入新文件。';return}a.currentTime=st+t
+ $('status').textContent='';playing=true;$('play').textContent='Ⅱ 暂停'
+ try{await a.play();if(token===run)tick(token)}catch{if(token===run){pause();$('status').textContent='无法试听，请换用可播放的音频。'}}
+}
+function change(j){const go=playing;pause();v=j;btns('ab',['A　片段一','B　片段二'],change,v);draw();if(go)play()}
+let padId=0
+document.addEventListener('musicstop',()=>{pause();stopPad()})
+function stopPad(){++padId;clearInterval(timer);notes.forEach(n=>{try{n.stop()}catch{}});notes=[];document.querySelectorAll('.pad button').forEach(b=>b.classList.remove('on'))}
+function paintPad(){
+ $('pad').replaceChildren(...flags.map((f,j)=>{const b=document.createElement('button')
+ b.innerHTML='<small>第 '+(j+1)+' 拍</small><i style="opacity:'+(f&&idx===0?.22:f&&idx===1?0:1)+';transform:translateY('+[4,0,-4,4][j]+'px)"></i><b>'+[['正常','轻弹'],['合奏','只留低音'],['旋律','加低音']][idx][+f]+'</b>'
+ b.setAttribute('aria-pressed',f);b.onclick=()=>{stopPad();flags[j]=!flags[j];paintPad();$('comment').textContent='已经改变第 '+(j+1)+' 拍。听听看，和原来有什么不同？'};return b}))
+}
+function tone(n,at,amp){
+ notes.push(strikeRecording(ctx,ctx.destination,'piano',n,at,.56,amp))
+}
+async function perform(orig){
+ pause();stopPad()
+ const id=padId
+ try{ctx??=new AudioContext();await Promise.all([ctx.resume(),prepareTone('piano')])}
+ catch{if(padId===id)$('comment').textContent='钢琴录音载入失败，请重试。';return}
+ if(padId!==id)return
+ const start=ctx.currentTime+.05
+ ;[60,62,64,60].forEach((n,j)=>{const f=!orig&&flags[j],at=start+j*.68,vol=+$('vol').value
+ if(idx!==1||!f)tone(n,at,vol*(idx===0&&f?.12:.66))
+ if(idx===1||idx===2&&f)tone([48,43,45,48][j],at,vol*.58)})
+ timer=setInterval(()=>{let i=Math.floor((ctx.currentTime-start)/.68);Array.from($('pad').children).forEach((b,j)=>b.classList.toggle('on',i===j));if(i>=4)stopPad()},32)
+ $('comment').textContent=orig?'正在听原始版本。':!flags.some(Boolean)?'还没改动。试着点一格，再播放。':['轻弹改变了强弱，四个音依然落在同样的时间。','旋律没响的拍子也有低音。试试自己把它唱回来。','留意低音加入时的厚度。喜欢更空还是更满都可以。'][idx]
+}
+function show(i){
+ pause();stopPad();idx=i;t=0;const c=courses[i]
+ btns('tabs',courses.map(x=>x.tab),show,i)
+ for(const [id,k] of Object.entries({label:'label',title:'title',artist:'artist',intro:'intro',question:'q',reveal:'reveal',explain:'why',note:'note',try:'try',instructions:'do',transfer:'transfer'}))$(id).textContent=c[k]
+ $('art').innerHTML='<svg role="img" aria-label="'+c.tab+'" viewBox="0 0 320 184" style="background:#173542" fill="none">'+art[i]+'</svg>'
+ $('graphic').innerHTML=c.bars.map(([l,w])=>'<div>'+l+'<span style="width:'+w+'%"></span></div>').join('')
+ $('link').href='软件跟练.html#'+c.lesson+'-1'
+ $('feedback').textContent=$('comment').textContent=$('status').textContent='';$('facts').hidden=true;$('answer').hidden=false
+ btns('choices',c.options,j=>{$('feedback').textContent=j===c.right?'听对了！再试着用一句话说出你听到的区别。':c.hint;if(j===c.right)$('answer').click()})
+ $('next').textContent=i===2?'回到第一组 ↺':'下一首 →';flags=[false,false,false,false];paintPad();change(0)
+}
+$('play').onclick=()=>playing?pause():play();$('restart').onclick=()=>{t=0;play()}
+libraryLevel($('vol').closest('.row'))
+$('answer').onclick=()=>{$('facts').hidden=false;$('answer').hidden=true}
+$('wave').onclick=e=>{t=Math.min(span*.995,e.offsetX/$('wave').offsetWidth*span);draw();if(playing)play()}
+$('hear').onclick=()=>perform(false);$('original').onclick=()=>perform(true)
+$('reset').onclick=()=>{stopPad();flags.fill(false);paintPad();$('comment').textContent='已还原。'}
+$('next').onclick=()=>{show((idx+1)%3);scrollTo(0,0)}
+window.onresize=()=>data&&draw();document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();stopPad()}})
+data=[{wave:Array(320).fill(0)}];show(Math.min(2,Math.max(0,parseInt(location.hash.slice(1))-1||0)))
+window.addEventListener('hashchange',()=>show(Math.min(2,Math.max(0,parseInt(location.hash.slice(1))-1||0))))
+bindAssets()
+</script></html>
+

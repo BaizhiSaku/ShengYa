@@ -1,0 +1,217 @@
+/* 逐页乐器示范，继承声芽主题。 */
+#lessonPage .syPalms{display:flex;gap:clamp(8px,2cqw,24px);align-items:center;justify-content:space-evenly;flex-wrap:wrap;line-height:1.4;color:var(--text)}
+#lessonPage .syPalm{display:flex;align-items:center;gap:10px;font-weight:600;font-size:clamp(13px,2.3cqw,17px)}
+#lessonPage .syPalms small{font-size:13px;color:var(--muted,var(--text))}
+#lessonPage .syHandShape{--hand:var(--rh);display:flex;align-items:end;position:relative;gap:2px;height:56px;padding-bottom:9px}
+#lessonPage .left .syHandShape{--hand:var(--lh)}
+#lessonPage .syHandShape:after{content:"";position:absolute;inset:auto 0 0 9px;height:19px;border-radius:3px 3px 16px 14px;background:var(--hand)}
+#lessonPage .left .syHandShape:after{inset:auto 9px 0 0}
+#lessonPage .syDigit{height:var(--len);width:16px;border-radius:10px 10px 4px 4px;background:var(--hand);color:#18364a;text-align:center;font:600 12px/18px "Segoe UI",sans-serif}
+#lessonPage .syDigit[data-finger="1"]{transform:rotate(-22deg);transform-origin:bottom}
+#lessonPage .left .syDigit[data-finger="1"]{transform:rotate(22deg)}
+#lessonPage .syDigit.syAim{box-shadow:inset 0 0 0 2px #236976}
+#lessonPage .syDigit.syPress{background:#ffc35e;translate:0 5px;box-shadow:0 -2px 0 #a4570c}
+#lessonPage .pianoLab .ivories .syFingertip{position:absolute;left:50%;transform:translateX(-50%);bottom:22%;background:#193950;color:white;border-radius:50%;width:20px;line-height:20px;font-size:13px;text-align:center}
+#lessonPage .pianoLab .ivories .syFingertip[hidden]{display:none}
+#lessonPage .syEnsemble{color:var(--text);gap:clamp(8px,1.6vh,18px);width:100%;grid-template-columns:minmax(0,1fr)}
+#lessonPage .syPartHead,#lessonPage .syPlayTools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0}
+#lessonPage .syPartHead{justify-content:space-between;font-size:clamp(14px,2.7cqw,18px);line-height:1.5;text-align:left}
+#lessonPage .syPartHead span{font-size:clamp(13px,2.4cqw,16px);color:var(--green);font-variant-numeric:tabular-nums}
+#lessonPage .syInstrument{background:var(--mist);border:1px solid var(--line);border-radius:14px;padding:clamp(5px,1.6cqw,16px);display:grid;gap:9px;min-width:0;grid-template-columns:minmax(0,1fr)}
+html.syCourse.tutorial #lessonPage .syChart .syInstrument svg.syScene{width:100%;min-width:0;max-height:clamp(180px,32dvh,380px);display:block;overflow:visible;background:transparent!important;justify-self:center}
+#lessonPage .syScene [data-hit]{cursor:pointer;outline-offset:2px}
+#lessonPage .syScene [data-hit]:focus-visible{outline:3px solid var(--green)}
+#lessonPage .syScene [data-hit]:hover{filter:brightness(1.1)}
+#lessonPage .syScene text{pointer-events:none;font:600 20px "Microsoft YaHei UI",sans-serif;fill:var(--text)!important;text-anchor:middle}
+#lessonPage .syScene .fret{font-size:17px}
+#lessonPage .syScene .onDot{font-size:17px;fill:#172c3c!important}
+#lessonPage .syScene .mute{fill:#fff!important}
+#lessonPage .syScene .pressDot{fill:#a2edd4;stroke:#133e3a;stroke-width:2px}
+#lessonPage .syScene .vibrate{stroke:transparent;stroke-width:4px;pointer-events:none}
+#lessonPage .syScene .isOn .vibrate{stroke:#ffc865}
+#lessonPage .syScene .isOn :is(.pressDot,.skin){fill:#ffc865;stroke:#9d5702;stroke-width:4px}
+#lessonPage .syScene :is(.beater,.bowPulse){visibility:hidden}
+#lessonPage .syScene .isOn :is(.beater,.bowPulse){visibility:visible}
+#lessonPage .syScene .nowPitch{font-size:19px;fill:var(--green)!important}
+#lessonPage .syEnsemble:is([data-family=guitar],[data-family=bass]) svg{touch-action:none;user-select:none}
+#lessonPage .syPlayTools{justify-content:center}
+html.syCourse #lessonPage .syEnsemble button.syPlayPart{font-size:clamp(14px,2.2cqw,16px);font-weight:600;line-height:1.35;display:block;padding:7px 12px;min-width:0;min-height:38px;background:var(--paper);color:var(--green);border:1px solid var(--line);border-radius:8px;white-space:normal;overflow-wrap:anywhere}
+html.syCourse #lessonPage .syEnsemble button.syPlayPart:hover{border-color:var(--green)}
+#lessonPage .syLayer,#lessonPage .syCells{display:grid;width:100%;gap:5px;min-width:0;grid-template-columns:repeat(var(--beats),minmax(0,1fr))}
+#lessonPage .syLayer{grid-template-columns:minmax(76px,1.2fr) repeat(var(--beats),minmax(0,1fr))}
+html.syCourse #lessonPage .syEnsemble :is(.syLayer,.syCells,.syAir) button.syPlayPart{padding:6px 1px;min-height:44px}
+html.syCourse #lessonPage .syEnsemble .syCells button small{display:block;font-size:clamp(12px,2cqw,15px);color:var(--text);margin-top:3px}
+#lessonPage .syAir{display:flex;width:100%;gap:5px}
+#lessonPage .syAir>*{flex-basis:0}
+#lessonPage .airRest{font-size:14px;align-content:center;text-align:center;background:var(--mist);border-radius:8px;color:var(--text)}
+html.syCourse #lessonPage .syEnsemble .syNow:is(button.syPlayPart,span.airRest){color:#3e2908;background:#ffc865;border-color:#ac690d}
+html.syCourse #lessonPage .syEnsemble button.syNow small{color:#3e2908}
+@container(max-width:510px){
+ #lessonPage .syPalms{gap:6px}
+ #lessonPage .syPalm{flex-direction:column;gap:2px}
+ #lessonPage .syPalms small{flex-basis:100%;text-align:center}
+ #lessonPage .syLayer,#lessonPage .syCells{gap:3px}
+ #lessonPage .syScene text{font-size:22px}
+ #lessonPage .syScene .fret,#lessonPage .syScene .onDot{font-size:19px}
+ #lessonPage .syCells{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #lessonPage .syPartHead span{flex-basis:100%}
+}
+@media(max-height:760px){
+ #lessonPage .syHandShape{zoom:.8}
+ html.syCourse.tutorial #lessonPage .syChart .syInstrument svg.syScene{max-height:clamp(140px,26dvh,200px)}
+}
+
+/* 指号和音名同列排版，矮窗也不重叠。 */
+html.syCourse #lessonPage .pianoLab .ivories>.ivory .syFingertip{position:static;transform:none;order:-1;flex:none;width:clamp(14px,2.5dvh,20px);line-height:clamp(14px,2.5dvh,20px);font-size:clamp(11px,1.6dvh,13px)}
+html.syCourse #lessonPage :is(.keyStudy,#tools .keyPractice).pianoLab .ivories>button.ivory{padding-bottom:clamp(7px,1.1dvh,12px)}
+html.syCourse #lessonPage :is(.keyStudy,#tools .keyPractice).pianoLab .ivories>button.ebony{height:55%}
+html.syCourse #lessonPage .pianoLab .ivories{min-width:calc(17px * var(--count))}
+html.syCourse #lessonPage .pianoLab .ivories .keyName{font-size:clamp(10px,calc(39cqw / var(--count)),17px);line-height:1.12}
+html.syCourse #lessonPage .pianoLab[data-instrument=R21] .ivories{min-width:calc(19px * var(--count))}
+html.syCourse #lessonPage .syInstrument .syScene .nowPitch{font-size:20px}
+@media(max-height:760px){
+ html.syCourse #lessonPage :is(.keyStudy,#tools .keyPractice).pianoLab .ivories>button.ebony{height:51%}
+ html.syCourse #lessonPage .pianoLab .ivories .keyName{font-size:clamp(10px,calc(37cqw / var(--count)),14px)}
+}
+@container(max-width:430px){
+ html.syCourse #lessonPage .pianoLab[data-instrument=I1] .ivories{min-width:calc(15px * var(--count))}
+ html.syCourse #lessonPage .pianoLab[data-instrument=I1] .ivories button[data-pc]::after{font-size:9px}
+ html.syCourse #lessonPage .pianoLab[data-instrument=I1] .ivories button.ivory{border-inline-width:.5px}
+ #lessonPage .syScene .fret,#lessonPage .syScene .onDot{font-size:20px}
+}
+
+
+/* 讲解页按实际可用高度分配空间，让核对方法留在底部导航上方。 */
+@media(min-width:961px){
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=read]:has(.syChart :is(.keyStudy,.pdStudio:not([hidden]),.gdStudio:not([hidden])),music-diagram.covered) .explain .summary:not(:has(.source[open]:not(.syFloating))){
+  grid-template-columns:auto minmax(0,1fr) auto;gap:6px 18px;padding:clamp(10px,1.35dvh,18px) var(--in);align-items:center
+ }
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=read]:has(.syChart :is(.keyStudy,.pdStudio:not([hidden]),.gdStudio:not([hidden])),music-diagram.covered) .explain .summary:not(:has(.source[open]:not(.syFloating))) .source{grid-column:-2;grid-row:1}
+ html.syCourse.tutorial #lessonPage.stage[data-layout=read] .figBox:has(.syChart :is(.keyStudy,.pdStudio:not([hidden]),.gdStudio:not([hidden]))){gap:clamp(5px,.9dvh,12px);padding-block:clamp(10px,1.7dvh,22px)}
+ html.syCourse #lessonPage .syEnsemble[data-family=drums] .syPlayTools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+ html.syCourse #lessonPage .syEnsemble[data-family=drums] .syPlayTools>.syPlayPart{min-height:44px;padding-inline:9px}
+ html.syCourse #lessonPage .syEnsemble[data-family=drums] .syCells button{font-size:14px}
+}
+@media(min-width:961px) and (max-height:919px){
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=read]:has(.syChart :is(.keyStudy,.pdStudio:not([hidden]),.gdStudio:not([hidden])),music-diagram.covered){padding-block:8px;row-gap:8px}
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=read]:has(.syChart :is(.keyStudy,.pdStudio:not([hidden]),.gdStudio:not([hidden])),music-diagram.covered) :is(.theory,.ctlBox){padding-block:10px;gap:6px}
+ html.syCourse.tutorial.dense #lessonPage.stage[data-layout=read]:has(.syChart :is(.keyStudy,.pdStudio:not([hidden]),.gdStudio:not([hidden])),music-diagram.covered) .explain .summary:not(:has(.source[open]:not(.syFloating))){padding-block:8px}
+ html.syCourse.tutorial #lessonPage.stage[data-layout=read] .figBox:has(.syChart :is(.keyStudy,.pdStudio:not([hidden]),.gdStudio:not([hidden]))){gap:5px;padding-block:9px}
+ html.syCourse #lessonPage .figBox:has(.syChart :is(.keyStudy,.pdStudio:not([hidden]),.gdStudio:not([hidden]))) .syTransport{padding:4px 6px}
+ html.syCourse #lessonPage .pianoLab.keyStudy{gap:5px}
+ html.syCourse #lessonPage .pianoLab.keyStudy .pianoCase{padding-block:6px 5px}
+ html.syCourse #lessonPage .pianoLab.keyStudy .pianoBeat{padding:3px}
+ html.syCourse #lessonPage .pianoLab.keyStudy :is(.hearHand,.startOver,.changeHands){min-height:32px;padding-block:4px}
+ html.syCourse #lessonPage .syEnsemble{gap:6px}
+ html.syCourse #lessonPage .syInstrument{padding-block:4px}
+ html.syCourse #lessonPage .syEnsemble .syCells button.syPlayPart{padding-block:3px}
+}
+@media(min-width:961px) and (max-height:720px){
+ html.syCourse #lessonPage .figBox:has(.syChart :is(.keyStudy,.pdStudio:not([hidden]),.gdStudio:not([hidden]))) .animTop:has(strong):not(:has(button)){display:none}
+ html.syCourse #lessonPage .pianoLab.keyStudy .syPalms small{font-size:12px}
+ html.syCourse #lessonPage .pianoLab.keyStudy[data-instrument=I1]{grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px}
+ html.syCourse #lessonPage .pianoLab.keyStudy[data-instrument=I1] .hands{grid-column:2;grid-row:1}
+ html.syCourse #lessonPage .pianoLab.keyStudy[data-instrument=I1] .hands strong{display:none}
+ html.syCourse #lessonPage .pianoLab.keyStudy[data-instrument=I1] .syPalms{grid-column:1;grid-row:1;justify-content:space-around;gap:8px}
+ html.syCourse #lessonPage .pianoLab.keyStudy[data-instrument=I1] :is(.pianoCase,.pianoSteps,.pianoBottom){grid-column:1/-1}
+ html.syCourse #lessonPage .pianoLab.keyStudy .syHandShape{zoom:.72}
+ html.syCourse #lessonPage .syEnsemble[data-family=drums]{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:center;gap:8px}
+ html.syCourse #lessonPage .syEnsemble[data-family=drums] .syPartHead{grid-column:1/-1}
+ html.syCourse #lessonPage .syEnsemble[data-family=drums] .syPlayTools{grid-template-columns:minmax(0,1fr);gap:6px}
+ html.syCourse #lessonPage .syEnsemble[data-family=drums] .syCells{grid-template-columns:repeat(4,minmax(0,1fr))}
+ html.syCourse #lessonPage .syEnsemble[data-family=drums] .syPlayTools>.syPlayPart{min-height:32px;padding-block:4px}
+}
+
+
+@media(min-width:961px){
+ html.syCourse.tutorial #lessonPage .syChart .syEnsemble[data-family=drums] .syInstrument svg.syScene{max-height:clamp(164px,29dvh,370px)}
+ html.syCourse #lessonPage .syEnsemble[data-family=drums] .syCells button.syPlayPart{padding-block:4px}
+}
+@media(min-width:961px) and (min-height:721px) and (max-height:919px){
+ html.syCourse #lessonPage .pianoLab.keyStudy .ivories{height:clamp(130px,18vh,166px)}
+ html.syCourse.tutorial #lessonPage .syChart .syEnsemble[data-family=drums] .syInstrument svg.syScene{max-height:24dvh}
+}
+
+
+
+/* 041 乐器小句。只有实作弹层使用此布局，不改变课内乐器。 */
+html.syCourse #tools .instrumentTry>summary{color:var(--green);font-weight:650;padding-block:10px;cursor:pointer}
+#tools .instrumentTry #syReading .syReadingHead{border-bottom:1px solid var(--line);padding:6px 14px;font-size:17px}
+#tools .instrumentTry #syReading .syReadingText{padding:12px 16px;scrollbar-gutter:stable;scroll-padding-block:12px}
+#tools .instrumentTry #syReading .instExercise{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:center;min-width:0}
+#tools .instrumentTry #syReading .instExercise [hidden]{display:none!important}
+#tools .instrumentTry #syReading .instExercise :is(.row,p){margin:0;min-width:0;text-align:left}
+#tools .instrumentTry #syReading .instExercise .body{font-size:16px;line-height:1.55}
+#tools .instrumentTry #syReading .instExercise .row{display:flex;align-items:center;justify-content:flex-start;gap:8px;flex-wrap:wrap}
+#tools .instrumentTry #syReading .instExercise button{
+ min-width:0;min-height:40px;max-width:100%;white-space:normal;font-size:15px;
+ line-height:1.4;padding:6px 12px;border-radius:9px
+}
+#tools .instrumentTry #syReading .instExercise .instRef{background:#ffc873!important;color:#32200a!important;border-color:#ce9443}
+#tools .instrumentTry #syReading .instExercise .instGrade{background:var(--green)!important;color:var(--on)!important;border-color:var(--green)}
+#tools .instrumentTry #syReading .instExercise .instCells{
+ display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px
+}
+#tools .instrumentTry #syReading .instExercise .instCells button{
+ min-height:50px;align-self:stretch;color:var(--text)!important;background:var(--mist)!important;
+ border:1px solid var(--line);padding:6px 4px;font-size:15px;text-align:center;line-height:1.5
+}
+#tools .instrumentTry #syReading .instExercise .instCells button[aria-pressed=true]:enabled{
+ border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)
+}
+#tools .instrumentTry #syReading .instExercise .instCells button:disabled{opacity:1;cursor:default;color:var(--sub)!important}
+#tools .instrumentTry #syReading .instExercise .instCells button:is([data-value="待填"],[data-value="留空"]):not([aria-pressed=true]){border-style:dashed}
+#tools .instrumentTry #syReading .instExercise .instCells button.syNow,#tools .instrumentTry #syReading .instExercise button[aria-current=true]{background:#ffca77!important;color:#282016!important;border-color:#ab6f10}
+#tools .instrumentTry #syReading .instExercise button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#tools .instrumentTry #syReading .instExercise .hint{
+ font-size:15px;line-height:1.5;min-height:40px;padding:8px 12px;color:var(--text);background:var(--mist);
+ border-radius:8px;border-inline-start:4px solid var(--line)
+}
+#tools .instrumentTry #syReading .hint[data-result=ok]{border-color:var(--green)}
+#tools .instrumentTry #syReading .hint[data-result=retry]{border-color:var(--gold)}
+#tools .instrumentTry #syReading .syInstrument{padding:6px;gap:3px}
+#tools .instrumentTry #syReading .syInstrument svg.syScene{display:block;width:100%;height:auto;max-height:248px;justify-self:center}
+#tools .instrumentTry #syReading .syPlayTools{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+#tools .instrumentTry #syReading .pluckLegend{font-size:13px}
+@media(min-width:670px){
+ #tools .instrumentTry #syReading .instExercise:has(.instInstrument:not([hidden])){
+  grid-template-columns:minmax(0,1fr) clamp(245px,32vw,305px);gap:8px 14px;align-items:start;
+  grid-template-rows:auto auto 1fr auto auto
+ }
+ #tools .instrumentTry #syReading .instExercise:has(.instInstrument:not([hidden]))>:is(.body,.hint){grid-column:1/-1}
+ #tools .instrumentTry #syReading .instInstrument:not([hidden]){grid-column:1;grid-row:2/5;align-self:center}
+ #tools .instrumentTry #syReading .instExercise:has(.instInstrument:not([hidden]))>.row{grid-column:2;gap:5px}
+ #tools .instrumentTry #syReading .instExercise:has(.instInstrument:not([hidden])) .row button{padding-inline:7px;font-size:14px}
+ #tools .instrumentTry #syReading .instInstrument:not([hidden])+.instCells{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row;align-self:stretch}
+ #tools .instrumentTry #syReading .instInstrument:not([hidden])+.instCells button{min-height:44px;white-space:nowrap;padding-inline:1px}
+}
+@media(max-height:650px){
+ #tools .instrumentTry #syReading .syReadingText{padding:7px 12px}
+ #tools .instrumentTry #syReading .syReadingHead{padding-block:4px}
+ #tools .instrumentTry #syReading .instExercise:has(.instInstrument:not([hidden])){row-gap:6px}
+ #tools .instrumentTry #syReading .instExercise .body{font-size:15px;line-height:1.45}
+ #tools .instrumentTry #syReading .instExercise .hint{padding:6px 10px;font-size:14px;min-height:36px}
+ #tools .instrumentTry #syReading .instExercise .syPlayTools button{min-height:34px;padding-block:4px;font-size:14px}
+ #tools .instrumentTry #syReading .syInstrument svg.syScene{max-height:clamp(151px,29vh,188px)}
+ #tools .instrumentTry #syReading .syInstrument{padding:3px}
+ #tools .instrumentTry #syReading .syInstrument .fret,#tools .instrumentTry #syReading .syInstrument .onDot{font-size:20px}
+}
+@media(max-width:669px){
+ #tools .instrumentTry #syReading .instExercise .instCells:has(button:nth-child(4)){grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+#tools .instrumentTry #syReading .instExercise .instCells button[aria-pressed=true]:enabled:not([data-value]){
+ background:var(--green)!important;color:var(--on)!important
+}
+#tools .instrumentTry #syReading .instExercise .instCells button[data-value="保持"]{border-inline-start:4px solid var(--green);border-radius:2px 9px 9px 2px;padding-inline:2px}
+#tools .instrumentTry #syReading .instExercise .instCells button[data-value="半拍"]:not(.syNow){
+ background:linear-gradient(to right,var(--mist) 50%,var(--paper) 50%)!important
+}
+@media(min-width:670px) and (max-height:650px){
+ #tools .instrumentTry #syReading .instExercise:has(.instInstrument:not([hidden])) .instCells button{
+  padding:4px 2px;min-height:42px
+ }
+ #tools .instrumentTry #syReading .instExercise:has(.instInstrument:not([hidden])) .instCells+.row{display:grid;grid-template-columns:1fr 1fr}
+ #tools .instrumentTry #syReading .instExercise:has(.instInstrument:not([hidden])) .instCells+.row button{min-height:36px;padding:4px 6px}
+ #tools .instrumentTry #syReading .instExercise:has(.instInstrument:not([hidden])) .instCells+.row :last-child:nth-child(3){grid-column:1/-1}
+}
